@@ -147,6 +147,17 @@ async function run() {
 module.exports = async (req, res) => {
   const q = req.query || {};
   try {
+    if (q.hist) {
+      const sym = String(q.hist).toUpperCase(), iv = { "15m": "15min", "1h": "1h", "4h": "4h" }[q.tf] || "1h";
+      if (!["XAU/USD", "EUR/USD", "GBP/USD", "USD/JPY", "BTC/USD"].includes(sym) || !process.env.TWELVE_KEY) return res.status(400).json({ ok: false });
+      const r = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym)}&interval=${iv}&outputsize=5000&apikey=${process.env.TWELVE_KEY}`);
+      const j = await r.json().catch(() => ({}));
+      if (!Array.isArray(j.values) || !j.values.length) { console.error("alerts: hist", sym, iv, j.message || j.status); return res.status(502).json({ ok: false, error: String(j.message || "no data").slice(0, 120) }); }
+      const dp = sym.includes("JPY") ? 3 : sym === "XAU/USD" || sym === "BTC/USD" ? 2 : 5, rd = v => +(+v).toFixed(dp);
+      const c = j.values.slice().reverse().map(v => [rd(v.open), rd(v.high), rd(v.low), rd(v.close)]);
+      res.setHeader("Cache-Control", "public, s-maxage=43200, stale-while-revalidate=86400");
+      return res.status(200).json({ ok: true, sym, tf: q.tf, c });
+    }
     if (q.vapid) return res.status(200).json({ ok: true, key: process.env.VAPID_PUBLIC || "" });
     if (q.bot) { const r = process.env.TG_TOKEN ? await tg("getMe") : {}; return res.status(200).json({ ok: !!r.ok, username: (r.result || {}).username || "" }); }
     if (q.run) return res.status(200).json({ ok: true, ...(await run()) });
