@@ -666,7 +666,7 @@ async function settings() {
   <div class="card" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><h3>የክፍያ አካውንቶች</h3>${pay.map((p, i) => `<div class="row"><input class="i" id="pn${i}" placeholder="ስም (Telebirr…)" value="${esc(p.name || "")}"><input class="i" id="pu${i}" placeholder="ቁጥር" value="${esc(p.number || "")}"><input class="i" id="po${i}" placeholder="የባለቤቱ ስም" value="${esc(p.owner || "")}"></div>`).join("")}</div>
   <div class="card" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><h3>Live</h3><p class="mut small" style="margin:0">የYouTube Live ሊንክ ካስገባህ ቪዲዮው ድረ-ገጹ ላይ በቀጥታ ይጫወታል። TikTok Live በሌላ ድረ-ገጽ ውስጥ እንዲታይ ስለማይፈቅድ፣ ትልቅ "ተቀላቀል" ካርድ ይወጣና ተማሪው ሲነካው በTikTok ይከፈታል።</p><label class="f" style="flex-direction:row;align-items:center"><input type="checkbox" id="lOn" ${L.on ? "checked" : ""} style="width:22px;height:22px"> አሁን Live አለ</label><label class="f">የLive ርዕስ<input class="i" id="lTi" value="${esc(L.title || "")}"></label><label class="f">የLive አይነት<select class="i" id="lMd"><option value="link" ${L.mode !== "own" ? "selected" : ""}>ሊንክ — YouTube / TikTok / Telegram</option><option value="own" ${L.mode === "own" ? "selected" : ""}>የራሴ Live — በድረ-ገጹ ውስጥ (ካሜራዬ)</option></select></label>
   <div id="lLinkBox" style="display:${L.mode === "own" ? "none" : "block"}"><label class="f">ሊንክ (YouTube / TikTok / Telegram)<input class="i" id="lU" value="${esc(L.url || "")}"></label></div>
-  <div id="lOwnBox" style="display:${L.mode === "own" ? "flex" : "none"};flex-direction:column;gap:8px"><p class="mut small" style="margin:0">«የራሴ Live» ሲመርጥ ተማሪዎች Liveን በድረ-ገጹ ውስጥ ያያሉ (አካውንት ያላቸው ብቻ)። 1) «አሁን Live አለ» ምልክት አድርግ እና አስቀምጥ 2) «Live ጀምር» ተጫን — ካሜራና ማይክ ፍቀድ። ገጹን እስክትዘጋ Live ይቀጥላል። ብዙ ተመልካች (ከ30 በላይ) ሲኖር YouTube Live ይሻላል።</p><label class="f">የክፍሉ ኮድ (ሚስጥር)<input class="i" id="lRm" value="${esc(L.room || "")}" placeholder="ባዶ ከተውከው በራሱ ይፈጠራል"></label><button class="btn gold" type="button" id="lGo">🔴 Live ጀምር (ካሜራ)</button></div></div>
+  <div id="lOwnBox" style="display:${L.mode === "own" ? "flex" : "none"};flex-direction:column;gap:8px"><p class="mut small" style="margin:0">«የራሴ Live» ሲመርጥ ተማሪዎች Liveን በድረ-ገጹ ውስጥ ያያሉ (አካውንት ያላቸው ብቻ)። 1) «አሁን Live አለ» ምልክት አድርግ እና አስቀምጥ 2) «Live ጀምር» ተጫን — ካሜራና ማይክ ፍቀድ። ገጹን እስክትዘጋ Live ይቀጥላል። ብዙ ተመልካች (ከ30 በላይ) ሲኖር YouTube Live ይሻላል።</p><label class="f">የክፍሉ ኮድ (ሚስጥር)<input class="i" id="lRm" value="${esc(L.room || "")}" placeholder="ባዶ ከተውከው በራሱ ይፈጠራል"></label><button class="btn gold" type="button" id="lGo">🔴 Live ጀምር (ካሜራ)</button><p class="mut small" style="margin:0">«Live ጀምር» ሲጫን በራሱ ይቀመጣል እና ካሜራው በአዲስ ገጽ ይከፈታል። Live ስትጨርስ «አሁን Live አለ» የሚለውን አንስተህ «አስቀምጥ» በል።</p></div></div>
   <div class="card" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><h3>✨ 2027 — ሜንተርሺፕ፣ ሪፈራል፣ ውድድር</h3>
   <div class="row"><label class="f">የ1-ለ-1 ሜንተርሺፕ ዋጋ (ብር)<input class="i" id="mPr" type="number" value="${esc(s.mentorPrice || 1000)}"></label></div>
   <label class="f">የሜንተርሺፕ መግለጫ (አማራጭ)<textarea class="i" id="mTx" rows="2">${esc(s.mentorText || "")}</textarea></label>
@@ -679,7 +679,18 @@ async function settings() {
   $("#lgF").onchange = async e => { const f = e.target.files[0]; if (!f) return; logo = await compress(f, 320, .9, "image/webp"); $("#lgPv").src = logo; };
   $("#lgR").onclick = () => { logo = ""; $("#lgPv").src = LOGO; };
   $("#lMd").onchange = () => { const own = v("lMd") === "own"; $("#lLinkBox").style.display = own ? "none" : "block"; $("#lOwnBox").style.display = own ? "flex" : "none"; };
-  $("#lGo").onclick = () => { const room = (SET.live || {}).room; if (!room || (SET.live || {}).mode !== "own") return toast("መጀመሪያ «የራሴ Live» መርጠህ «አስቀምጥ» ተጫን", 1); window.open("https://vdo.ninja/?push=" + encodeURIComponent(room) + "&label=" + encodeURIComponent("Mani Pop") + "&quality=1&webcam&autostart", "_blank"); };
+  $("#lGo").onclick = async () => {
+    if (v("lMd") !== "own") { $("#lMd").value = "own"; $("#lMd").onchange(); }
+    let room = (v("lRm") || "").trim() || ((SET.live || {}).room || "");
+    if (!room) room = "pt" + Math.random().toString(36).slice(2, 12);
+    $("#lRm").value = room; $("#lOn").checked = true;
+    const w = window.open("about:blank", "_blank");
+    const live = { ...(SET.live || {}), on: true, title: v("lTi").trim() || (SET.live || {}).title || "Live ትምህርት", url: v("lU").trim(), mode: "own", room };
+    try { await S.update("settings", { live }); SET.live = live; toast("Live በርቷል — ተማሪዎች አሁን ያዩታል 🔴"); }
+    catch (e) { toast(errMsg(e), 1); if (w) w.close(); return; }
+    const url = "https://vdo.ninja/?push=" + encodeURIComponent(room) + "&label=" + encodeURIComponent("Mani Pop") + "&quality=1&webcam&autostart";
+    if (w) w.location.href = url; else location.href = url;
+  };
   $("#sSave").onclick = async () => {
     const n = { ...SET, logo, debo: { on: $("#dOn").checked, title: v("dT").trim(), url: v("dU").trim(), text: v("dX").trim() }, siteName: v("sN").trim(), pillText: v("sPl").trim(), heroTitle: v("sH").trim(), heroTag: v("sTg").trim(), heroSub: v("sU").trim(), badges: v("sBg"), prices: { pro: +v("sP") || 0, vip: +v("sV") || 0 }, proDays: +v("sD") || 30,
       pay: [0, 1, 2, 3].map(i => ({ name: v("pn" + i).trim(), number: v("pu" + i).trim(), owner: v("po" + i).trim() })).filter(p => p.name),
