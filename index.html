@@ -360,13 +360,32 @@ html,body{overflow-x:hidden;max-width:100%}
 .x27-steps{display:flex;flex-direction:column;gap:10px}.x27-step{display:flex;gap:14px;align-items:flex-start;padding:16px}
 .x27-ck{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);font-weight:900;font-size:15px;cursor:pointer}
 .x27-step.done{opacity:.75}.x27-step.done .x27-ck{background:var(--gold);color:#1a1200}
-.x27-sim{position:relative;width:100%;height:min(460px,60vh);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.x27-sim canvas{width:100%;height:100%;display:block}
-.x27-simtag{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;background:#000a;color:#fff}
+.x27-sim{position:relative;width:100%;height:min(580px,72vh);border-radius:14px;overflow:hidden;border:1px solid #2a2e39;display:flex;flex-direction:column;background:#131722;color:#d1d4dc}
+html[data-theme=light] .x27-sim{background:#fff;color:#131722;border-color:#e0e3eb}
+.x27-q{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;padding:6px;flex:none;border-bottom:1px solid #2a2e39}
+html[data-theme=light] .x27-q{border-color:#e0e3eb}
+.x27-q>button{border:0;border-radius:8px;padding:5px 10px;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-height:44px;justify-content:center}
+.x27-q .sell{background:#ef5350}.x27-q .buy{background:#2962ff}.x27-q>button:active{filter:brightness(.9)}
+.x27-q small{font-size:10px;font-weight:800;opacity:.92;letter-spacing:.6px}.x27-q b{font-size:16px;font-variant-numeric:tabular-nums}
+.x27-q .mid{align-self:center;text-align:center;font-size:11px;padding:4px 6px;min-width:92px;border-radius:8px;line-height:1.3}
+.x27-q .mid.on{cursor:pointer;background:rgba(127,127,127,.15)}
+.x27-sbody{flex:1;display:flex;min-height:0}
+.x27-dtl{flex:none;width:42px;display:flex;flex-direction:column;gap:2px;padding:4px;border-right:1px solid #2a2e39;overflow-y:auto;scrollbar-width:none}
+html[data-theme=light] .x27-dtl{border-color:#e0e3eb}
+.x27-dtl button{width:34px;height:34px;flex:none;border:0;border-radius:6px;background:transparent;color:inherit;font-size:16px;cursor:pointer;display:grid;place-items:center;padding:0}
+.x27-dtl button:hover{background:rgba(127,127,127,.18)}.x27-dtl button.on{background:rgba(41,98,255,.22);color:#2962ff}
+.x27-dtl hr{border:0;border-top:1px solid rgba(127,127,127,.25);margin:3px 2px}
+.x27-cwrap{position:relative;flex:1;min-width:0}
+.x27-lw{position:absolute;inset:0}
+.x27-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.x27-leg{position:absolute;top:6px;left:8px;z-index:4;font-size:11.5px;pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.95}
+@media (max-width:520px){.x27-leg{font-size:10.5px;max-width:calc(100% - 70px);overflow:hidden}.x27-leg i{margin-left:4px}}
+.x27-leg b{font-weight:700;margin-right:6px}.x27-leg i{font-style:normal;opacity:.6;margin:0 2px 0 6px}
+.x27-simtag{position:absolute;top:26px;left:8px;z-index:4;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;pointer-events:none}
+.x27-sim.max{position:fixed;inset:0;z-index:9999;height:100%;width:100%;border-radius:0;border:0}
 .x27-simbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.x27-simbar>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.x27-simbar small{display:block;color:var(--mut);font-size:11px}.x27-simbar b{font-size:14px}
-.x27-simbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.x27-simbtns .btn{justify-content:center;min-height:48px;font-weight:800}
-@media (min-width:700px){.x27-simbtns{grid-template-columns:repeat(5,1fr)}}
-@media (max-width:700px){.x27-sim{height:52vh;min-height:320px}.x27-simbar{grid-template-columns:repeat(2,1fr)}}
+.x27-simbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.x27-simbtns .btn{justify-content:center;min-height:46px;font-weight:800}
+@media (max-width:700px){.x27-sim{height:calc(100vh - 170px);min-height:420px;border-radius:10px;margin:0 -8px;width:calc(100% + 16px)}.x27-simbar{grid-template-columns:repeat(2,1fr)}}
 .x27-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
 .x27-mode button{border:0;background:transparent;color:inherit;font-weight:800;font-size:13px;padding:10px 6px;border-radius:10px;cursor:pointer}.x27-mode button.on{background:var(--gold);color:#1a1200}
 .x27-pnl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.x27-pnl>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.x27-pnl small{display:block;color:var(--mut);font-size:11px}.x27-pnl b{font-size:14px}
@@ -1321,7 +1340,9 @@ function startPage() {
 
 /* ---- የቻርት ልምምድ ሲሙሌተር ---- */
 const SIMK = "pt_sim";
-const SIMM = [["XAU/USD", "XAU/USD", 2], ["EUR/USD", "EUR/USD", 5], ["GBP/USD", "GBP/USD", 5], ["USD/JPY", "USD/JPY", 3], ["BTC/USD", "BTC/USD", 1]];
+const SIMM = [["XAU/USD", "XAU/USD", 2, 0.25, 100], ["EUR/USD", "EUR/USD", 5, 0.0001, 1e5], ["GBP/USD", "GBP/USD", 5, 0.00014, 1e5], ["USD/JPY", "USD/JPY", 3, 0.012, 1e5], ["BTC/USD", "BTC/USD", 1, 15, 1]];
+let LWP = null;
+const lwcLoad = () => LWP || (LWP = new Promise(res => { if (window.LightweightCharts) return res(window.LightweightCharts); const add = (src, next) => { const sc = document.createElement("script"); sc.src = src; sc.onload = () => res(window.LightweightCharts || null); sc.onerror = next; document.head.appendChild(sc); }; add("/lwc.js", () => add("https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js", () => { LWP = null; res(null); })); }));
 const SIMBN = { "XAU/USD": "PAXGUSDT", "EUR/USD": "EURUSDT", "BTC/USD": "BTCUSDT" };
 const SIMHC = {};
 let simT = null;
@@ -1358,11 +1379,12 @@ async function simPage() {
   <div id="smProp"></div>
   <div class="x27-chs" id="smM">${SIMM.map((m, i) => `<button class="${i ? "" : "on"}" data-i="${i}">${m[1]}</button>`).join("")}</div>
   <div class="x27-tfs" id="smT">${["15m", "1h", "4h"].map(x => `<button class="${x === tf ? "on" : ""}" data-tf="${x}">${x.toUpperCase()}</button>`).join("")}<button class="x27-full" id="smNew">🔄 ${XL("አዲስ ቻርት", "New chart")}</button></div>
-  <div class="x27-draw" id="smDraw"><button class="on" data-tl="">✋ ${XL("አንቀሳቅስ", "Move")}</button><button data-tl="h">➖ ${XL("አግድም መስመር", "Horizontal")}</button><button data-tl="t">╱ Trendline</button><button data-tl="r">▭ ${XL("ዞን", "Zone")}</button><button data-tl="undo">↩️</button><button data-tl="clr">🗑</button></div>
-  <div class="x27-sim"><canvas id="smC"></canvas><div class="x27-simtag" id="smTag"></div></div>
+  <div class="x27-sim" id="smBox"><div class="x27-q"><button class="sell" id="smSell"><small>SELL</small><b id="smBid">—</b></button><div class="mid" id="smMid"></div><button class="buy" id="smBuy"><small>BUY</small><b id="smAsk">—</b></button></div>
+  <div class="x27-sbody"><div class="x27-dtl" id="smDraw"><button class="on" data-tl="" title="${XL("አንቀሳቅስ / አጉላ", "Move / zoom")}">✛</button><button data-tl="h" title="${XL("አግድም መስመር", "Horizontal line")}">―</button><button data-tl="t" title="Trendline">╱</button><button data-tl="r" title="${XL("ዞን", "Zone")}">▭</button><hr><button data-tl="undo" title="${XL("ቀልብስ", "Undo")}">↩</button><button data-tl="clr" title="${XL("ሁሉንም አጥፋ", "Clear all")}">🗑</button><hr><button data-tl="fit" title="${XL("ወደ አሁኑ ካንድል", "Go to latest")}">⇥</button><button data-tl="fs" title="${XL("ሙሉ ስክሪን", "Full screen")}">⛶</button></div>
+  <div class="x27-cwrap" id="smCW"><div class="x27-lw" id="smC"></div><canvas class="x27-ov" id="smO"></canvas><div class="x27-leg" id="smLeg"></div><div class="x27-simtag" id="smTag"></div></div></div></div>
   <div class="x27-simbar"><div><small>${XL("ሂሳብ", "Balance")}</small><b id="smBal"></b></div><div><small>${XL("ዋጋ", "Price")}</small><b id="smPx"></b></div><div><small>${XL("ክፍት ትሬድ", "Open trade")}</small><b id="smPos">—</b></div><div><small>${XL("ድል %", "Win %")}</small><b id="smWr"></b></div></div>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0"><label class="f" style="max-width:120px;margin:0">${XL("ስጋት %", "Risk %")}<select class="i" id="smRisk"><option>0.5</option><option selected>1</option><option>2</option></select></label><label class="f" style="max-width:120px;margin:0">R:R<select class="i" id="smRR"><option value="1">1:1</option><option value="2" selected>1:2</option><option value="3">1:3</option></select></label><label class="f" style="max-width:150px;margin:0">${XL("ፍጥነት", "Speed")}<select class="i" id="smSpd"><option value="1">🐢 ${XL("ቀስ", "Slow")}</option><option value="2" selected>${XL("መደበኛ", "Normal")}</option><option value="4">${XL("ፈጣን", "Fast")}</option><option value="8">⚡ ${XL("በጣም ፈጣን", "Very fast")}</option></select></label></div>
-  <div class="x27-simbtns"><button class="btn" id="smBuy" style="background:#16a34a;color:#fff">▲ Buy</button><button class="btn" id="smSell" style="background:#dc2626;color:#fff">▼ Sell</button><button class="btn line" id="smNext">▶ ${XL("ቀጣይ ካንድል", "Next candle")}</button><button class="btn line" id="smAuto">⏸ ${XL("አቁም", "Pause")}</button><button class="btn line" id="smClose">✖ ${XL("ትሬዱን ዝጋ", "Close trade")}</button></div>
+  <div class="x27-simbtns"><button class="btn line" id="smNext">▶ ${XL("ቀጣይ ካንድል", "Next candle")}</button><button class="btn line" id="smAuto">⏸ ${XL("አቁም", "Pause")}</button><button class="btn line" id="smClose">✖ ${XL("ትሬዱን ዝጋ", "Close trade")}</button></div>
   <p class="mut small">${XL("SL በራሱ ከቅርብ 10 ካንድሎች ዝቅታ/ከፍታ ወዲያ ይቀመጣል፤ TP በመረጥከው R:R። Lot በራሱ ይሰላል። ክፍት ትሬድ እያለ ገጹን ብትለቅ ወይም ቻርቱን ብትቀይር ትሬዱ ባለበት ዋጋ በራሱ ይዘጋል — ኪሳራን ማምለጥ አይቻልም።", "SL is placed beyond the last 10 candles' low/high; TP uses your chosen R:R. Lot size is calculated for you. If you leave the page or change the chart with an open trade, it closes at the current price — losses can't be dodged.")}</p>
   <div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">💰 ${XL("የአካውንት ሂሳብ", "Account summary")}</h3><div class="x27-pnl" id="smPnl"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:12px"><label class="f" style="max-width:170px;margin:0">${XL("መነሻ ካፒታል ($)", "Starting capital ($)")}<input class="i" id="smCap" type="number" min="10" step="10" inputmode="decimal"></label><div style="display:flex;gap:6px;flex-wrap:wrap">${[100, 500, 1000, 5000, 10000].map(v => `<button class="btn line sm" data-cap="${v}" style="width:auto;flex:none">$${v.toLocaleString()}</button>`).join("")}</div><button class="btn gold sm" id="smCapSet" style="width:auto">${XL("ካፒታሉን አዘጋጅ", "Set capital")}</button></div>
@@ -1370,7 +1392,37 @@ async function simPage() {
   <div class="row" style="justify-content:space-between;align-items:center;margin-top:18px"><h3 style="margin:0">${XL("የትሬድ ታሪክ", "Trade history")}</h3><button class="btn gold sm" id="smShare" style="width:auto">🏆 ${XL("ለሳምንቱ ውድድር አጋራ", "Share for Trade of the Week")}</button></div><div id="smHist"></div>
   <div class="row" style="gap:8px;margin-top:10px"><button class="btn line sm" id="smReset" style="width:auto">${XL("ሂሳቡን ከአዲስ ጀምር", "Restart account")}</button></div>
   <p class="disc">${XL("ልምምድ ብቻ ነው — ምናባዊ ገንዘብ። ያለፈው የገበያ እንቅስቃሴ የወደፊቱን አያረጋግጥም።", "Practice only — virtual money. Past market movement doesn't guarantee the future.")}</p></section>`;
-  const cv = $("#smC"), ctx = cv.getContext("2d");
+  const LW = await lwcLoad(); if (!LW) { $("#smTag").textContent = XL("ቻርቱ አልተጫነም — ኢንተርኔትህን አረጋግጠህ ገጹን አድስ", "Chart failed to load — check your internet and reload"); return; }
+  const box = $("#smCW"), sbox = $("#smBox"), ov = $("#smO"), octx = ov.getContext("2d"), cv = box;
+  const th = () => isLight() ? { bg: "#ffffff", tx: "#131722", gr: "#f0f3fa", bd: "#e0e3eb", wm: "rgba(19,23,34,.07)" } : { bg: "#131722", tx: "#b2b5be", gr: "#1e222d", bd: "#2a2e39", wm: "rgba(255,255,255,.05)" };
+  let lastLight = isLight(); const T0 = th(), UP = "#26a69a", DN = "#ef5350", DC = "#2962ff";
+  const p2 = n => String(n).padStart(2, "0"), MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const hm = t => { const d = new Date(t * 1000); return p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()); }, dm = t => { const d = new Date(t * 1000); return d.getUTCDate() + " " + MO[d.getUTCMonth()]; };
+  const chart = LW.createChart($("#smC"), { autoSize: true, layout: { background: { type: "solid", color: T0.bg }, textColor: T0.tx, fontSize: 11, fontFamily: "Inter,system-ui,sans-serif" }, grid: { vertLines: { color: T0.gr }, horzLines: { color: T0.gr } }, crosshair: { mode: 0 }, rightPriceScale: { borderColor: T0.bd, scaleMargins: { top: .14, bottom: .08 } }, timeScale: { borderColor: T0.bd, timeVisible: true, secondsVisible: false, rightOffset: 8, barSpacing: 8, minBarSpacing: 2, tickMarkFormatter: (t, ty) => mode === "live" && ty < 3 ? dm(t) : hm(t) }, localization: { timeFormatter: t => mode === "live" ? dm(t) + " " + hm(t) : hm(t), priceFormatter: p => f(p) }, watermark: { visible: true, fontSize: 42, color: T0.wm, text: "" }, handleScale: { axisPressedMouseMove: true, pinch: true, mouseWheel: true }, handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false } });
+  const ser = chart.addCandlestickSeries({ upColor: UP, downColor: DN, borderUpColor: UP, borderDownColor: DN, wickUpColor: UP, wickDownColor: DN, priceLineStyle: 2, autoscaleInfoProvider: o => { const r = o(); if (r && r.priceRange && pos) { r.priceRange.minValue = Math.min(r.priceRange.minValue, pos.sl, pos.tp); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, pos.sl, pos.tp); } return r; } });
+  const sp = () => mk[3], tfS = () => ({ "15m": 900, "1h": 3600, "4h": 14400 }[tf] || 3600);
+  const tm = i => D.t0 + i * D.ts, bar = (i, k) => ({ time: tm(i), open: k.o, high: k.h, low: k.l, close: k.c });
+  const setAll = () => { ser.applyOptions({ priceFormat: { type: "price", precision: dp(), minMove: Math.pow(10, -dp()) } }); chart.applyOptions({ watermark: { text: mk[1].replace("/", "") + " · " + tf.toUpperCase() } }); ser.setData(D.c.slice(0, idx + 1).map((k, i) => bar(i, k)).concat(part ? [bar(idx + 1, part)] : [])); };
+  const fit = () => { chart.timeScale().applyOptions({ barSpacing: 8 }); chart.timeScale().scrollToRealTime(); };
+  const lotOf = (u, px) => mk[0] === "USD/JPY" ? u * px / 1e5 : u / mk[4];
+  const exitPx = bid => pos.side === "buy" ? bid : bid + sp();
+  const hit = k => { if (!pos) return; const s2 = pos.side === "buy" ? 0 : sp(), lo = k.l + s2, hi = k.h + s2, hs = pos.side === "buy" ? lo <= pos.sl : hi >= pos.sl, ht = pos.side === "buy" ? hi >= pos.tp : lo <= pos.tp; if (hs) closePos(pos.sl, "SL"); else if (ht) closePos(pos.tp, "TP 🎯"); };
+  let PL = []; const posLines = () => { PL.forEach(l => { try { ser.removePriceLine(l); } catch (e) {} }); PL = []; if (!pos) return; const L = (price, color, title, st2) => PL.push(ser.createPriceLine({ price, color, lineWidth: 1, lineStyle: st2, axisLabelVisible: true, title })); L(pos.tp, UP, "TP", 2); L(pos.sl, DN, "SL", 2); L(pos.e, DC, (pos.side === "buy" ? "BUY " : "SELL ") + lotOf(pos.u, pos.e).toFixed(2), 0); };
+  const leg = k => { const el = $("#smLeg"); if (!el || !k) return; const c = k.c >= k.o ? UP : DN, v = x => `<span style="color:${c}">${f(x)}</span>`; el.innerHTML = `<b>${mk[1].replace("/", "")} · ${tf.toUpperCase()}</b><i>O</i>${v(k.o)}<i>H</i>${v(k.h)}<i>L</i>${v(k.l)}<i>C</i>${v(k.c)}`; };
+  chart.subscribeCrosshairMove(pr => { const d = pr && pr.seriesData && pr.seriesData.get(ser); leg(d ? { o: d.open, h: d.high, l: d.low, c: d.close } : D && (part || D.c[idx])); });
+  const X = i => chart.timeScale().logicalToCoordinate(i), Y = p => ser.priceToCoordinate(p);
+  const ovDraw = () => { if (!box.isConnected) return; const W = box.clientWidth, H = box.clientHeight, dpr = devicePixelRatio || 1; if (ov.width !== Math.round(W * dpr) || ov.height !== Math.round(H * dpr)) { ov.width = Math.round(W * dpr); ov.height = Math.round(H * dpr); } octx.setTransform(dpr, 0, 0, dpr, 0, 0); octx.clearRect(0, 0, W, H); if (!D) return;
+    const pw = chart.priceScale("right").width(), cw = W - pw, ch = H - chart.timeScale().height(), labs = [];
+    const shp = (d, prev) => { const y1 = Y(d.p1.p); if (y1 == null) return; octx.strokeStyle = DC; octx.fillStyle = DC; octx.lineWidth = 1.5; octx.globalAlpha = prev ? .75 : 1;
+      if (d.k === "h") { octx.beginPath(); octx.moveTo(0, y1); octx.lineTo(cw, y1); octx.stroke(); labs.push([y1, d.p1.p]); }
+      else if (d.p2) { const x1 = X(d.p1.i), x2 = X(d.p2.i), y2 = Y(d.p2.p); if (x1 == null || x2 == null || y2 == null) return;
+        if (d.k === "t") { octx.beginPath(); octx.moveTo(x1, y1); octx.lineTo(x2, y2); octx.stroke(); [[x1, y1], [x2, y2]].forEach(q => { octx.beginPath(); octx.arc(q[0], q[1], 3.5, 0, 7); octx.fill(); }); }
+        else { octx.globalAlpha = .16; octx.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); octx.globalAlpha = prev ? .75 : 1; octx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); } }
+      octx.globalAlpha = 1; };
+    octx.save(); octx.beginPath(); octx.rect(0, 0, cw, ch); octx.clip(); drw.forEach(d => shp(d)); if (tmp) shp(tmp, 1); octx.restore();
+    octx.font = "bold 11px Inter,sans-serif"; labs.forEach(([yy, p]) => { if (yy < 0 || yy > ch) return; octx.fillStyle = DC; octx.fillRect(cw, yy - 9, pw, 18); octx.fillStyle = "#fff"; octx.fillText(f(p), cw + 5, yy + 4); }); };
+  chart.timeScale().subscribeVisibleLogicalRangeChange(ovDraw);
+  const ovLoop = () => { if (!box.isConnected) return; if (drw.length || tmp) ovDraw(); requestAnimationFrame(ovLoop); }; requestAnimationFrame(ovLoop);
   const stats = () => { if (!$("#smPnl")) return; const h = st.hist, w = h.filter(x => x.pnl > 0).length, l = h.length - w, tot = st.bal - st.start, pc = tot / st.start * 100, best = h.length ? Math.max(...h.map(x => x.pnl)) : 0, worst = h.length ? Math.min(...h.map(x => x.pnl)) : 0, won = h.filter(x => x.pnl > 0).reduce((a, x) => a + x.pnl, 0), lost = h.filter(x => x.pnl < 0).reduce((a, x) => a + x.pnl, 0), col = v => `color:${v >= 0 ? "var(--grn)" : "var(--red)"}`, m = v => (v >= 0 ? "+" : "−") + "$" + Math.abs(v).toFixed(2);
     $("#smCap").value = st.start;
     $("#smPnl").innerHTML = `<div><small>${XL("መነሻ ካፒታል", "Starting capital")}</small><b>$${st.start.toFixed(2)}</b></div><div><small>${XL("አሁን ያለው", "Current balance")}</small><b>$${st.bal.toFixed(2)}</b></div><div><small>${XL("ጠቅላላ ትርፍ/ኪሳራ", "Total P/L")}</small><b style="${col(tot)}">${m(tot)} (${pc >= 0 ? "+" : ""}${pc.toFixed(1)}%)</b></div><div><small>${XL("ያተረፍከው", "Total won")}</small><b style="color:var(--grn)">+$${won.toFixed(2)}</b></div><div><small>${XL("ያጣኸው", "Total lost")}</small><b style="color:var(--red)">−$${Math.abs(lost).toFixed(2)}</b></div><div><small>${XL("ድል / ሽንፈት", "Wins / losses")}</small><b>${w} / ${l}</b></div><div><small>${XL("ትልቁ ትርፍ", "Best trade")}</small><b style="color:var(--grn)">${h.length ? m(best) : "—"}</b></div><div><small>${XL("ትልቁ ኪሳራ", "Worst trade")}</small><b style="color:var(--red)">${h.length ? m(worst) : "—"}</b></div>`; $("#smBal").textContent = "$" + acct().bal.toFixed(2); $("#smWr").textContent = h.length ? Math.round(w / h.length * 100) + "% (" + h.length + ")" : "—";
@@ -1405,59 +1457,45 @@ async function simPage() {
     <button class="btn line sm" id="smPropRe" style="width:auto">🔄 ${XL("ቻሌንጁን ከአዲስ ጀምር", "Restart challenge")}</button></div>`;
     $("#smPropRe").onclick = () => { if (!confirm(XL("ቻሌንጁ ከአዲስ ይጀምራል። እሺ?", "Restart the challenge?"))) return; autoClose(); st.prop = null; simSave(st); propUI(); stats(); draw(); }; };
   const draw = () => {
-    if (!cv.isConnected) return;
-    const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const light = isLight(), bg = light ? "#ffffff" : "#071224", gr = light ? "#e7edf6" : "#12233d", tx = light ? "#5b6b82" : "#7f93ad";
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    const N = Math.max(30, Math.floor(W / 9)), a = Math.max(0, idx - N + 2), V = D.c.slice(a, idx + 1).concat(part ? [part] : []), RP = 62;
-    let hi = Math.max(...V.map(k => k.h)), lo = Math.min(...V.map(k => k.l)); if (pos) { hi = Math.max(hi, pos.tp, pos.sl); lo = Math.min(lo, pos.tp, pos.sl); }
-    const pad = (hi - lo) * .08 || 1; hi += pad; lo -= pad;
-    const y = p => 10 + (hi - p) / (hi - lo) * (H - 30), cw = (W - RP) / N, bw = Math.max(2, cw * .62);
-    ctx.strokeStyle = gr; ctx.lineWidth = 1; ctx.fillStyle = tx; ctx.font = "11px Inter,sans-serif";
-    for (let i = 0; i <= 5; i++) { const p = lo + (hi - lo) * i / 5, yy = y(p); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W - RP, yy); ctx.stroke(); ctx.fillText(f(p), W - RP + 4, yy + 4); }
-    V.forEach((k, i) => { const x = i * cw + cw / 2, up = k.c >= k.o, col = up ? "#22c55e" : "#ef4444"; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y(k.h)); ctx.lineTo(x, y(k.l)); ctx.stroke(); const t = y(Math.max(k.o, k.c)), b = y(Math.min(k.o, k.c)); ctx.fillRect(x - bw / 2, t, bw, Math.max(1, b - t)); });
-    TX = { a, cw, H, W, RP, hi, lo };
-    const xi = i => (i - a) * cw + cw / 2, dcol = light ? "#2563eb" : "#60a5fa";
-    const shp = (d, prev) => { ctx.save(); ctx.strokeStyle = dcol; ctx.fillStyle = dcol; ctx.lineWidth = 1.6; if (prev) ctx.globalAlpha = .7;
-      if (d.k === "h") { const yy = y(d.p1.p); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W - RP, yy); ctx.stroke(); ctx.fillRect(W - RP, yy - 8, RP, 16); ctx.fillStyle = "#fff"; ctx.font = "bold 10px Inter,sans-serif"; ctx.fillText(f(d.p1.p), W - RP + 3, yy + 4); }
-      else if (d.k === "t" && d.p2) { ctx.beginPath(); ctx.moveTo(xi(d.p1.i), y(d.p1.p)); ctx.lineTo(xi(d.p2.i), y(d.p2.p)); ctx.stroke(); [d.p1, d.p2].forEach(q => { ctx.beginPath(); ctx.arc(xi(q.i), y(q.p), 3, 0, 7); ctx.fill(); }); }
-      else if (d.k === "r" && d.p2) { const x1 = xi(d.p1.i), x2 = xi(d.p2.i), y1 = y(d.p1.p), y2 = y(d.p2.p); ctx.globalAlpha = prev ? .15 : .18; ctx.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); ctx.globalAlpha = 1; ctx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); }
-      ctx.restore(); };
-    drw.forEach(d => shp(d)); if (tmp) shp(tmp, 1);
-    const line = (p, col, lab) => { const yy = y(p); ctx.strokeStyle = col; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W - RP, yy); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; ctx.fillRect(W - RP, yy - 9, RP, 18); ctx.fillStyle = "#fff"; ctx.font = "bold 10px Inter,sans-serif"; ctx.fillText(lab, W - RP + 3, yy + 4); };
-    if (pos) { line(pos.tp, "#16a34a", "TP"); line(pos.sl, "#dc2626", "SL"); line(pos.e, "#3b82f6", "IN"); }
-    const last = part || D.c[idx]; line(last.c, light ? "#b7860b" : "#d4a017", f(last.c));
-    $("#smPx").textContent = f(last.c);
-    if (pos && pos.prop && st.prop && st.prop.status === "active") { const eq = st.prop.bal + (pos.side === "buy" ? last.c - pos.e : pos.e - last.c) * pos.u; const dLim = (st.prop.dayKey === dayKey() ? st.prop.dayStart : st.prop.bal) - st.prop.size * PR.dl / 100, mLim = st.prop.size * (1 - PR.ml / 100); if (eq <= dLim || eq <= mLim) { setTimeout(() => { if (pos) { closePos(last.c, XL("የቻሌንጅ ደንብ ተጥሷል", "Rule breached")); draw(); } }, 0); } }
-    if (pos) { const pnl = (pos.side === "buy" ? last.c - pos.e : pos.e - last.c) * pos.u; $("#smPos").innerHTML = `${pos.side === "buy" ? "▲" : "▼"} <span style="color:${pnl >= 0 ? "var(--grn)" : "var(--red)"}">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}</span>`; } else $("#smPos").textContent = "—";
+    if (!box.isConnected || !D) return;
+    if (isLight() !== lastLight) { lastLight = isLight(); const t = th(); chart.applyOptions({ layout: { background: { type: "solid", color: t.bg }, textColor: t.tx }, grid: { vertLines: { color: t.gr }, horzLines: { color: t.gr } }, rightPriceScale: { borderColor: t.bd }, timeScale: { borderColor: t.bd }, watermark: { color: t.wm } }); }
+    const last = part || D.c[idx], li = part ? idx + 1 : idx;
+    try { ser.update(bar(li, last)); } catch (e) { setAll(); }
+    $("#smBid").textContent = f(last.c); $("#smAsk").textContent = f(last.c + sp()); $("#smPx").textContent = f(last.c); leg(last);
+    if (pos && pos.prop && st.prop && st.prop.status === "active") { const xp = exitPx(last.c), eq = st.prop.bal + (pos.side === "buy" ? xp - pos.e : pos.e - xp) * pos.u; const dLim = (st.prop.dayKey === dayKey() ? st.prop.dayStart : st.prop.bal) - st.prop.size * PR.dl / 100, mLim = st.prop.size * (1 - PR.ml / 100); if (eq <= dLim || eq <= mLim) { setTimeout(() => { if (pos) { closePos(exitPx((part || D.c[idx]).c), XL("የቻሌንጅ ደንብ ተጥሷል", "Rule breached")); draw(); } }, 0); } }
+    const mid = $("#smMid");
+    if (pos) { const xp = exitPx(last.c), pnl = (pos.side === "buy" ? xp - pos.e : pos.e - xp) * pos.u, pc = `color:${pnl >= 0 ? UP : DN}`; $("#smPos").innerHTML = `${pos.side === "buy" ? "▲" : "▼"} <span style="${pc}">${pnl >= 0 ? "+" : "−"}$${Math.abs(pnl).toFixed(2)}</span>`; mid.className = "mid on"; mid.innerHTML = `${pos.side === "buy" ? "BUY" : "SELL"} ${lotOf(pos.u, pos.e).toFixed(2)}<br><b style="${pc};font-size:14px">${pnl >= 0 ? "+" : "−"}$${Math.abs(pnl).toFixed(2)}</b> ✖`; }
+    else { $("#smPos").textContent = "—"; mid.className = "mid"; mid.innerHTML = `${XL("ስጋት", "Risk")} ${risk}%<br>R:R 1:${rr}`; }
+    ovDraw();
   };
-  const closePos = (px, why) => { const pnl = (pos.side === "buy" ? px - pos.e : pos.e - px) * pos.u, A = pos.prop && st.prop ? st.prop : st; A.bal += pnl; A.hist.push({ side: pos.side, m: mk[1], pnl, r: why, ts: Date.now() }); if (A.hist.length > 200) A.hist = A.hist.slice(-200); if (A === st.prop) propAfterClose(); simSave(st); toast((pnl >= 0 ? "✅ " : "❌ ") + why + " " + (pnl >= 0 ? "+" : "") + "$" + pnl.toFixed(2), pnl < 0); pos = null; stats(); propUI(); };
+  const closePos = (px, why) => { const pnl = (pos.side === "buy" ? px - pos.e : pos.e - px) * pos.u, A = pos.prop && st.prop ? st.prop : st; A.bal += pnl; A.hist.push({ side: pos.side, m: mk[1], pnl, r: why, ts: Date.now() }); if (A.hist.length > 200) A.hist = A.hist.slice(-200); if (A === st.prop) propAfterClose(); simSave(st); toast((pnl >= 0 ? "✅ " : "❌ ") + why + " " + (pnl >= 0 ? "+" : "") + "$" + pnl.toFixed(2), pnl < 0); pos = null; posLines(); stats(); propUI(); };
   const finish = () => { part = null; sub = 0; idx++; const k = D.c[idx];
-    if (pos) { const hitSL = pos.side === "buy" ? k.l <= pos.sl : k.h >= pos.sl, hitTP = pos.side === "buy" ? k.h >= pos.tp : k.l <= pos.tp; if (hitSL) closePos(pos.sl, "SL"); else if (hitTP) closePos(pos.tp, "TP 🎯"); } };
+    hit(k); };
   const atEnd = () => { if (D && idx >= D.c.length - 1) { stopAuto(); toast(XL("ቻርቱ አልቋል — «አዲስ ቻርት» ተጫን", "End of chart — press «New chart»")); return true; } return false; };
   const step = () => { if (!D || atEnd()) return; finish(); draw(); };
   const tick = () => { if (!D || atEnd()) return; const k = D.c[idx + 1], up = k.c >= k.o, path = up ? [k.o, k.l, k.h, k.c] : [k.o, k.h, k.l, k.c];
     sub++; const t = sub / TICKS, seg = Math.min(2, Math.floor(t * 3)), u = t * 3 - seg, px = path[seg] + (path[seg + 1] - path[seg]) * u;
     if (!part) part = { o: k.o, h: k.o, l: k.o, c: k.o }; part.c = px; part.h = Math.max(part.h, px); part.l = Math.min(part.l, px);
-    if (pos) { const hitSL = pos.side === "buy" ? part.l <= pos.sl : part.h >= pos.sl, hitTP = pos.side === "buy" ? part.h >= pos.tp : part.l <= pos.tp; if (hitSL) closePos(pos.sl, "SL"); else if (hitTP) closePos(pos.tp, "TP 🎯"); }
+    hit(part);
     if (sub >= TICKS) { part = null; sub = 0; idx++; } draw(); };
   const stopAuto = () => { if (auto) { clearInterval(auto); auto = null; } playing = false; $("#smAuto").textContent = "▶ " + XL("አጫውት", "Play"); };
   const startAuto = () => { if (auto) clearInterval(auto); playing = true; auto = setInterval(() => { if (!location.hash.startsWith("#/sim")) { clearInterval(auto); auto = null; return; } tick(); }, Math.round(900 / spd / TICKS * 4)); $("#smAuto").textContent = "⏸ " + XL("አቁም", "Pause"); };
-  const open = side => { if (pos) return toast(XL("ቀድሞ ክፍት ትሬድ አለ", "You already have an open trade"), 1); if (st.acct === "prop" && !st.prop) return toast(XL("መጀመሪያ የቻሌንጁን መጠን ምረጥ", "Choose a challenge size first"), 1); if (isProp() && st.prop.status === "failed") return toast(XL("ቻሌንጁ ወድቋል — ከአዲስ ጀምር", "Challenge failed — restart it"), 1); const k = part || D.c[idx], W10 = D.c.slice(Math.max(0, idx - 9), idx + 1).concat(part ? [part] : []), e = k.c;
-    let sl = side === "buy" ? Math.min(...W10.map(x => x.l)) : Math.max(...W10.map(x => x.h)); const buf = Math.abs(e - sl) * .1 || e * .001; sl = side === "buy" ? sl - buf : sl + buf;
+  const open = side => { if (pos) return toast(XL("ቀድሞ ክፍት ትሬድ አለ", "You already have an open trade"), 1); if (st.acct === "prop" && !st.prop) return toast(XL("መጀመሪያ የቻሌንጁን መጠን ምረጥ", "Choose a challenge size first"), 1); if (isProp() && st.prop.status === "failed") return toast(XL("ቻሌንጁ ወድቋል — ከአዲስ ጀምር", "Challenge failed — restart it"), 1); const k = part || D.c[idx], W10 = D.c.slice(Math.max(0, idx - 9), idx + 1).concat(part ? [part] : []), e = side === "buy" ? k.c + sp() : k.c;
+    let sl = side === "buy" ? Math.min(...W10.map(x => x.l)) : Math.max(...W10.map(x => x.h)) + sp(); const buf = Math.abs(e - sl) * .1 || e * .001; sl = side === "buy" ? sl - buf : sl + buf;
     const d = Math.abs(e - sl); if (!(d > 0)) return; const tp = side === "buy" ? e + d * rr : e - d * rr, u = (acct().bal * risk / 100) / d;
-    pos = { side, e, sl, tp, u, prop: isProp() }; draw(); toast(side === "buy" ? XL("▲ Buy ገብተሃል", "▲ Bought") : XL("▼ Sell ገብተሃል", "▼ Sold")); };
-  const load = async () => { autoClose(); drw = []; tmp = null; const was = playing; if (auto) { clearInterval(auto); auto = null; } pos = null; part = null; sub = 0; $("#smTag").textContent = XL("እየተጫነ…", "Loading…"); D = await simData(mk[0], tf); idx = 150 + Math.floor(Math.random() * 100); $("#smTag").textContent = D.real ? (D.src === "fx" ? XL("እውነተኛ የForex ዳታ · ቀኑ ተደብቋል", "Real forex data · date hidden") : XL("ተቀራራቢ እውነተኛ ዳታ · ቀኑ ተደብቋል", "Close real-market data · date hidden")) : XL("ምናባዊ ዳታ (ዳታ አልተገኘም)", "Simulated data (no data available)"); draw(); if (was) startAuto(); else stopAuto(); };
+    pos = { side, e, sl, tp, u, prop: isProp() }; posLines(); draw(); toast(side === "buy" ? XL("▲ Buy ገብተሃል", "▲ Bought") : XL("▼ Sell ገብተሃል", "▼ Sold")); };
+  const load = async () => { autoClose(); drw = []; tmp = null; const was = playing; if (auto) { clearInterval(auto); auto = null; } pos = null; part = null; sub = 0; $("#smTag").textContent = XL("እየተጫነ…", "Loading…"); D = await simData(mk[0], tf); if (!box.isConnected) return; D.ts = tfS(); D.t0 = 1577836800 + Math.floor(Math.random() * 300) * 86400; idx = 150 + Math.floor(Math.random() * 100); posLines(); setAll(); fit(); $("#smTag").textContent = D.real ? (D.src === "fx" ? XL("እውነተኛ የForex ዳታ · ቀኑ ተደብቋል", "Real forex data · date hidden") : XL("ተቀራራቢ እውነተኛ ዳታ · ቀኑ ተደብቋል", "Close real-market data · date hidden")) : XL("ምናባዊ ዳታ (ዳታ አልተገኘም)", "Simulated data (no data available)"); draw(); if (was) startAuto(); else stopAuto(); };
   $$("#smM button").forEach(b => b.onclick = () => { $$("#smM button").forEach(x => x.classList.remove("on")); b.classList.add("on"); mk = SIMM[+b.dataset.i]; mode === "live" ? liveLoad() : load(); });
   $$("#smT [data-tf]").forEach(b => b.onclick = () => { $$("#smT [data-tf]").forEach(x => x.classList.remove("on")); b.classList.add("on"); tf = b.dataset.tf; mode === "live" ? liveLoad() : load(); });
-  $("#smNew").onclick = load; $("#smNext").onclick = () => { if (part) { const k = D.c[idx + 1]; part = null; sub = 0; idx++; if (pos) { const hitSL = pos.side === "buy" ? k.l <= pos.sl : k.h >= pos.sl, hitTP = pos.side === "buy" ? k.h >= pos.tp : k.l <= pos.tp; if (hitSL) closePos(pos.sl, "SL"); else if (hitTP) closePos(pos.tp, "TP 🎯"); } draw(); } else step(); }; $("#smBuy").onclick = () => open("buy"); $("#smSell").onclick = () => open("sell");
-  $("#smClose").onclick = () => { if (pos) { closePos((part || D.c[idx]).c, XL("በእጅ", "Manual")); draw(); } };
+  $("#smNew").onclick = load; $("#smNext").onclick = () => { if (part) { const k = D.c[idx + 1]; part = null; sub = 0; idx++; hit(k); draw(); } else step(); }; $("#smBuy").onclick = () => open("buy"); $("#smSell").onclick = () => open("sell");
+  $("#smMid").onclick = () => { if (pos) $("#smClose").click(); };
+  $("#smClose").onclick = () => { if (pos) { closePos(exitPx((part || D.c[idx]).c), XL("በእጅ", "Manual")); draw(); } };
   $("#smAuto").onclick = () => { if (auto) stopAuto(); else startAuto(); };
   $("#smSpd").onchange = e => { spd = +e.target.value; if (auto) startAuto(); };
-  $("#smRR").onchange = e => rr = +e.target.value; $("#smRisk").onchange = e => risk = +e.target.value;
+  $("#smRR").onchange = e => { rr = +e.target.value; draw(); }; $("#smRisk").onchange = e => { risk = +e.target.value; draw(); };
   $("#smReset").onclick = () => { if (!confirm(XL("ሂሳቡ ወደ መነሻ ካፒታሉ ይመለሳል፣ ታሪኩም ይጠፋል። እርግጠኛ ነህ?", "Balance returns to your starting capital and history is cleared. Sure?"))) return; st.bal = st.start; st.hist = []; simSave(st); stats(); };
-  addEventListener("resize", () => { if (D && location.hash.startsWith("#/sim")) draw(); });
-  function autoClose() { if (pos && D) closePos((part || D.c[idx]).c, XL("በራሱ ተዘግቷል", "Auto-closed")); }
+  addEventListener("resize", () => { if (D && box.isConnected) ovDraw(); });
+  function autoClose() { if (pos && D) closePos(exitPx((part || D.c[idx]).c), XL("በራሱ ተዘግቷል", "Auto-closed")); }
   const onLeave = () => { if (!location.hash.startsWith("#/sim")) { autoClose(); removeEventListener("hashchange", onLeave); } };
   addEventListener("hashchange", onLeave); addEventListener("pagehide", () => autoClose());
   const capSet = v => { v = Math.round(+v * 100) / 100; if (!(v >= 10)) return toast(XL("ቢያንስ $10 አስገባ", "Enter at least $10"), 1); if (st.hist.length && !confirm(XL("ሂሳቡና ታሪኩ በአዲሱ ካፒታል ከአዲስ ይጀምራሉ። እሺ?", "Balance and history will restart with the new capital. OK?"))) return; st.start = v; st.bal = v; st.hist = []; pos = null; simSave(st); stats(); draw(); toast(XL("ካፒታሉ ተቀይሯል", "Capital set") + ": $" + v); };
@@ -1467,18 +1505,18 @@ async function simPage() {
   const TFMS = { "15m": 9e5, "1h": 36e5, "4h": 144e5 }, WSM = { "XAU/USD": "paxgusdt", "EUR/USD": "eurusdt", "BTC/USD": "btcusdt" };
   const wsClose = () => { if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; } };
   const liveTick = px => { if (!D || mode !== "live") return; const now = Date.now(), tfm = TFMS[tf] || 36e5; let last = D.c[idx];
-    if (now >= D.end) { D.end = Math.floor(now / tfm) * tfm + tfm; D.c.push({ o: last.c, h: px, l: px, c: px }); if (D.c.length > 400) { D.c.shift(); drw.forEach(d => { d.p1.i--; if (d.p2) d.p2.i--; }); } idx = D.c.length - 1; last = D.c[idx]; }
+    if (now >= D.end) { D.end = Math.floor(now / tfm) * tfm + tfm; D.c.push({ o: last.c, h: px, l: px, c: px }); idx = D.c.length - 1; last = D.c[idx]; }
     last.c = px; last.h = Math.max(last.h, px); last.l = Math.min(last.l, px);
-    if (pos) { const hitSL = pos.side === "buy" ? px <= pos.sl : px >= pos.sl, hitTP = pos.side === "buy" ? px >= pos.tp : px <= pos.tp; if (hitSL) closePos(pos.sl, "SL"); else if (hitTP) closePos(pos.tp, "TP 🎯"); }
+    hit({ l: px, h: px });
     if (!D.dt || now - D.dt > 400) { D.dt = now; draw(); } };
   const liveLoad = async () => { autoClose(); drw = []; tmp = null; if (auto) { clearInterval(auto); auto = null; } if (poll) clearInterval(poll); poll = null; wsClose(); pos = null; part = null; sub = 0; $("#smTag").textContent = XL("እየተጫነ…", "Loading…");
     const j = await liveFetch(); if (!j) { toast(XL("የLive ዳታ አልተገኘም — ወደ ልምምድ ተመልሷል", "Live data unavailable — switched to practice"), 1); setMode("practice"); return; }
     const tfm = TFMS[tf] || 36e5;
-    D = { real: true, src: "fx", c: j.c.map(k => ({ o: k[0], h: k[1], l: k[2], c: k[3] })), end: Math.floor(Date.now() / tfm) * tfm + tfm }; idx = D.c.length - 1; draw();
+    D = { real: true, src: "fx", c: j.c.map(k => ({ o: k[0], h: k[1], l: k[2], c: k[3] })), end: Math.floor(Date.now() / tfm) * tfm + tfm }; idx = D.c.length - 1; D.ts = tfS(); D.t0 = Math.floor((Math.floor(Date.now() / tfm) * tfm - new Date().getTimezoneOffset() * 6e4) / 1000) - idx * D.ts; posLines(); setAll(); fit(); draw();
     const slow = () => { $("#smTag").textContent = "🔴 LIVE · " + XL("ዋጋው በየ~10 ደቂቃ ይታደሳል", "updates every ~10 min");
       poll = setInterval(async () => { if (!location.hash.startsWith("#/sim") || mode !== "live") { clearInterval(poll); poll = null; return; } const n = await liveFetch(); if (!n) return;
-        const nc = n.c.map(k => ({ o: k[0], h: k[1], l: k[2], c: k[3] })); for (const k of nc.slice(-3)) if (pos) { const hitSL = pos.side === "buy" ? k.l <= pos.sl : k.h >= pos.sl, hitTP = pos.side === "buy" ? k.h >= pos.tp : k.l <= pos.tp; if (hitSL) closePos(pos.sl, "SL"); else if (hitTP) closePos(pos.tp, "TP 🎯"); }
-        D.c = nc; idx = nc.length - 1; draw(); }, 60000); };
+        const nc = n.c.map(k => ({ o: k[0], h: k[1], l: k[2], c: k[3] })); for (const k of nc.slice(-3)) hit(k);
+        D.c = nc; idx = nc.length - 1; D.t0 = Math.floor((Math.floor(Date.now() / tfm) * tfm - new Date().getTimezoneOffset() * 6e4) / 1000) - idx * D.ts; setAll(); draw(); }, 60000); };
     const wsym = WSM[mk[0]]; if (!wsym || !("WebSocket" in window)) return slow();
     let k = 0, got = false; const base = D.c[idx].c;
     try { ws = new WebSocket("wss://stream.binance.com:9443/ws/" + wsym + "@miniTicker"); } catch (e) { return slow(); }
@@ -1494,14 +1532,16 @@ async function simPage() {
     if (lv) liveLoad(); else { if (poll) { clearInterval(poll); poll = null; } wsClose(); playing = true; load(); } };
   $$(".x27-mode:not(.x27-acct) button").forEach(b => b.onclick = () => { if (b.dataset.md !== mode) setMode(b.dataset.md); });
   $$(".x27-acct button").forEach(b => b.onclick = () => { if ((st.acct || "practice") === b.dataset.ac) return; autoClose(); st.acct = b.dataset.ac; simSave(st); propUI(); stats(); draw(); });
-  const toPt = ev => { const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, yy = ev.clientY - r.top; if (!TX) return null; return { i: TX.a + x / TX.cw - .5, p: TX.hi - (yy - 10) / (TX.H - 30) * (TX.hi - TX.lo) }; };
-  const setTool = t => { tool = t; $$("#smDraw [data-tl]").forEach(x => x.classList.toggle("on", x.dataset.tl === t && t !== "undo" && t !== "clr") ); if (!t) $$("#smDraw [data-tl]")[0].classList.add("on"); cv.style.touchAction = t ? "none" : "auto"; cv.style.cursor = t ? "crosshair" : "default"; };
-  $$("#smDraw [data-tl]").forEach(b => b.onclick = () => { const t = b.dataset.tl; if (t === "undo") { drw.pop(); draw(); return; } if (t === "clr") { drw = []; draw(); return; } setTool(t); });
-  cv.addEventListener("pointerdown", ev => { if (!tool || !D) return; ev.preventDefault(); const p = toPt(ev); if (!p) return; if (tool === "h") { drw.push({ k: "h", p1: p }); draw(); return; } tmp = { k: tool, p1: p, p2: p }; try { cv.setPointerCapture(ev.pointerId); } catch (e) {} draw(); });
-  cv.addEventListener("pointermove", ev => { if (!tmp) return; ev.preventDefault(); const p = toPt(ev); if (p) { tmp.p2 = p; draw(); } });
-  const up = ev => { if (!tmp) return; const p = toPt(ev); if (p) tmp.p2 = p; if (Math.abs(tmp.p2.i - tmp.p1.i) > .3 || Math.abs(tmp.p2.p - tmp.p1.p) > 0) drw.push(tmp); tmp = null; draw(); };
-  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", () => { tmp = null; draw(); });
-  $("#smShare").onclick = () => { const A = acct(), h = A.hist, lt = h[h.length - 1]; let img = ""; try { const c2 = document.createElement("canvas"), k = Math.min(1, 720 / cv.width); c2.width = cv.width * k; c2.height = cv.height * k; c2.getContext("2d").drawImage(cv, 0, 0, c2.width, c2.height); img = c2.toDataURL("image/jpeg", .75); } catch (e) {} totwShare({ img, pair: mk[1], side: lt ? lt.side : "buy", res: lt ? (lt.pnl >= 0 ? "+" : "−") + "$" + Math.abs(lt.pnl).toFixed(2) + (isProp() ? " · Challenge" : "") : "" }); };
+  const toPt = ev => { const r = box.getBoundingClientRect(), x = ev.clientX - r.left, yy = ev.clientY - r.top, i = chart.timeScale().coordinateToLogical(x), p = ser.coordinateToPrice(yy); return i == null || p == null ? null : { i, p }; };
+  const setTool = t => { tool = t; $$("#smDraw [data-tl]").forEach(x => x.classList.toggle("on", x.dataset.tl === t)); ov.style.pointerEvents = t ? "auto" : "none"; ov.style.touchAction = t ? "none" : "auto"; ov.style.cursor = t ? "crosshair" : "default"; };
+  const fsSet = on => { sbox.classList.toggle("max", on); if (on) { try { (sbox.requestFullscreen || sbox.webkitRequestFullscreen).call(sbox).then(() => { try { screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} }).catch(() => {}); } catch (e) {} } else if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} } setTimeout(ovDraw, 300); };
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && sbox.classList.contains("max")) { sbox.classList.remove("max"); setTimeout(ovDraw, 300); } });
+  $$("#smDraw [data-tl]").forEach(b => b.onclick = () => { const t = b.dataset.tl; if (t === "undo") { drw.pop(); ovDraw(); return; } if (t === "clr") { drw = []; ovDraw(); return; } if (t === "fit") { fit(); return; } if (t === "fs") { fsSet(!sbox.classList.contains("max")); return; } setTool(t); });
+  ov.addEventListener("pointerdown", ev => { if (!tool || !D) return; ev.preventDefault(); const p = toPt(ev); if (!p) return; if (tool === "h") { drw.push({ k: "h", p1: p }); ovDraw(); setTool(""); return; } tmp = { k: tool, p1: p, p2: p }; try { ov.setPointerCapture(ev.pointerId); } catch (e) {} ovDraw(); });
+  ov.addEventListener("pointermove", ev => { if (!tmp) return; ev.preventDefault(); const p = toPt(ev); if (p) { tmp.p2 = p; ovDraw(); } });
+  const up = ev => { if (!tmp) return; const p = toPt(ev); if (p) tmp.p2 = p; if (Math.abs(tmp.p2.i - tmp.p1.i) > .3 || Math.abs(tmp.p2.p - tmp.p1.p) > 0) drw.push(tmp); tmp = null; ovDraw(); setTool(""); };
+  ov.addEventListener("pointerup", up); ov.addEventListener("pointercancel", () => { tmp = null; ovDraw(); });
+  $("#smShare").onclick = () => { const A = acct(), h = A.hist, lt = h[h.length - 1]; let img = ""; try { const sc = chart.takeScreenshot(), c2 = document.createElement("canvas"), k = Math.min(1, 720 / sc.width); c2.width = Math.round(sc.width * k); c2.height = Math.round(sc.height * k); const g = c2.getContext("2d"); g.drawImage(sc, 0, 0, c2.width, c2.height); if (ov.width) g.drawImage(ov, 0, 0, c2.width, c2.height); img = c2.toDataURL("image/jpeg", .78); } catch (e) {} totwShare({ img, pair: mk[1], side: lt ? lt.side : "buy", res: lt ? (lt.pnl >= 0 ? "+" : "−") + "$" + Math.abs(lt.pnl).toFixed(2) + (isProp() ? " · Challenge" : "") : "" }); };
   propUI(); stats(); await load();
 }
 
