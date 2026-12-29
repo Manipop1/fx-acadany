@@ -296,7 +296,45 @@ html,body{overflow-x:hidden;max-width:100%}
 .vl-acc{position:absolute;top:10px;right:10px;font:800 11px/1 Inter,"Noto Sans Ethiopic",sans-serif;padding:5px 8px;border-radius:8px;background:#06101dcc;color:#f6d77a}.vl-acc.vip{background:linear-gradient(135deg,#f2c94c,#b8860b);color:#06101d}
 .vl-card.lk .vl-th img{filter:blur(3px) brightness(.5)}.vl-card.lk .vl-play{display:none}
 .vl-lk{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#06101dcc;border:2px solid #f2c94c}
-</style></head><body>
+</style><style id="x27css">
+.x27-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.x27-f{display:flex;flex-direction:column;gap:6px;color:var(--txt);transition:transform .2s,border-color .2s}
+.x27-f:hover{transform:translateY(-3px);border-color:#f2c94c88}
+.x27-fi{font-size:28px;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(140deg,#f2c94c26,#f2c94c08);border:1px solid #f2c94c33;margin-bottom:4px}
+.x27-f b{font-size:15.5px}
+.x27-hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.x27-hub a{display:flex;align-items:center;gap:12px;color:var(--txt)}
+.x27-hub a div{flex:1;display:flex;flex-direction:column;gap:2px}
+.x27-hi{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#fff1b8,#f2c94c 45%,#b8860b);color:#06101d;font-weight:900;font-size:20px}
+.x27-gm{margin:0 0 14px;display:flex;flex-direction:column;gap:14px;border-color:#f2c94c44;background:linear-gradient(135deg,#f2c94c14,transparent 60%)}
+.x27-lv{display:flex;align-items:center;gap:14px}
+.x27-lv>div:nth-child(2){flex:1;display:flex;flex-direction:column}
+.x27-lv b{font-size:20px}
+.x27-ic{font-size:40px}
+.x27-st{text-align:center;display:flex;flex-direction:column;padding:8px 14px;border-radius:14px;background:#ff6b0014;border:1px solid #ff8a3d44}
+.x27-st b{font-size:20px}
+.x27-bd{display:flex;flex-wrap:wrap;gap:8px}
+.x27-bd span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid #ffffff14;background:#ffffff06;font-size:18px;filter:grayscale(1);opacity:.45}
+.x27-bd span.on{filter:none;opacity:1;border-color:#f2c94c55;background:#f2c94c14}
+.x27-bd em{font-style:normal;font-size:12px;font-weight:700}
+.x27-ql{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.x27-vb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;border-color:#38bdf866;background:#38bdf812}
+.x27-vb span{flex:1;min-width:200px}
+.x27-qo{display:flex;flex-direction:column;gap:10px}
+.x27-qo button{justify-content:flex-start;text-align:left;white-space:normal;line-height:1.35;padding:14px 16px}
+.x27-qo button.x27-ok{background:#16a34a33!important;border-color:#22c55e!important;color:#bbf7d0!important}
+.x27-qo button.x27-no{background:#ef444433!important;border-color:#ef4444!important;color:#fecaca!important}
+.x27-sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.x27-gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.x27-bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:12px}
+.x27-bars i{flex:1;background:linear-gradient(180deg,#f2c94c,#b8860b);border-radius:4px 4px 0 0;min-width:2px}
+.x27-ck{display:flex;flex-direction:column;gap:10px}
+.x27-ck label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4;cursor:pointer}
+.x27-ck input{width:20px;height:20px;flex:none;accent-color:#f2c94c;margin-top:1px}
+@media (max-width:900px){.x27-grid,.x27-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.x27-gl{grid-template-columns:1fr}.x27-grid{gap:10px}.x27-f{padding:14px}.x27-f small{font-size:12px}.x27-hub{grid-template-columns:1fr}.x27-lv{flex-wrap:wrap}.x27-ic{font-size:32px}}
+</style>
+</head><body>
 <div class="demo" id="demoBar" style="display:none">DEMO (ሙከራ) — ዳታው በዚህ ብራውዘር ብቻ ይቀመጣል።</div>
 <header class="top"><div class="wrap bar"><a class="logo" href="#/"><span class="mk"><img class="lg" src="data:image/webp;base64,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" alt="Mani Pop"></span><span><b>POP TRADE</b><small>MANI POP · FOREX ACADEMY</small></span></a>
 <nav class="main"><a href="#/">መነሻ</a><a href="#/courses">ኮርሶች</a><a href="#/videos">ቪዲዮዎች</a><a href="#/posts">ፖስቶች</a><a href="#/tools">መሳሪያዎች</a><a href="#/books">መጽሐፍት</a><a href="#/community">ማህበረሰብ</a></nav><button class="btn sm line" id="langBtn" type="button" aria-label="Language">EN</button><span class="acct" id="acct"></span><button class="btn sm line" id="menuBtn" aria-label="ሜኑ">☰</button></div></header>
@@ -413,7 +451,7 @@ async function fireStore() {
   let pendingName = "";
   async function profile(u) {
     let p = null; try { const s = await R.get(r("users/" + u.uid)); p = s.exists() ? s.val() : null; } catch (e) {}
-    if (!p) { p = { name: pendingName || u.displayName || "ተማሪ", createdAt: Date.now() }; try { await R.set(r("users/" + u.uid), p); } catch (e) { console.error(e); } }
+    if (!p) { p = { name: pendingName || u.displayName || "ተማሪ", createdAt: Date.now() }; let rf = ""; try { rf = localStorage.getItem("pt_ref") || ""; } catch (e) {} if (rf && rf !== u.uid) p.refBy = rf; try { await R.set(r("users/" + u.uid), p); } catch (e) { console.error(e); } if (p.refBy) { try { await R.set(r("refs/" + p.refBy + "/" + u.uid), { name: String(p.name).slice(0, 40), ts: Date.now() }); localStorage.removeItem("pt_ref"); } catch (e) { console.warn(e); } } }
     pendingName = "";
     return { uid: u.uid, ...p, login: emailToLogin(u.email) };
   }
@@ -424,6 +462,10 @@ async function fireStore() {
     async signUp(name, login, pw) { pendingName = name; const c = await A.createUserWithEmailAndPassword(auth, loginToEmail(login), pw); try { await A.updateProfile(c.user, { displayName: name }); } catch (e) {} },
     signIn: (login, pw) => A.signInWithEmailAndPassword(auth, loginToEmail(login), pw),
     signOut: () => A.signOut(auth),
+    async idToken() { const u = auth.currentUser; return u ? await u.getIdToken() : ""; },
+    emailInfo() { const u = auth.currentUser; if (!u || !u.email) return null; return { email: u.email, real: !u.email.endsWith("@" + CONFIG.phoneDomain), verified: !!u.emailVerified }; },
+    verifyEmail() { const u = auth.currentUser; return u ? A.sendEmailVerification(u) : Promise.resolve(); },
+    async reloadUser() { const u = auth.currentUser; if (!u) return false; await u.reload(); return !!auth.currentUser.emailVerified; },
     reset: login => A.sendPasswordResetEmail(auth, loginToEmail(login)),
     async isAdmin() { const u = auth.currentUser; if (!u) return false; try { return (await R.get(r("admins/" + u.uid))).val() === true; } catch (e) { return false; } },
     async get(p) { try { const s = await R.get(r(p)); return s.exists() ? s.val() : null; } catch (e) { return null; } },
@@ -502,6 +544,9 @@ function buildRules() {
     progress: { $uid: { ".read": `auth != null && (auth.uid === $uid || ${A})`, ".write": "auth != null && auth.uid === $uid" } },
     journal: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } },
     payments: { ".read": A, $uid: { ".read": `auth != null && (auth.uid === $uid || ${A})`, $id: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending')` } } },
+    board: { ".read": true, $m: { $uid: { ".write": `(auth != null && auth.uid === $uid) || ${A}`, ".validate": "!newData.exists() || (newData.hasChildren(['name','r','n']) && newData.child('r').isNumber() && newData.child('n').isNumber() && newData.child('n').val() <= 1000 && newData.child('name').isString() && newData.child('name').val().length <= 40)" } } },
+    refs: { ".read": A, $ref: { ".read": `auth != null && (auth.uid === $ref || ${A})`, $uid: { ".write": `${A} || (auth != null && auth.uid === $uid && $ref !== $uid && !data.exists())` } } },
+    bookings: { ".read": A, $uid: { ".read": `auth != null && (auth.uid === $uid || ${A})`, $id: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending')` } } },
     chat: { ".read": "auth != null", ".indexOn": ["createdAt"], $id: { ".write": `${A} || (auth != null && !data.exists() && newData.child('uid').val() === auth.uid && !newData.child('admin').exists() && newData.child('text').isString() && newData.child('text').val().length <= 500)` } }
   };
   // የድሮው ድረ-ገጽ Rules እንዳሉ ይቀራሉ፤ "academy" ብቻ ይጨመራል
@@ -564,7 +609,7 @@ $("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.ta
 $("#menuBtn").onclick = () => $("nav.main").classList.toggle("open");
 
 async function loadMe(u) {
-  ME = u; ADMIN = false; PLAN = null; PROG = {};
+  ME = u; ADMIN = false; PLAN = null; PROG = {}; if (u) streakTouch();
   if (u) { [ADMIN, PLAN, PROG] = await Promise.all([S.isAdmin(), S.get("plans/" + u.uid), S.get("progress/" + u.uid).then(x => x || {})]); }
   if (u && !memberActive(PLAN) && S.legacy && await S.legacy(u.uid)) PLAN = { plan: "vip", until: 4102444800000, legacy: true };
   const a = $("#acct");
@@ -595,7 +640,11 @@ function deboBlock() {
   return `<section class="blk wrap"><a class="debo" href="${esc(D.url)}" target="_blank" rel="noopener"><div class="d-ic">₮</div><div class="d-tx"><span class="eyebrow">USDT ↔ ብር</span><h3>${esc(D.title)}</h3><p>${esc(D.text)}</p></div><span class="btn gold lg">ወደ ${esc(D.title)} ${IC.arrow}</span></a></section>`;
 }
 function liveBlock(full) {
-  const L = SET.live || {}; if (!L.on || !L.url) return "";
+  const L = SET.live || {}; if (!L.on) return "";
+  if (L.mode === "own" && L.room) { const head0 = `<div class="lv-h"><span class="dot"></span><b>LIVE አሁን</b><span class="mut">${esc(L.title || "Live ትምህርት")}</span></div>`;
+    if (!ME) return `<a class="lvbox lvlink" href="#/login/up">${head0}<div class="lv-cta"><span class="lv-ic">LIVE</span><div><b>${XL("Live ለማየት አካውንት ክፈት — ነጻ ነው", "Create a free account to watch the live")}</b><span class="mut small">${XL("ተመዝገብ ወይም ግባ", "Sign up or log in")}</span></div><span class="btn gold">${XL("ተመዝገብ", "Sign up")}</span></div></a>`;
+    return `<div class="lvbox">${head0}<div class="vid" style="margin:0"><iframe src="https://vdo.ninja/?view=${encodeURIComponent(L.room)}&autoplay=1&cleanoutput&label=${encodeURIComponent(ME.name || "")}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Live"></iframe></div><p class="small mut" style="margin:8px 2px 0">${XL("ድምፅ ካልተሰማ ቪዲዮውን አንዴ ነካ አድርግ። ጥያቄ ካለህ ከታች ባለው ቻት ጻፍ።", "No sound? Tap the video once. Questions? Write in the chat below.")}</p></div>`; }
+  if (!L.url) return "";
   const yt = ytId(L.url), tt = ttId(L.url);
   const head = `<div class="lv-h"><span class="dot"></span><b>LIVE አሁን</b><span class="mut">${esc(L.title || "Live ትምህርት")}</span></div>`;
   if (yt) return `<div class="lvbox">${head}<div class="vid" style="margin:0"><iframe src="https://www.youtube.com/embed/${yt}?autoplay=1&mute=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Live"></iframe></div></div>`;
@@ -652,6 +701,7 @@ async function home() {
   </div></section>
   <section class="blk wrap"><div class="shead"><div><span class="eyebrow">📚 የቪዲዮ ቤተ-መጻሕፍት</span><h2 class="t" style="margin:0">${VLIB.length}+ የForex ቪዲዮ ትምህርቶች</h2><p style="margin:6px 0 0">በአማርኛና በእንግሊዝኛ — ጀማሪ፣ መካከለኛ፣ ከፍተኛ · Price Action፣ SMC፣ ICT</p></div><a class="btn gold sm" href="#/videos">ሁሉንም እይ →</a></div><div class="vl-grid">${["oFUNx1ui9pM", "rppepgfSuvk", "_KRelepN4Ek", "uNWAbUCyebw"].map(i => vlCard(VLIB.find(v => v[0] === i))).join("")}</div></section>
   ${vids.length ? `<section class="blk wrap"><div class="shead"><div><span class="eyebrow">ይማሩ</span><h2 class="t" style="margin:0">ቪዲዮዎችና ፖስቶች</h2></div><a class="btn line sm" href="#/posts">ሁሉንም እይ →</a></div><div class="pgrid">${vids.slice(0, 6).map(p => postCard(p)).join("")}</div></section>` : ""}
+  ${hub27(posts)}
   ${plans()}
   ${deboBlock()}
   <section class="blk wrap"><div class="card about">${(BK.find(b => b.id === "fx") || BK[0] || {}).cover ? `<img src="${(BK.find(b => b.id === "fx") || BK[0]).cover}" alt="Mani Pop">` : ""}<div><span class="eyebrow">መምህሩ</span><h2 class="t" style="margin:0 0 8px">Mani Pop</h2><p class="mut" style="margin:0">የPOP TRADE መስራችና የ${n} የአማርኛ Forex መጽሐፍት ደራሲ። Forexን ለኢትዮጵያውያን ቀላልና ግልጽ በሆነ አማርኛ ያስተምራል።</p>
@@ -684,7 +734,7 @@ async function course(id) {
   if (!c) { view.innerHTML = `<div class="empty">ኮርሱ አልተገኘም</div>`; return; }
   const mine = byOrder(ls.filter(x => x.course === id)), open = memberActive(PLAN);
   view.innerHTML = `<section class="blk wrap"><a href="#/courses" class="small">← ኮርሶች</a><h2 class="t" style="margin-top:10px">${esc(c.title)}</h2><p>${esc(c.desc || "")}</p>
-  <div style="display:flex;flex-direction:column;gap:10px;max-width:760px">${mine.map((l, i) => `<a class="lesson" href="#/lesson/${l.id}"><span class="n ${PROG[l.id] ? "ok" : ""}">${PROG[l.id] ? "✓" : i + 1}</span><span style="flex:1">${esc(l.title)}</span>${l.free ? '<span class="tag free">ነጻ</span>' : accOk(l.vip ? "vip" : "pro") ? '<span class="tag">ክፍት</span>' : l.vip ? '<span class="tag lock">👑 VIP</span>' : '<span class="tag lock">🔒 Pro</span>'}</a>`).join("") || '<div class="empty">ትምህርቶች ገና አልተጨመሩም።</div>'}</div></section>`;
+  <div style="display:flex;flex-direction:column;gap:10px;max-width:760px">${mine.map((l, i) => `<a class="lesson" href="#/lesson/${l.id}"><span class="n ${PROG[l.id] ? "ok" : ""}">${PROG[l.id] ? "✓" : i + 1}</span><span style="flex:1">${esc(l.title)}</span>${l.free ? '<span class="tag free">ነጻ</span>' : accOk(l.vip ? "vip" : "pro") ? '<span class="tag">ክፍት</span>' : l.vip ? '<span class="tag lock">👑 VIP</span>' : '<span class="tag lock">🔒 Pro</span>'}</a>`).join("") || '<div class="empty">ትምህርቶች ገና አልተጨመሩም።</div>'}</div>${ME && mine.length && mine.every(l => PROG[l.id]) ? `<div class="card" style="max-width:760px;margin-top:16px;border-color:var(--gold);display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-size:36px">🏅</span><div style="flex:1"><b>${XL("እንኳን ደስ አለህ! ኮርሱን አጠናቀሃል።", "Congratulations! You completed this course.")}</b><p class="mut small" style="margin:4px 0 0">${XL("ስምህ የተጻፈበትን ሰርተፍኬት አውርድ።", "Download your certificate with your name.")}</p></div><a class="btn gold" href="#/cert/${id}">${XL("ሰርተፍኬት", "Certificate")} →</a></div>` : ""}</section>`;
 }
 async function lesson(id) {
   const l = await S.get("lessons/" + id);
@@ -751,10 +801,10 @@ function books() {
 /* ---------------- TOOLS ---------------- */
 function tools(tab) {
   tab = tab || "lot";
-  const T = [["lot", "የሎት ካልኩሌተር"], ["sess", "የክፍለ-ጊዜ ሰዓት"], ["rr", "R:R እና Expectancy"], ["chart", "ቻርት"]];
+  const T = [["lot", "የሎት ካልኩሌተር"], ["pip", XL("የPip ዋጋ", "Pip value")], ["cal", XL("📅 የዜና ካላንደር", "📅 News calendar")], ["heat", XL("የገንዘብ ጥንካሬ", "Currency strength")], ["sess", "የክፍለ-ጊዜ ሰዓት"], ["rr", "R:R እና Expectancy"], ["comp", XL("የትርፍ እድገት", "Compounding")], ["check", XL("✅ ቼክሊስት", "✅ Checklist")], ["chart", "ቻርት"]];
   view.innerHTML = `<section class="blk wrap"><h2 class="t">የትሬዲንግ መሳሪያዎች</h2><p>ለሁሉም ነጻ።</p><div class="tabs">${T.map(([k, n]) => `<button class="${k === tab ? "on" : ""}" data-t="${k}">${n}</button>`).join("")}</div><div id="tool"></div></section>`;
   $$(".tabs button").forEach(b => b.onclick = () => { location.hash = "#/tools/" + b.dataset.t; });
-  ({ lot: lotTool, sess: sessTool, rr: rrTool, chart: chartTool })[tab]();
+  ({ lot: lotTool, sess: sessTool, rr: rrTool, chart: chartTool, pip: pipTool, cal: calTool, heat: heatTool, comp: compTool, check: checkTool }[tab] || lotTool)();
 }
 function lotTool() {
   $("#tool").innerHTML = `<div class="card" style="max-width:640px"><div class="grid g2">
@@ -829,16 +879,18 @@ document.addEventListener("click", e => { const t = e.target.closest && e.target
 async function me() {
   if (!ME) return needLogin();
   const [ls, jr] = await Promise.all([S.list("lessons"), S.list("journal/" + ME.uid)]);
+  const certs = (await certCourses()).length;
   const done = ls.filter(l => PROG[l.id]).length, trades = newest(jr), tot = trades.reduce((s, t) => s + (+t.r || 0), 0), wins = trades.filter(t => +t.r > 0).length;
   view.innerHTML = `<section class="blk wrap"><div class="pf"><label class="pf-av" title="ፎቶ ቀይር">${avatar(ME, "av-l")}<span class="pf-cam">📷</span><input type="file" id="pfFile" accept="image/*" hidden></label><div><h2 class="t" style="margin:0">ሰላም፣ ${esc(ME.name)}</h2><p style="margin:4px 0 8px">${esc(ME.login)}</p><div class="row" style="gap:8px"><button class="btn sm line" type="button" id="pfPick">📷 ፕሮፋይል ፎቶ ቀይር</button>${ME.photo ? '<button class="btn sm line" type="button" id="pfDel">ፎቶውን አጥፋ</button>' : ""}</div></div></div>
+  ${verifyBar()}${gamifyCard(done, trades.length, certs)}<div class="x27-ql"><a class="btn sm line" href="#/cert">🏅 ${XL("ሰርተፍኬቶቼ", "My certificates")}${certs ? " (" + certs + ")" : ""}</a><a class="btn sm line" href="#/contest">🏆 ${XL("ውድድር", "Contest")}</a><a class="btn sm line" href="#/refer">🎁 ${XL("ጓደኛ ጋብዝ", "Invite")}</a><a class="btn sm line" href="#/quiz">🧠 ${XL("ፈተና", "Quiz")}</a><a class="btn sm line" href="#/mentor">🎯 ${XL("ሜንተርሺፕ", "Mentorship")}</a></div>
   <div class="grid g4"><div class="card stat"><b>${planName(PLAN)}</b><span class="mut small">${memberActive(PLAN) ? (PLAN.plan === "vip" ? "ዘላቂ" : "እስከ " + fmtDate(PLAN.until)) : '<a href="#/pay/pro">አሻሽል</a>'}</span></div><div class="card stat"><b>${done}/${ls.length}</b><span class="mut small">ትምህርቶች</span></div><div class="card stat"><b>${trades.length}</b><span class="mut small">ትሬዶች በJournal</span></div><div class="card stat"><b>${tot >= 0 ? "+" : ""}${tot.toFixed(1)}R</b><span class="mut small">${trades.length ? Math.round(wins / trades.length * 100) + "% Win Rate" : "—"}</span></div></div>
   <h3 style="margin-top:26px">የትሬድ Journal</h3>
   <div class="card"><div class="grid g4"><label class="f">ጥንድ<input class="i" id="jP" placeholder="EUR/USD"></label><label class="f">አቅጣጫ<select class="i" id="jS"><option>Buy</option><option>Sell</option></select></label><label class="f">ውጤት (R)<input class="i" id="jR" type="number" step="0.1" placeholder="2 ወይም -1"></label><label class="f">ማስታወሻ<input class="i" id="jN" placeholder="ለምን ገባሁ? ህግ ተከተልኩ?"></label></div><button class="btn gold" id="jAdd" style="margin-top:12px">መዝግብ</button></div>
   <div class="tw" style="margin-top:12px"><table class="t"><tr><th>ቀን</th><th>ጥንድ</th><th>አቅጣጫ</th><th>R</th><th>ማስታወሻ</th><th></th></tr>${trades.map(t => `<tr><td>${fmtDate(t.createdAt)}</td><td>${esc(t.pair)}</td><td>${esc(t.side)}</td><td style="color:${+t.r >= 0 ? "var(--grn)" : "var(--red)"}">${+t.r > 0 ? "+" : ""}${esc(t.r)}</td><td class="mut">${esc(t.note)}</td><td><button class="btn sm red" data-del="${t.id}">ሰርዝ</button></td></tr>`).join("") || '<tr><td colspan="6" class="mut">ገና ትሬድ አልተመዘገበም</td></tr>'}</table></div>
   <div class="row" style="margin-top:24px;max-width:360px"><button class="btn line" id="outBtn">ውጣ</button></div></section>`;
-  $("#jAdd").onclick = async () => { const pair = $("#jP").value.trim().toUpperCase(), r = $("#jR").value; if (!pair || r === "") return toast("ጥንድና ውጤት ያስገቡ", 1); try { await S.push("journal/" + ME.uid, { pair, side: $("#jS").value, r: +r, note: $("#jN").value.trim().slice(0, 200), createdAt: Date.now() }); toast("ተመዝግቧል"); me(); } catch (e) { toast(errMsg(e), 1); } };
-  $$("[data-del]").forEach(b => b.onclick = async () => { await S.remove("journal/" + ME.uid + "/" + b.dataset.del); me(); });
-  $("#outBtn").onclick = () => S.signOut();
+  $("#jAdd").onclick = async () => { const pair = $("#jP").value.trim().toUpperCase(), r = $("#jR").value; if (!pair || r === "") return toast("ጥንድና ውጤት ያስገቡ", 1); try { await S.push("journal/" + ME.uid, { pair, side: $("#jS").value, r: +r, note: $("#jN").value.trim().slice(0, 200), createdAt: Date.now() }); toast("ተመዝግቧል"); await boardPublish(); me(); } catch (e) { toast(errMsg(e), 1); } };
+  $$("[data-del]").forEach(b => b.onclick = async () => { await S.remove("journal/" + ME.uid + "/" + b.dataset.del); await boardPublish(); me(); });
+  $("#outBtn").onclick = () => S.signOut(); bindVerify();
 }
 
 /* ---------------- LOGIN ---------------- */
@@ -854,9 +906,268 @@ function login(mode) {
   ${S.demo ? '<p class="mut small">DEMO፦ 0922000000 / 123456 (Pro ተማሪ) · Owner፦ 0911000000 / 123456</p>' : ""}</div></div></section>`;
   $$(".tabs button").forEach(b => b.onclick = () => login(b.dataset.m));
   $("#aGo").onclick = async () => { const L = $("#aL").value.trim(), P = $("#aP").value; const b = $("#aGo"); b.disabled = true;
-    try { if (mode === "up") { const n = $("#aN").value.trim(); if (!n) throw { code: "ስም ያስገቡ" }; await S.signUp(n, L, P); S.notify("signup", { name: n }); toast("እንኳን ደህና መጡ!"); } else { await S.signIn(L, P); toast("ገብተዋል"); } location.hash = "#/courses"; }
+    try { if (mode === "up") { const n = $("#aN").value.trim(); if (!n) throw { code: "ስም ያስገቡ" }; await S.signUp(n, L, P); S.notify("signup", { name: n }); if (isEmail(L) && S.verifyEmail) S.verifyEmail().catch(() => {}); toast("እንኳን ደህና መጡ!"); } else { await S.signIn(L, P); toast("ገብተዋል"); } location.hash = "#/courses"; }
     catch (e) { toast(errMsg(e), 1); b.disabled = false; } };
   const rs = $("#aRs"); if (rs) rs.onclick = async () => { const L = $("#aL").value.trim(); if (!isEmail(L)) return toast("የይለፍ ቃል በኢሜል ብቻ ይቀየራል፤ በስልክ የተመዘገቡ Ownerን በTelegram ያግኙ", 1); try { await S.reset(L); toast("ኢሜል ተልኳል"); } catch (e) { toast(errMsg(e), 1); } };
+}
+
+
+/* ================================================================
+   2027 — አዳዲስ ክፍሎች (ሰርተፍኬት፣ ፈተና፣ ውድድር፣ ሪፈራል፣ ሜንተርሺፕ፣ AI ኮች፣ መዝገበ-ቃላት)
+   ================================================================ */
+const XL = (a, e) => { try { return (localStorage.getItem("lang") || "am") === "en" ? e : a; } catch (x) { return a; } };
+const monthKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0"); };
+const monthName = k => new Date(+k.slice(0, 4), +k.slice(4) - 1, 1).toLocaleDateString(XL("am-ET", "en-US"), { month: "long", year: "numeric" });
+
+/* ---- XP / ደረጃ / ተከታታይ ቀናት ---- */
+function streakTouch() {
+  try { const t = new Date().toDateString(), s = JSON.parse(localStorage.getItem("pt_streak") || "{}");
+    if (s.last === t) return s.n || 1;
+    const y = new Date(Date.now() - 864e5).toDateString(), n = s.last === y ? (s.n || 0) + 1 : 1;
+    localStorage.setItem("pt_streak", JSON.stringify({ last: t, n, best: Math.max(n, s.best || 0) })); return n; } catch (e) { return 1; }
+}
+function streakInfo() { try { const s = JSON.parse(localStorage.getItem("pt_streak") || "{}"); return { n: s.n || 1, best: s.best || s.n || 1 }; } catch (e) { return { n: 1, best: 1 }; } }
+const LVL = [[0, "🌱", "ጀማሪ", "Rookie"], [150, "📈", "ተማሪ ትሬደር", "Student Trader"], [400, "🎯", "ዲሲፕሊን ያለው", "Disciplined"], [800, "⚡", "ፕሮ ትሬደር", "Pro Trader"], [1500, "👑", "ማስተር", "Master"]];
+function xpOf(done, trades, quiz, streak) { return done * 20 + trades * 5 + Math.round((quiz || 0) / 10) * 10 + Math.min(streak, 60) * 3; }
+function lvlOf(xp) { let i = 0; LVL.forEach((l, k) => { if (xp >= l[0]) i = k; }); const cur = LVL[i], nx = LVL[i + 1]; return { i, ic: cur[1], name: XL(cur[2], cur[3]), next: nx ? nx[0] : null, pc: nx ? Math.round((xp - cur[0]) / (nx[0] - cur[0]) * 100) : 100 }; }
+function badgesOf(done, trades, quiz, streak, certs) {
+  return [[done >= 1, "🎓", XL("የመጀመሪያ ትምህርት", "First lesson")], [done >= 10, "📚", XL("10 ትምህርቶች", "10 lessons")], [certs >= 1, "🏅", XL("ኮርስ ጨራሽ", "Course finisher")],
+    [trades >= 1, "📝", XL("የመጀመሪያ Journal", "First journal")], [trades >= 20, "📊", XL("20 ትሬዶች", "20 trades")], [quiz >= 80, "🧠", XL("ፈተና 80%+", "Quiz 80%+")],
+    [streak >= 7, "🔥", XL("7 ቀን ተከታታይ", "7-day streak")], [streak >= 30, "💎", XL("30 ቀን ተከታታይ", "30-day streak")]];
+}
+function gamifyCard(done, trades, certs) {
+  const st = streakInfo(), quiz = +(ME && ME.quizBest || 0), xp = xpOf(done, trades, quiz, st.n), lv = lvlOf(xp), B = badgesOf(done, trades, quiz, st.n, certs);
+  return `<div class="card x27-gm"><div class="x27-lv"><span class="x27-ic">${lv.ic}</span><div><small class="mut">${XL("ደረጃህ", "Your level")}</small><b>${lv.name}</b><div class="prog" style="margin-top:6px"><i style="width:${lv.pc}%"></i></div><small class="mut">${xp} XP${lv.next ? " · " + XL("ቀጣዩ ደረጃ", "next level") + " " + lv.next + " XP" : ""}</small></div>
+  <div class="x27-st"><b>🔥 ${st.n}</b><small class="mut">${XL("ተከታታይ ቀን", "day streak")}</small></div></div>
+  <div class="x27-bd">${B.map(([ok, i, t]) => `<span class="${ok ? "on" : ""}" title="${esc(t)}">${i}<em>${t}</em></span>`).join("")}</div></div>`;
+}
+
+/* ---- ማዕከል (ecosystem) እና የአዲስ ክፍሎች ግሪድ — በመነሻ ገጽ ---- */
+function hub27(posts) {
+  const an = newest((posts || []).filter(p => p.cat === "analysis" && accOk(p.access)))[0];
+  const F = [["#/quiz", "🧠", XL("የForex ፈተና", "Forex quiz"), XL("እውቀትህን ፈትን፣ ውጤትህን እይ", "Test your knowledge")],
+    ["#/contest", "🏆", XL("የወሩ ውድድር", "Monthly contest"), XL("በJournal ውጤትህ ተወዳደር", "Compete with your journal")],
+    ["#/coach", "🤖", XL("AI ኮች", "AI coach"), XL("ጥያቄህን በአማርኛ ጠይቅ", "Ask in Amharic or English")],
+    ["#/tools/cal", "📅", XL("የዜና ካላንደር", "News calendar"), XL("NFP፣ CPI… በኢትዮጵያ ሰዓት", "NFP, CPI… in your time")],
+    ["#/mentor", "🎯", XL("1-ለ-1 ሜንተርሺፕ", "1-on-1 mentorship"), XL("ከMani Pop ጋር ቀጠሮ ያዝ", "Book a session with Mani Pop")],
+    ["#/refer", "🎁", XL("ጓደኛ ጋብዝ", "Invite friends"), XL("ጋብዝና ሽልማት አግኝ", "Invite and earn rewards")],
+    ["#/glossary", "📖", XL("የForex መዝገበ-ቃላት", "Forex glossary"), XL("ቃላቱን በቀላሉ ተረዳ", "Terms made simple")],
+    ["#/me", "🏅", XL("ሰርተፍኬቴ እና ደረጃዬ", "My certificates & level"), XL("XP፣ ባጆች፣ ሰርተፍኬት", "XP, badges, certificates")]];
+  const H = [[(SET.debo || {}).url || "https://debohub.com", "₮", "Debo Exchange", XL("USDT በብር ግዛ/ሽጥ", "Buy/sell USDT with birr")], [SET.bookstoreUrl || "https://bookstore.media", "📚", "Book Store", XL("የForex መጽሐፍት", "Forex books")],
+    [SET.youtube || "https://www.youtube.com/@ManiPop", "▶", "YouTube", XL("የMani Pop ቪዲዮዎች", "Mani Pop videos")], ["https://t.me/" + (SET.telegram || "poptraders1"), "✈", "Telegram", XL("ማህበረሰቡን ተቀላቀል", "Join the community")]];
+  return `${an ? `<section class="blk wrap"><div class="shead"><div><span class="eyebrow">📈 ${XL("የዛሬው ትንተና", "Today's analysis")}</span><h2 class="t" style="margin:0">${esc(an.title || XL("የገበያ ትንተና", "Market analysis"))}</h2></div><a class="btn line sm" href="#/posts/analysis">${XL("ሁሉንም ትንተናዎች", "All analysis")} →</a></div><div class="pgrid">${postCard(an, true)}</div></section>` : ""}
+  <section class="blk wrap"><span class="eyebrow">✨ 2027</span><h2 class="t">${XL("አዲስ — ለ2027 የተጨመሩ", "New for 2027")}</h2><p>${XL("ከመማር እስከ መወዳደር — ሁሉም በአንድ ቦታ።", "From learning to competing — all in one place.")}</p>
+  <div class="x27-grid">${F.map(([h, i, t, d]) => `<a class="card x27-f" href="${h}"><span class="x27-fi">${i}</span><b>${t}</b><small class="mut">${d}</small></a>`).join("")}</div></section>
+  <section class="blk wrap"><span class="eyebrow">🌐 ${XL("የMani Pop ማዕከል", "The Mani Pop hub")}</span><h2 class="t">${XL("ሁሉም አገልግሎቶች በአንድ ቦታ", "Every service in one place")}</h2>
+  <div class="x27-hub">${H.map(([u, i, t, d]) => `<a class="card" href="${esc(u)}" target="_blank" rel="noopener"><span class="x27-hi">${i}</span><div><b>${t}</b><small class="mut">${d}</small></div><span>↗</span></a>`).join("")}</div></section>`;
+}
+
+/* ---- ሰርተፍኬት ---- */
+async function certCourses() {
+  if (!ME) return [];
+  const [cs, ls] = await Promise.all([S.list("courses"), S.list("lessons")]);
+  return cs.filter(c => { const m = ls.filter(l => l.course === c.id); return m.length && m.every(l => PROG[l.id]); });
+}
+function drawCert(name, title, date, id) {
+  const c = document.createElement("canvas"); c.width = 1600; c.height = 1131; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 1600, 1131); g.addColorStop(0, "#06101d"); g.addColorStop(1, "#0d2240"); x.fillStyle = g; x.fillRect(0, 0, 1600, 1131);
+  x.strokeStyle = "#f2c94c"; x.lineWidth = 6; x.strokeRect(40, 40, 1520, 1051); x.lineWidth = 1.5; x.strokeRect(62, 62, 1476, 1007);
+  x.textAlign = "center"; x.fillStyle = "#f2c94c"; x.font = "700 30px Inter, 'Noto Sans Ethiopic', sans-serif"; x.fillText("MANI POP · POP TRADE FOREX ACADEMY", 800, 170);
+  x.fillStyle = "#ffffff"; x.font = "800 92px Inter, 'Noto Sans Ethiopic', serif"; x.fillText("CERTIFICATE", 800, 300);
+  x.font = "600 34px Inter, 'Noto Sans Ethiopic', sans-serif"; x.fillStyle = "#cbd5e1"; x.fillText("OF COMPLETION · የማጠናቀቂያ ሰርተፍኬት", 800, 355);
+  x.font = "500 30px Inter, 'Noto Sans Ethiopic', sans-serif"; x.fillText("This certifies that · ይህ የሚያረጋግጠው", 800, 460);
+  x.fillStyle = "#f6d77a"; x.font = "800 84px 'Noto Sans Ethiopic', Inter, sans-serif"; x.fillText(name, 800, 570);
+  x.fillStyle = "#f2c94c"; x.fillRect(500, 600, 600, 3);
+  x.fillStyle = "#cbd5e1"; x.font = "500 30px Inter, 'Noto Sans Ethiopic', sans-serif"; x.fillText("has successfully completed · በተሳካ ሁኔታ አጠናቋል", 800, 670);
+  x.fillStyle = "#ffffff"; x.font = "800 52px 'Noto Sans Ethiopic', Inter, sans-serif"; x.fillText(title, 800, 750);
+  x.font = "600 28px Inter, sans-serif"; x.fillStyle = "#94a3b8"; x.textAlign = "left"; x.fillText("Date: " + date, 150, 960); x.fillText("ID: " + id, 150, 1000);
+  x.textAlign = "right"; x.fillStyle = "#f6d77a"; x.font = "italic 700 46px Georgia, serif"; x.fillText("Mani Pop", 1450, 950); x.fillStyle = "#94a3b8"; x.font = "600 24px Inter, sans-serif"; x.fillText("Instructor · መምህር", 1450, 995);
+  x.beginPath(); x.arc(800, 950, 70, 0, 6.283); x.fillStyle = "#f2c94c"; x.fill(); x.fillStyle = "#06101d"; x.textAlign = "center"; x.font = "900 26px Inter, sans-serif"; x.fillText("POP", 800, 942); x.fillText("TRADE", 800, 972);
+  return c;
+}
+async function certPage(id) {
+  if (!ME) return needLogin();
+  const done = await certCourses();
+  if (!id) {
+    view.innerHTML = `<section class="blk wrap"><h2 class="t">🏅 ${XL("ሰርተፍኬቶቼ", "My certificates")}</h2><p>${XL("አንድን ኮርስ ሙሉ በሙሉ ስትጨርስ ስምህ የተጻፈበት ሰርተፍኬት ታወርዳለህ።", "Finish every lesson in a course to download a certificate with your name.")}</p>
+    <div class="grid g2">${done.map(c => `<a class="card" href="#/cert/${c.id}"><b>🏅 ${esc(c.title)}</b><span class="mut small">${XL("ሰርተፍኬቱን እይ / አውርድ", "View / download certificate")} →</span></a>`).join("") || `<div class="card mut">${XL("ገና ያጠናቀቅከው ኮርስ የለም — ትምህርቶቹን ጨርሰህ ተመለስ።", "No completed course yet — finish the lessons and come back.")} <a href="#/courses">${XL("ኮርሶች", "Courses")} →</a></div>`}</div></section>`;
+    return;
+  }
+  const c = done.find(x => x.id === id);
+  if (!c) { view.innerHTML = `<section class="blk wrap"><div class="card">${XL("ይህን ኮርስ ገና አላጠናቀቅክም።", "You haven't completed this course yet.")} <a href="#/course/${esc(id)}">${XL("ወደ ኮርሱ", "Go to course")} →</a></div></section>`; return; }
+  const cid = (ME.uid.slice(0, 5) + "-" + id.slice(-4)).toUpperCase(), cv = drawCert(ME.name, c.title, new Date().toLocaleDateString("en-GB"), cid);
+  view.innerHTML = `<section class="blk wrap"><a class="small" href="#/cert">← ${XL("ሰርተፍኬቶቼ", "My certificates")}</a><h2 class="t" style="margin-top:10px">🏅 ${esc(c.title)}</h2><div class="card" style="padding:10px"><img id="certImg" alt="certificate" style="width:100%;border-radius:12px;display:block"></div>
+  <div class="row" style="margin-top:14px;gap:10px"><a class="btn gold" id="certDl" download="POP-TRADE-certificate.png">⬇ ${XL("አውርድ (PNG)", "Download (PNG)")}</a>${navigator.share ? `<button class="btn line" id="certSh">↗ ${XL("አጋራ", "Share")}</button>` : ""}</div></section>`;
+  const url = cv.toDataURL("image/png"); $("#certImg").src = url; $("#certDl").href = url;
+  const sh = $("#certSh"); if (sh) sh.onclick = () => cv.toBlob(b => { const f = new File([b], "certificate.png", { type: "image/png" }); navigator.share({ files: [f], title: "POP TRADE Certificate" }).catch(() => {}); });
+}
+
+/* ---- ፈተና (Quiz) ---- */
+const QZ = [
+  ["Forex ውስጥ \"Pip\" ምንድነው?", "What is a \"pip\" in Forex?", ["የዋጋ እንቅስቃሴ ትንሹ መለኪያ", "The smallest unit of price movement"], [["የብሮከር ክፍያ", "A broker fee"], ["የአካውንት መጠን", "Account size"], ["የገበያ ሰዓት", "A market session"]]],
+  ["1 Standard Lot ስንት units ነው?", "How many units is 1 standard lot?", ["100,000", "100,000"], [["1,000", "1,000"], ["10,000", "10,000"], ["1,000,000", "1,000,000"]]],
+  ["Stop Loss ለምን ይቀመጣል?", "Why do you set a Stop Loss?", ["ኪሳራን በተወሰነ መጠን ለመገደብ", "To limit the loss to a set amount"], [["ትርፍን ለመጨመር", "To increase profit"], ["ብሮከሩ እንዲከፍል", "So the broker pays"], ["Leverage ለመጨመር", "To raise leverage"]]],
+  ["በአንድ ትሬድ የሚመከረው ስጋት ስንት ነው?", "What risk per trade is usually recommended?", ["1–2% የአካውንቱ", "1–2% of the account"], [["10–20%", "10–20%"], ["50%", "50%"], ["ሙሉ አካውንቱ", "The whole account"]]],
+  ["R:R 1:3 ማለት ምን ማለት ነው?", "What does an R:R of 1:3 mean?", ["1 ለማጣት ስጋት 3 ለማግኘት", "Risk 1 to make 3"], [["3 ትሬድ 1 ቀን", "3 trades a day"], ["3% ስጋት", "3% risk"], ["1 lot በ3 ጥንዶች", "1 lot on 3 pairs"]]],
+  ["ትልቁ የForex እንቅስቃሴ በምን ሰዓት ነው?", "When is Forex usually most active?", ["የለንደን እና የኒውዮርክ ሰዓት ሲገናኙ", "When London and New York overlap"], [["እሁድ ማታ", "Sunday night"], ["የሲድኒ ሰዓት ብቻ", "Sydney session only"], ["ቅዳሜ", "Saturday"]]],
+  ["NFP ምንድነው?", "What is NFP?", ["የአሜሪካ የስራ ስምሪት ሪፖርት", "The US jobs report"], [["የወርቅ ዋጋ", "The gold price"], ["የብሮከር ስም", "A broker name"], ["የቻርት ፓተርን", "A chart pattern"]]],
+  ["Leverage 1:100 ማለት ምን ማለት ነው?", "What does 1:100 leverage mean?", ["በ$1 የ$100 ቦታ መክፈት", "Control $100 with $1"], [["100% ትርፍ", "100% profit"], ["100 ትሬድ በቀን", "100 trades a day"], ["$100 ክፍያ", "$100 fee"]]],
+  ["Support ምንድነው?", "What is support?", ["ዋጋ መውረድ የሚያቆምበት የሚመስል ደረጃ", "A level where price tends to stop falling"], [["የብሮከር ድጋፍ ቡድን", "The broker's help desk"], ["የላይኛው ጣሪያ", "The upper ceiling"], ["የሎት መጠን", "The lot size"]]],
+  ["Order Block በSMC ውስጥ ምንድነው?", "In SMC, what is an order block?", ["ትልልቅ ተቋማት ትዕዛዝ ያስገቡበት የሚመስል ዞን", "A zone where institutions likely placed orders"], [["የተዘጋ ትሬድ", "A closed trade"], ["የብሮከር ገደብ", "A broker limit"], ["የዜና ሰዓት", "A news time"]]],
+  ["Spread ምንድነው?", "What is the spread?", ["በBid እና Ask መካከል ያለው ልዩነት", "The gap between bid and ask"], [["የቀን ትርፍ", "Daily profit"], ["የSL ርቀት", "The SL distance"], ["የሎት መጠን", "The lot size"]]],
+  ["Revenge trading ምንድነው?", "What is revenge trading?", ["ከኪሳራ በኋላ በንዴት መግባት", "Trading angrily to win back a loss"], [["ጥሩ ስትራቴጂ", "A good strategy"], ["ለረጅም ጊዜ መያዝ", "Holding long term"], ["Hedging", "Hedging"]]],
+  ["Trading Journal ለምን ይጠቅማል?", "Why keep a trading journal?", ["ስህተቶችንና ጥንካሬዎችን ለማወቅ", "To learn your mistakes and strengths"], [["ብሮከሩ ስለሚጠይቅ", "The broker requires it"], ["ታክስ ለመክፈል", "To pay tax"], ["አይጠቅምም", "It doesn't help"]]],
+  ["Higher High እና Higher Low ምን ያሳያሉ?", "What do higher highs and higher lows show?", ["ወደ ላይ የሚሄድ ትሬንድ", "An uptrend"], [["ወደ ታች ትሬንድ", "A downtrend"], ["Range ብቻ", "Only a range"], ["የዜና ቀን", "A news day"]]],
+  ["Margin Call የሚከሰተው መቼ ነው?", "When does a margin call happen?", ["Equity ከሚያስፈልገው Margin በታች ሲወርድ", "When equity falls below required margin"], [["ትርፍ ሲበዛ", "When profit grows"], ["ገበያ ሲዘጋ", "When the market closes"], ["ሎት ሲቀንስ", "When the lot shrinks"]]],
+  ["XAU/USD ምንድነው?", "What is XAU/USD?", ["ወርቅ በዶላር", "Gold priced in US dollars"], [["የአውስትራሊያ ዶላር", "Australian dollar"], ["ብር", "Silver"], ["ቢትኮይን", "Bitcoin"]]]
+];
+function quizPage() {
+  const pick = [...QZ].sort(() => Math.random() - .5).slice(0, 10).map(q => { const opts = [q[2], ...q[3]].sort(() => Math.random() - .5); return { q: XL(q[0], q[1]), ok: XL(q[2][0], q[2][1]), opts: opts.map(o => XL(o[0], o[1])) }; });
+  let i = 0, score = 0;
+  const best = +(ME && ME.quizBest || localStorage.getItem("pt_quiz") || 0);
+  const show = () => {
+    if (i >= pick.length) {
+      const pc = Math.round(score / pick.length * 100), nb = Math.max(best, pc);
+      try { localStorage.setItem("pt_quiz", nb); } catch (e) {}
+      if (ME && pc > (+ME.quizBest || 0)) { S.update("users/" + ME.uid, { quizBest: pc }).then(() => { ME.quizBest = pc; }).catch(() => {}); }
+      view.innerHTML = `<section class="blk wrap" style="max-width:640px"><div class="card" style="text-align:center"><div style="font-size:56px">${pc >= 80 ? "🏆" : pc >= 50 ? "👍" : "📚"}</div><h2 class="t">${score}/${pick.length} · ${pc}%</h2><p class="mut">${pc >= 80 ? XL("በጣም ጥሩ! እውቀትህ ጠንካራ ነው።", "Excellent! Your knowledge is solid.") : pc >= 50 ? XL("ጥሩ ጅምር — ትምህርቶቹን ደግመህ እይ።", "Good start — review the lessons.") : XL("ከመሰረቱ ጀምር — ኮርሶቹ ይረዱሃል።", "Start from the basics — the courses will help.")}</p><p class="small mut">${XL("ከፍተኛ ውጤትህ", "Your best")}: ${nb}%</p><div class="row" style="justify-content:center;gap:10px"><button class="btn gold" id="qzAgain">${XL("እንደገና ሞክር", "Try again")}</button><a class="btn line" href="#/courses">${XL("ኮርሶች", "Courses")}</a></div></div></section>`;
+      $("#qzAgain").onclick = quizPage; return;
+    }
+    const q = pick[i];
+    view.innerHTML = `<section class="blk wrap" style="max-width:640px"><span class="eyebrow">🧠 ${XL("የForex ፈተና", "Forex quiz")} · ${i + 1}/${pick.length}</span><div class="prog" style="margin:10px 0 16px"><i style="width:${i / pick.length * 100}%"></i></div>
+    <div class="card"><h3 style="margin:0 0 14px">${esc(q.q)}</h3><div class="x27-qo">${q.opts.map(o => `<button class="btn line" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div></div></section>`;
+    $$(".x27-qo button").forEach(b => b.onclick = () => { const ok = b.dataset.o === q.ok; if (ok) score++; $$(".x27-qo button").forEach(x => { x.disabled = true; if (x.dataset.o === q.ok) x.classList.add("x27-ok"); }); if (!ok) b.classList.add("x27-no"); setTimeout(() => { i++; show(); }, 900); });
+  };
+  show();
+}
+
+/* ---- የወሩ ውድድር (በJournal ውጤት) ---- */
+async function boardPublish() {
+  if (!ME) return;
+  try { const jr = await S.list("journal/" + ME.uid), mk = monthKey(), m = jr.filter(t => monthKey(t.createdAt) === mk), r = m.reduce((s, t) => s + (+t.r || 0), 0), w = m.filter(t => +t.r > 0).length;
+    if (!ME.contest) return;
+    await S.set("board/" + mk + "/" + ME.uid, { name: String(ME.name || "").slice(0, 40), r: Math.round(r * 10) / 10, n: m.length, win: m.length ? Math.round(w / m.length * 100) : 0, ts: Date.now() }); } catch (e) { console.warn(e); }
+}
+async function contestPage() {
+  const mk = monthKey(), rows = (await S.list("board/" + mk)).filter(x => x.n >= 1).sort((a, b) => b.r - a.r || b.win - a.win).slice(0, 50);
+  const me_ = ME && rows.findIndex(x => x.id === ME.uid);
+  view.innerHTML = `<section class="blk wrap"><span class="eyebrow">🏆 ${monthName(mk)}</span><h2 class="t">${XL("የወሩ የትሬዲንግ ውድድር", "Monthly trading contest")}</h2><p>${XL("ውጤቱ ከTrade Journalህ በR (Risk) ይቆጠራል። በDemo ወይም በReal — ዋናው ዲሲፕሊን ነው። ታማኝ ሁን፤ ውሸት የሚመዘግብ ከውድድሩ ይወጣል።", "Scores come from your trade journal in R (risk units). Demo or real — discipline is what counts. Be honest; fake entries are removed.")}</p>
+  ${SET.contestPrize ? `<div class="card" style="border-color:var(--gold)">🎁 <b>${XL("ሽልማት", "Prize")}:</b> ${esc(SET.contestPrize)}</div>` : ""}
+  ${ME ? `<div class="card row" style="justify-content:space-between;gap:12px;margin:14px 0"><span>${ME.contest ? "✅ " + XL("በውድድሩ ተመዝግበሃል — Journal ስትመዘግብ ውጤትህ ይዘምናል።", "You're in — your score updates as you log trades.") : XL("በውድድሩ ለመሳተፍ ተመዝገብ (ስምህ በሰንጠረዡ ላይ ይታያል)።", "Join the contest (your name will appear on the board).")}</span><span class="row" style="gap:8px"><button class="btn ${ME.contest ? "line" : "gold"} sm" id="ctJoin">${ME.contest ? XL("ውጣ", "Leave") : XL("ተሳተፍ", "Join")}</button><a class="btn line sm" href="#/me">${XL("Journal", "Journal")} →</a></span></div>` : `<div class="card"><a href="#/login/up">${XL("ለመሳተፍ ተመዝገብ", "Sign up to take part")} →</a></div>`}
+  <div class="tw"><table class="t"><tr><th>#</th><th>${XL("ስም", "Name")}</th><th>R</th><th>${XL("ትሬዶች", "Trades")}</th><th>Win%</th></tr>${rows.map((x, k) => `<tr${ME && x.id === ME.uid ? ' style="background:#f2c94c1a"' : ""}><td>${k < 3 ? ["🥇", "🥈", "🥉"][k] : k + 1}</td><td>${esc(x.name)}</td><td style="color:${x.r >= 0 ? "var(--grn)" : "var(--red)"}">${x.r > 0 ? "+" : ""}${x.r}</td><td>${x.n}</td><td>${x.win}%</td></tr>`).join("") || `<tr><td colspan="5" class="mut">${XL("በዚህ ወር ገና ተሳታፊ የለም — የመጀመሪያው ሁን!", "No entries this month yet — be the first!")}</td></tr>`}</table></div>
+  ${me_ >= 0 ? `<p class="small mut">${XL("ደረጃህ", "Your rank")}: #${me_ + 1}</p>` : ""}</section>`;
+  const j = $("#ctJoin"); if (j) j.onclick = async () => { const on = !ME.contest; try { await S.update("users/" + ME.uid, { contest: on }); ME.contest = on; if (on) await boardPublish(); else await S.remove("board/" + mk + "/" + ME.uid); toast(on ? XL("ተመዝግበሃል 🏆", "You're in 🏆") : XL("ወጥተሃል", "You left")); contestPage(); } catch (e) { toast(errMsg(e), 1); } };
+}
+
+/* ---- ሪፈራል ---- */
+try { const rf = new URLSearchParams(location.search).get("ref"); if (rf && /^[\w-]{10,40}$/.test(rf)) localStorage.setItem("pt_ref", rf); } catch (e) {}
+async function referPage() {
+  if (!ME) return needLogin();
+  const link = location.origin + "/?ref=" + ME.uid, list = newest(await S.list("refs/" + ME.uid));
+  view.innerHTML = `<section class="blk wrap" style="max-width:720px"><span class="eyebrow">🎁 ${XL("ጓደኛ ጋብዝ", "Invite friends")}</span><h2 class="t">${XL("ጋብዝ — ሽልማት አግኝ", "Invite — get rewarded")}</h2><p>${esc(SET.refReward || XL("ሊንክህን ለጓደኞችህ ላክ። በሊንክህ የተመዘገቡ ሰዎች እዚህ ይታያሉ፤ ሽልማቱን Mani Pop ያሳውቃል።", "Send your link to friends. People who sign up with it appear here; Mani Pop announces the reward."))}</p>
+  <div class="card"><label class="f">${XL("የግብዣ ሊንክህ", "Your invite link")}<input class="i" id="rfL" readonly value="${esc(link)}"></label><div class="row" style="gap:10px;margin-top:12px"><button class="btn gold" id="rfC">${XL("ኮፒ አድርግ", "Copy")}</button><a class="btn line" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(XL("Forexን በአማርኛ ተማር — POP TRADE Academy", "Learn Forex in Amharic — POP TRADE Academy"))}">Telegram</a><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(link)}">WhatsApp</a></div></div>
+  <div class="grid g2" style="margin-top:14px"><div class="card stat"><b>${list.length}</b><span class="mut small">${XL("የተመዘገቡ ጓደኞች", "Friends joined")}</span></div><div class="card stat"><b>${list.filter(x => x.paid).length}</b><span class="mut small">${XL("አባል የሆኑ", "Became members")}</span></div></div>
+  ${list.length ? `<div class="tw" style="margin-top:14px"><table class="t"><tr><th>${XL("ስም", "Name")}</th><th>${XL("ቀን", "Date")}</th></tr>${list.map(x => `<tr><td>${esc(x.name)}</td><td>${fmtDate(x.ts)}</td></tr>`).join("")}</table></div>` : ""}</section>`;
+  $("#rfC").onclick = () => { try { navigator.clipboard.writeText(link); toast(XL("ኮፒ ተደርጓል ✓", "Copied ✓")); } catch (e) { $("#rfL").select(); document.execCommand("copy"); } };
+}
+
+/* ---- 1-ለ-1 ሜንተርሺፕ ---- */
+async function mentorPage() {
+  const price = +(SET.mentorPrice || 1000), mine = ME ? newest(await S.list("bookings/" + ME.uid)) : [];
+  view.innerHTML = `<section class="blk wrap" style="max-width:720px"><span class="eyebrow">🎯 ${XL("1-ለ-1 ሜንተርሺፕ", "1-on-1 mentorship")}</span><h2 class="t">${XL("ከMani Pop ጋር የግል ጊዜ", "A private session with Mani Pop")}</h2><p>${esc(SET.mentorText || XL("የቻርት ትንተና፣ የትሬዲንግ ዕቅድ፣ የስጋት አስተዳደር ወይም ሳይኮሎጂ — በTelegram ወይም በስልክ ጥሪ። ቀጠሮ ጠይቅ፤ ጊዜውን እናረጋግጥልሃለን።", "Chart review, trading plan, risk management or psychology — on Telegram or a phone call. Request a slot and we'll confirm the time."))}</p>
+  <div class="card" style="border-color:var(--gold)"><b style="font-size:22px">${num(price)} ${XL("ብር", "ETB")}</b> <span class="mut">/ ${XL("ክፍለ ጊዜ (60 ደቂቃ)", "session (60 min)")}</span></div>
+  ${ME ? `<div class="card" style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+    <label class="f">${XL("ርዕስ", "Topic")}<select class="i" id="mT"><option>${XL("የቻርት ትንተና", "Chart review")}</option><option>${XL("የትሬዲንግ ዕቅድ", "Trading plan")}</option><option>${XL("የስጋት አስተዳደር", "Risk management")}</option><option>${XL("ሳይኮሎጂ", "Psychology")}</option><option>${XL("ሌላ", "Other")}</option></select></label>
+    <label class="f">${XL("የሚመችህ ቀንና ሰዓት", "Preferred day & time")}<input class="i" id="mD" placeholder="${XL("ለምሳሌ ቅዳሜ ከሰዓት 3", "e.g. Saturday 3 PM")}"></label>
+    <label class="f">${XL("ስልክ ወይም Telegram", "Phone or Telegram")}<input class="i" id="mC" placeholder="@username / 09…"></label>
+    <label class="f">${XL("ማስታወሻ (አማራጭ)", "Note (optional)")}<input class="i" id="mN"></label>
+    <button class="btn gold" id="mSend">${XL("ቀጠሮ ጠይቅ", "Request a session")}</button><p class="small mut" style="margin:0">${XL("ክፍያ ቀጠሮው ከተረጋገጠ በኋላ ነው።", "You pay after the time is confirmed.")}</p></div>` : `<div class="card" style="margin-top:14px"><a href="#/login">${XL("ቀጠሮ ለመያዝ ግባ", "Log in to book")} →</a></div>`}
+  ${mine.length ? `<h3 style="margin-top:22px">${XL("ቀጠሮዎቼ", "My bookings")}</h3><div class="tw"><table class="t"><tr><th>${XL("ቀን", "Date")}</th><th>${XL("ርዕስ", "Topic")}</th><th>${XL("ሁኔታ", "Status")}</th></tr>${mine.map(b => `<tr><td>${fmtDate(b.createdAt)}</td><td>${esc(b.topic)}</td><td>${{ pending: "⏳ " + XL("በመጠባበቅ", "Pending"), ok: "✅ " + XL("ተረጋግጧል", "Confirmed") + (b.when ? " · " + esc(b.when) : ""), done: "🏁 " + XL("ተጠናቋል", "Done"), no: "❌ " + XL("ተሰርዟል", "Cancelled") }[b.status] || esc(b.status)}</td></tr>`).join("")}</table></div>` : ""}</section>`;
+  const sb = $("#mSend"); if (sb) sb.onclick = async () => {
+    const topic = $("#mT").value, pref = $("#mD").value.trim(), contact = $("#mC").value.trim();
+    if (!pref || !contact) return toast(XL("ቀንና ስልክ/Telegram ያስገቡ", "Enter a time and phone/Telegram"), 1);
+    sb.disabled = true;
+    try { await S.push("bookings/" + ME.uid, { uid: ME.uid, name: ME.name, topic, pref: pref.slice(0, 80), contact: contact.slice(0, 60), note: $("#mN").value.trim().slice(0, 200), price, status: "pending", createdAt: Date.now() }); S.notify("booking", { topic, pref, contact }); toast(XL("ተልኳል! በቅርቡ እናረጋግጥልሃለን", "Sent! We'll confirm soon")); mentorPage(); }
+    catch (e) { toast(errMsg(e), 1); sb.disabled = false; }
+  };
+}
+
+/* ---- AI ኮች ---- */
+let COACH = [];
+async function coachPage() {
+  if (!ME) return needLogin();
+  const draw = () => { const b = $("#chBox"); if (!b) return; b.innerHTML = (COACH.length ? COACH : [{ r: "m", t: XL("ሰላም! እኔ የPOP TRADE AI ኮች ነኝ። ስለ Forex፣ ስለ ስጋት አስተዳደር፣ ስለ ትሬዲንግ ሳይኮሎጂ ጠይቀኝ። ማሳሰቢያ፦ የምሰጠው ትምህርታዊ መረጃ ነው እንጂ የገንዘብ ምክር ወይም ሲግናል አይደለም።", "Hi! I'm the POP TRADE AI coach. Ask me about Forex, risk management or trading psychology. Note: I give educational information, not financial advice or signals.") }]).map(m => `<div class="msg ${m.r === "u" ? "me" : "adm"}"><div style="white-space:pre-wrap">${esc(m.t)}</div></div>`).join(""); b.scrollTop = b.scrollHeight; };
+  view.innerHTML = `<section class="blk wrap" style="max-width:760px"><span class="eyebrow">🤖 AI ${XL("ኮች", "coach")}</span><h2 class="t">${XL("ጥያቄህን ጠይቅ", "Ask your question")}</h2>
+  <div class="card"><div class="chat" id="chBox" style="max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:8px"></div>
+  <div class="x27-sug">${[XL("Pip ምንድነው?", "What is a pip?"), XL("በ$100 አካውንት ስንት lot ልጠቀም?", "What lot size for a $100 account?"), XL("ከኪሳራ በኋላ እንዴት ልረጋጋ?", "How do I stay calm after a loss?"), XL("Order Block አስረዳኝ", "Explain order blocks")].map(q => `<button class="btn line sm" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+  <div style="display:flex;gap:8px;margin-top:10px"><input class="i" id="chIn" placeholder="${XL("ጥያቄህን ጻፍ…", "Type your question…")}" style="flex:1"><button class="btn gold" id="chGo">${XL("ላክ", "Send")}</button></div></div>
+  <p class="small mut">${XL("AI ስህተት ሊሠራ ይችላል። ትልቅ ውሳኔ ከማድረግህ በፊት አረጋግጥ።", "AI can make mistakes. Double-check before big decisions.")}</p></section>`;
+  draw();
+  const send = async q => { q = String(q || $("#chIn").value).trim(); if (!q) return; $("#chIn").value = ""; COACH.push({ r: "u", t: q.slice(0, 600) }); COACH.push({ r: "m", t: "…" }); draw();
+    try { const tok = await S.idToken(); const res = await fetch("/api/coach", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken: tok, lang: XL("am", "en"), msgs: COACH.slice(0, -1).slice(-8) }) }); const j = await res.json().catch(() => ({}));
+      COACH[COACH.length - 1].t = j.text || (res.status === 429 ? XL("ለዛሬ የጥያቄ ገደብ ደርሰሃል — ነገ ተመለስ።", "You've reached today's limit — come back tomorrow.") : res.status === 503 ? XL("AI ኮቹ ገና አልተዘጋጀም።", "The AI coach isn't set up yet.") : XL("አልተሳካም — እንደገና ሞክር።", "Failed — try again.")); }
+    catch (e) { COACH[COACH.length - 1].t = XL("ኢንተርኔት ያረጋግጡ።", "Check your internet."); }
+    draw(); };
+  $("#chGo").onclick = () => send(); $("#chIn").onkeydown = e => { if (e.key === "Enter") send(); };
+  $$(".x27-sug button").forEach(b => b.onclick = () => send(b.dataset.q));
+}
+
+/* ---- የForex መዝገበ-ቃላት ---- */
+const GLO = [["Pip", "የዋጋ እንቅስቃሴ ትንሹ መለኪያ (በEUR/USD 0.0001)።", "Smallest price move (0.0001 on EUR/USD)."], ["Lot", "የትሬድ መጠን — 1 lot = 100,000 units፣ 0.01 = micro lot።", "Trade size — 1 lot = 100,000 units; 0.01 = micro lot."], ["Leverage", "በትንሽ ገንዘብ ትልቅ ቦታ የመክፈት አቅም (ለምሳሌ 1:100)።", "Controlling a big position with little capital (e.g. 1:100)."], ["Margin", "ቦታ ለመክፈት ብሮከሩ የሚይዝብህ ገንዘብ።", "Money the broker holds to keep a position open."], ["Spread", "በBid እና Ask መካከል ያለው ልዩነት — የትሬዱ ወጪ።", "Gap between bid and ask — the cost of the trade."], ["Stop Loss (SL)", "ኪሳራን የሚገድብ አውቶማቲክ መዝጊያ።", "An automatic exit that caps the loss."], ["Take Profit (TP)", "ትርፍ ላይ የሚዘጋ አውቶማቲክ ትዕዛዝ።", "An automatic exit that locks in profit."], ["Risk:Reward (R:R)", "በአንድ ትሬድ የምታጣውና የምታገኘው ሬሾ።", "Ratio of what you risk to what you aim to make."], ["Support", "ዋጋ መውረድ የሚያቆምበት የሚመስል ደረጃ።", "A level where price tends to stop falling."], ["Resistance", "ዋጋ መውጣት የሚያቆምበት የሚመስል ደረጃ።", "A level where price tends to stop rising."], ["Trend", "የዋጋው አጠቃላይ አቅጣጫ — Uptrend፣ Downtrend፣ Range።", "The overall direction — uptrend, downtrend or range."], ["Break of Structure (BOS)", "ዋጋ የቀድሞውን High/Low ሰብሮ ትሬንዱን ሲቀጥል።", "Price breaks a prior high/low and continues the trend."], ["Change of Character (CHoCH)", "የትሬንድ መቀየር የመጀመሪያ ምልክት።", "The first sign a trend may be turning."], ["Order Block", "ተቋማት ትልቅ ትዕዛዝ ያስገቡበት የሚመስል ዞን።", "A zone where institutions likely placed big orders."], ["Fair Value Gap (FVG)", "በፍጥነት እንቅስቃሴ የቀረ የዋጋ ክፍተት።", "A price gap left by a fast move."], ["Liquidity", "Stop Lossና ትዕዛዞች የተከማቹበት ቦታ (ከHigh/Low በላይና በታች)።", "Where stops and orders cluster (above highs, below lows)."], ["Candlestick", "በአንድ ጊዜ ውስጥ Open፣ High፣ Low፣ Close የሚያሳይ ሻማ።", "A candle showing open, high, low and close for a period."], ["Doji", "Open እና Close የተቀራረቡበት — ውሳኔ አልባነት።", "Open and close nearly equal — indecision."], ["Engulfing", "ያለፈውን ሻማ ሙሉ በሙሉ የሚውጥ ጠንካራ ሻማ።", "A strong candle that fully swallows the previous one."], ["Timeframe", "የቻርቱ የጊዜ መጠን — M15፣ H1፣ H4፣ D1።", "Chart period — M15, H1, H4, D1."], ["Session", "የገበያ ሰዓት — ኤዥያ፣ ለንደን፣ ኒውዮርክ።", "Market hours — Asia, London, New York."], ["NFP", "የአሜሪካ የስራ ስምሪት ሪፖርት — በወሩ የመጀመሪያ አርብ፤ ገበያውን ያንቀሳቅሳል።", "US jobs report — first Friday of the month; moves markets."], ["CPI", "የዋጋ ግሽበት መለኪያ — ዶላርና ወርቅን ያንቀሳቅሳል።", "Inflation reading — moves the dollar and gold."], ["Drawdown", "ከአካውንቱ ከፍተኛ ነጥብ የወረደው መጠን።", "How far the account has fallen from its peak."], ["Margin Call", "Equity ከሚያስፈልገው Margin በታች ሲወርድ የሚመጣ ማስጠንቀቂያ።", "Warning when equity drops below required margin."], ["Equity", "ባላንስ + የተከፈቱ ትሬዶች ትርፍ/ኪሳራ።", "Balance plus open profit or loss."], ["Prop Firm", "ፈተና ካለፍክ የነሱን ገንዘብ እንድትትሬድ የሚሰጥ ድርጅት።", "A firm that funds you after you pass its challenge."], ["Backtest", "ስትራቴጂህን በቀድሞ ቻርት ላይ መሞከር።", "Testing your strategy on past charts."], ["Scalping", "በደቂቃዎች ውስጥ የሚከፈትና የሚዘጋ ትሬድ።", "Trades opened and closed within minutes."], ["Swing Trading", "ለቀናት የሚቆይ ትሬድ።", "Trades held for days."], ["Bid / Ask", "Bid = የምትሸጥበት፣ Ask = የምትገዛበት ዋጋ።", "Bid = sell price, Ask = buy price."], ["Slippage", "ከጠበቅከው ዋጋ በተለየ ዋጋ መከፈት።", "Getting filled at a different price than expected."], ["Hedging", "ስጋትን ለመቀነስ ተቃራኒ ቦታ መክፈት።", "Opening an opposite position to reduce risk."], ["Correlation", "ሁለት ጥንዶች አብረው ወይም ተቃራኒ የሚንቀሳቀሱበት ግንኙነት።", "How two pairs move together or opposite."], ["Pending Order", "ዋጋ እዚህ ሲደርስ ይከፈት የሚል ትዕዛዝ (Buy/Sell Limit፣ Stop)።", "An order that opens when price reaches a level."], ["Swap", "ትሬዱን ሌሊቱን ስታቆይ የሚከፈል/የሚገኝ ወለድ።", "Interest paid or earned for holding overnight."]];
+function glossaryPage() {
+  view.innerHTML = `<section class="blk wrap" style="max-width:860px"><span class="eyebrow">📖 ${XL("መዝገበ-ቃላት", "Glossary")}</span><h2 class="t">${XL("የForex ቃላት በቀላሉ", "Forex terms made simple")}</h2><input class="i" id="gQ" placeholder="${XL("🔍 ቃል ፈልግ… (ለምሳሌ Spread)", "🔍 Search a term… (e.g. Spread)")}" style="margin:10px 0 16px"><div class="x27-gl" id="gL"></div></section>`;
+  const draw = () => { const q = $("#gQ").value.toLowerCase(); $("#gL").innerHTML = GLO.filter(g => !q || (g[0] + g[1] + g[2]).toLowerCase().includes(q)).map(g => `<div class="card"><b>${esc(g[0])}</b><p class="mut" style="margin:6px 0 0">${esc(XL(g[1], g[2]))}</p></div>`).join("") || `<div class="empty">${XL("አልተገኘም", "Not found")}</div>`; };
+  $("#gQ").oninput = draw; draw();
+}
+
+/* ---- ተጨማሪ መሳሪያዎች ---- */
+function tvWidget(src, cfg, h) {
+  $("#tool").innerHTML = `<div class="card" style="padding:8px"><div class="tradingview-widget-container" style="height:${h}px"><div class="tradingview-widget-container__widget" style="height:100%"></div></div></div><p class="disc">${XL("ዳታው ከTradingView ነው። ሰዓቱ በኢትዮጵያ ሰዓት (EAT) ይታያል።", "Data from TradingView, shown in Ethiopian time (EAT).")}</p>`;
+  const s = document.createElement("script"); s.src = "https://s3.tradingview.com/external-embedding/" + src; s.async = true; s.innerHTML = JSON.stringify(cfg); $("#tool .tradingview-widget-container").appendChild(s);
+}
+function calTool() { tvWidget("embed-widget-events.js", { colorTheme: "dark", isTransparent: true, width: "100%", height: "100%", locale: XL("en", "en"), importanceFilter: "0,1", countryFilter: "us,eu,gb,jp,ch,au,ca,cn" }, 620); }
+function heatTool() { tvWidget("embed-widget-forex-heat-map.js", { width: "100%", height: "100%", currencies: ["EUR", "USD", "JPY", "GBP", "CHF", "AUD", "CAD", "NZD"], isTransparent: true, colorTheme: "dark", locale: "en" }, 520); }
+function pipTool() {
+  $("#tool").innerHTML = `<div class="card" style="max-width:640px"><div class="grid g2">
+  <label class="f">${XL("ገበያ", "Market")}<select class="i" id="pM"><option value="usd">XXX/USD</option><option value="jpy">XXX/JPY</option><option value="gold">${XL("ወርቅ", "Gold")} XAU/USD</option></select></label>
+  <label class="f">Lot<input class="i" id="pL" type="number" value="0.10" step="0.01"></label>
+  <label class="f">Pips / ($ ${XL("ለወርቅ", "for gold")})<input class="i" id="pP" type="number" value="30"></label>
+  <label class="f" id="pJx" style="display:none">${XL("የአሁኑ ዋጋ", "Current price")} (JPY)<input class="i" id="pJ" type="number" value="150"></label></div><div class="res" id="pOut"></div></div>`;
+  const calc = () => { const m = $("#pM").value, l = +$("#pL").value, p = +$("#pP").value, j = +$("#pJ").value || 150; $("#pJx").style.display = m === "jpy" ? "" : "none";
+    const per = m === "usd" ? 10 * l : m === "jpy" ? 1000 * l / j : 100 * l, tot = per * p;
+    $("#pOut").innerHTML = `<b>$${per.toFixed(2)}</b> ${XL("በ1 pip", "per pip")}${m === "gold" ? XL(" (በ$1 እንቅስቃሴ)", " (per $1 move)") : ""} · <b style="color:var(--grn)">$${tot.toFixed(2)}</b> ${XL("ለጠቅላላው", "total")}`; };
+  $$("#tool input,#tool select").forEach(e => e.oninput = calc); calc();
+}
+function compTool() {
+  $("#tool").innerHTML = `<div class="card" style="max-width:640px"><div class="grid g2">
+  <label class="f">${XL("መነሻ ገንዘብ ($)", "Starting balance ($)")}<input class="i" id="cA" type="number" value="100"></label>
+  <label class="f">${XL("የወር ትርፍ (%)", "Monthly gain (%)")}<input class="i" id="cR" type="number" value="5" step="0.5"></label>
+  <label class="f">${XL("ወራት", "Months")}<input class="i" id="cM" type="number" value="12"></label>
+  <label class="f">${XL("በየወሩ የሚጨመር ($)", "Monthly deposit ($)")}<input class="i" id="cD" type="number" value="0"></label></div><div class="res" id="cOut"></div><div class="x27-bars" id="cBars"></div>
+  <p class="disc">${XL("ይህ ሂሳብ ብቻ ነው — እውነተኛ ትሬዲንግ ኪሳራም አለው። በወር 5% እንኳ በቋሚነት ማግኘት ከባድ ነው።", "This is only math — real trading has losses too. Even 5% a month consistently is hard.")}</p></div>`;
+  const calc = () => { let b = +$("#cA").value || 0; const r = (+$("#cR").value || 0) / 100, m = Math.min(120, +$("#cM").value || 0), d = +$("#cD").value || 0, pts = [];
+    for (let i = 0; i < m; i++) { b = b * (1 + r) + d; pts.push(b); }
+    $("#cOut").innerHTML = `${XL("ከ", "After ")}${m} ${XL("ወር በኋላ", "months")}: <b style="color:var(--grn)">$${num(Math.round(b))}</b>`;
+    const mx = Math.max(...pts, 1); $("#cBars").innerHTML = pts.map(v => `<i style="height:${Math.max(2, v / mx * 100)}%"></i>`).join(""); };
+  $$("#tool input").forEach(e => e.oninput = calc); calc();
+}
+function checkTool() {
+  const K = [XL("ትሬንዱ በትልቁ Timeframe (H4/D1) ተረጋግጧል", "Trend confirmed on the higher timeframe (H4/D1)"), XL("ግቢያው በSupport/Resistance ወይም Order Block ላይ ነው", "Entry is at support/resistance or an order block"), XL("በ30 ደቂቃ ውስጥ ትልቅ ዜና የለም", "No high-impact news in the next 30 minutes"), XL("Stop Loss ተቀምጧል", "Stop loss is set"), XL("ስጋቱ ከአካውንቱ 1–2% አይበልጥም", "Risk is no more than 1–2% of the account"), XL("R:R ቢያንስ 1:2 ነው", "R:R is at least 1:2"), XL("ከኪሳራ በኋላ በንዴት አይደለም የምገባው", "I'm not trading out of anger after a loss"), XL("ዕቅዴን ጽፌዋለሁ (Journal)", "I've written the plan in my journal")];
+  $("#tool").innerHTML = `<div class="card" style="max-width:640px"><h3 style="margin-top:0">✅ ${XL("ከመግባትህ በፊት", "Before you enter")}</h3><div class="x27-ck">${K.map((k, i) => `<label><input type="checkbox" data-k="${i}"> ${esc(k)}</label>`).join("")}</div><div class="res" id="ckOut"></div></div>`;
+  const upd = () => { const n = $$("#tool [data-k]").filter(c => c.checked).length; $("#ckOut").innerHTML = n === K.length ? `<b style="color:var(--grn)">🟢 ${XL("ሁሉም ተሟልቷል — ዕቅድህን ተከተል።", "All set — follow your plan.")}</b>` : `<b style="color:var(--red)">🔴 ${K.length - n} ${XL("ነጥብ አልተሟላም — አትግባ።", "items missing — don't enter.")}</b>`; };
+  $$("#tool [data-k]").forEach(c => c.onchange = upd); upd();
+}
+
+/* ---- የኢሜል ማረጋገጫ ---- */
+function verifyBar() {
+  if (!ME || !S.emailInfo) return "";
+  const e = S.emailInfo(); if (!e || !e.real || e.verified) return "";
+  return `<div class="card x27-vb">✉️ <span>${XL("ኢሜልህን አረጋግጥ", "Verify your email")} — <b>${esc(e.email)}</b>. ${XL("የማረጋገጫ ሊንክ ተልኮልሃል (Spam ውስጥም ፈልግ)።", "We sent you a verification link (check Spam too).")}</span><button class="btn sm gold" id="vbSend">${XL("እንደገና ላክ", "Resend")}</button><button class="btn sm line" id="vbChk">${XL("አረጋገጥኩ", "I've verified")}</button></div>`;
+}
+function bindVerify() {
+  const s = $("#vbSend"), c = $("#vbChk");
+  if (s) s.onclick = async () => { try { await S.verifyEmail(); toast(XL("ተልኳል ✓ — ኢሜልህን እይ", "Sent ✓ — check your inbox")); } catch (e) { toast(errMsg(e), 1); } };
+  if (c) c.onclick = async () => { const ok = await S.reloadUser(); toast(ok ? XL("ኢሜልህ ተረጋግጧል ✓", "Email verified ✓") : XL("ገና አልተረጋገጠም", "Not verified yet"), !ok); if (ok) route(); };
 }
 
 /* ---------------- VIDEO LIBRARY ---------------- */
@@ -875,6 +1186,7 @@ function vlOpen(id, t) { const m = document.createElement("div"); m.className = 
   <div class="vl-mb"><b>${esc(t)}</b><span><a class="btn sm line" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">YouTube ላይ ክፈት ↗</a><button class="btn sm gold" type="button" data-close>ዝጋ</button></span></div></div>`;
   m.onclick = e => { if (e.target === m || e.target.closest("[data-close]")) { m.remove(); document.body.style.overflow = ""; } };
   document.body.appendChild(m); document.body.style.overflow = "hidden"; }
+document.addEventListener("click", e => { if (ME) return; const c = e.target.closest && e.target.closest(".vl-card,[data-yt],.lesson,.lk-media"); if (!c) return; e.preventDefault(); e.stopImmediatePropagation(); toast(XL("ቪዲዮውን ለማየት ነጻ አካውንት ክፈት 🎬", "Create a free account to watch 🎬")); location.hash = "#/login/up"; }, true);
 document.addEventListener("click", e => { const c = e.target.closest && e.target.closest(".vl-card"); if (!c) return; if (c.dataset.acc) { toast(c.dataset.acc === "vip" ? "👑 ይህ ቪዲዮ ለVIP አባላት ብቻ ነው" : "🔒 ይህ ቪዲዮ ለPro/VIP አባላት ነው", 1); location.hash = ME ? "#/pay/" + (c.dataset.acc === "vip" ? "vip" : "pro") : "#/login"; return; } vlOpen(c.dataset.yt, c.dataset.t); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { const m = $(".vl-modal"); if (m) { m.remove(); document.body.style.overflow = ""; } } });
 function library() {
@@ -902,7 +1214,7 @@ async function route() {
   try {
     if (!r) await home(); else if (r === "courses") await courses(); else if (r === "course") await course(a); else if (r === "lesson") await lesson(a);
     else if (r === "posts") await postsPage(a); else if (r === "videos") library(); else if (r === "books") books(); else if (r === "tools") tools(a); else if (r === "community") await community(); else if (r === "me") await me();
-    else if (r === "pay") await pay(a); else if (r === "login") login(a); else await home();
+    else if (r === "pay") await pay(a); else if (r === "cert") await certPage(a); else if (r === "quiz") quizPage(); else if (r === "contest") await contestPage(); else if (r === "refer") await referPage(); else if (r === "mentor") await mentorPage(); else if (r === "coach") await coachPage(); else if (r === "glossary") glossaryPage(); else if (r === "login") login(a); else await home();
   } catch (e) { console.error(e); view.innerHTML = `<div class="empty">ስህተት ተፈጥሯል፦ ${esc(e.message || e)}</div>`; }
   window.scrollTo(0, 0);
 }
@@ -915,7 +1227,7 @@ window.addEventListener("hashchange", route);
   BK = await loadBooks(S); applyLogo(SET);
   document.body.insertAdjacentHTML("beforeend", `<nav class="bnav">${[["", IC.home, "መነሻ"], ["courses", IC.cap, "ኮርሶች"], ["videos", IC.play, "ቪዲዮዎች"], ["tools", IC.chart, "መሳሪያዎች"], ["community", IC.users, "ማህበረሰብ"]].map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${i}<span>${t}</span></a>`).join("")}</nav>`);
   const tg = SET.telegram ? `<a href="https://t.me/${esc(SET.telegram)}" target="_blank" rel="noopener">Telegram</a>` : "", tk = SET.tiktok ? `<a href="https://www.tiktok.com/@${esc(SET.tiktok)}" target="_blank" rel="noopener">TikTok</a>` : "", yt = SET.youtube ? `<a href="${esc(SET.youtube)}" target="_blank" rel="noopener">YouTube</a>` : "";
-  $("#foot").innerHTML = `<div class="fgrid"><div><div class="logo" style="margin-bottom:12px"><span class="mk"><img class="lg" src="${logoSrc(SET)}" alt=""></span><span><b>POP TRADE</b><small>MANI POP · FOREX ACADEMY</small></span></div><p style="margin:0;max-width:360px">Forexን በአማርኛ — ኮርሶች፣ መጽሐፍት፣ መሳሪያዎችና ማህበረሰብ በአንድ ቦታ።</p></div><div><h4>ገጾች</h4><a href="#/courses">ኮርሶች</a><a href="#/videos">የቪዲዮ ትምህርቶች</a><a href="#/posts">ፖስቶች</a><a href="#/books">መጽሐፍት</a><a href="#/tools">መሳሪያዎች</a><a href="#/community">Live እና ማህበረሰብ</a></div><div><h4>ይከተሉን</h4>${tg}${tk}${yt}<a href="${esc(SET.bookstoreUrl || "https://bookstore.media")}" target="_blank" rel="noopener">Book Store</a>${(SET.debo || DEFAULTS.debo).on !== false && (SET.debo || DEFAULTS.debo).url ? `<a href="${esc((SET.debo || DEFAULTS.debo).url)}" target="_blank" rel="noopener">${esc((SET.debo || DEFAULTS.debo).title || "Debo Exchange")}</a>` : ""}</div></div><p class="disc">© ${new Date().getFullYear()} ${esc(SET.siteName)} · Mani Pop። Forex ትሬዲንግ ከፍተኛ ስጋት አለው፤ ካፒታልህን ልታጣ ትችላለህ። ይዘቱ ትምህርታዊ ብቻ ነው፤ የገንዘብ ምክር አይደለም።</p>`;
+  $("#foot").innerHTML = `<div class="fgrid"><div><div class="logo" style="margin-bottom:12px"><span class="mk"><img class="lg" src="${logoSrc(SET)}" alt=""></span><span><b>POP TRADE</b><small>MANI POP · FOREX ACADEMY</small></span></div><p style="margin:0;max-width:360px">Forexን በአማርኛ — ኮርሶች፣ መጽሐፍት፣ መሳሪያዎችና ማህበረሰብ በአንድ ቦታ።</p></div><div><h4>ገጾች</h4><a href="#/quiz">${XL("የForex ፈተና", "Forex quiz")}</a><a href="#/contest">${XL("የወሩ ውድድር", "Monthly contest")}</a><a href="#/coach">AI ${XL("ኮች", "coach")}</a><a href="#/mentor">${XL("ሜንተርሺፕ", "Mentorship")}</a><a href="#/glossary">${XL("መዝገበ-ቃላት", "Glossary")}</a><a href="#/courses">ኮርሶች</a><a href="#/videos">የቪዲዮ ትምህርቶች</a><a href="#/posts">ፖስቶች</a><a href="#/books">መጽሐፍት</a><a href="#/tools">መሳሪያዎች</a><a href="#/community">Live እና ማህበረሰብ</a></div><div><h4>ይከተሉን</h4>${tg}${tk}${yt}<a href="${esc(SET.bookstoreUrl || "https://bookstore.media")}" target="_blank" rel="noopener">Book Store</a>${(SET.debo || DEFAULTS.debo).on !== false && (SET.debo || DEFAULTS.debo).url ? `<a href="${esc((SET.debo || DEFAULTS.debo).url)}" target="_blank" rel="noopener">${esc((SET.debo || DEFAULTS.debo).title || "Debo Exchange")}</a>` : ""}</div></div><p class="disc">© ${new Date().getFullYear()} ${esc(SET.siteName)} · Mani Pop። Forex ትሬዲንግ ከፍተኛ ስጋት አለው፤ ካፒታልህን ልታጣ ትችላለህ። ይዘቱ ትምህርታዊ ብቻ ነው፤ የገንዘብ ምክር አይደለም።</p>`;
   S.onAuth(loadMe);
 })();
 
