@@ -568,9 +568,307 @@ async function users() {
   if (S.legacyAll) { const old = await S.legacyAll(); if (old.length) view.insertAdjacentHTML("beforeend", `<section class="blk"><h2 class="t">ከቀድሞው ድረ-ገጽ (${old.length})</h2><p>"approved" የሆኑት በነዚያው ስልክና የይለፍ ቃል ገብተው ሁሉንም ኮርሶች ያያሉ።</p><div class="tw"><table class="t"><tr><th>ስም</th><th>ስልክ</th><th>ሁኔታ</th><th>ቀን</th></tr>${old.map(s => `<tr><td>${esc(s.name)}</td><td>${esc(s.phone)}</td><td>${{ approved: "✅ ጸድቋል", pending: "⏳ እየጠበቀ", blocked: "⛔ ታግዷል" }[s.status] || esc(s.status)}</td><td>${s.created_at ? fmtDate(Date.parse(s.created_at)) : ""}</td></tr>`).join("")}</table></div></section>`); }
 }
 
+/* ---- 3ቱ ጠንካራ ኮርሶች (ከOwner ገጽ በአንድ ቁልፍ ይጫናሉ) ---- */
+const C27 = [
+ ["pt27beg", "beginner", "ደረጃ 1 — የForex መሰረት (ለጀማሪ)", "ከዜሮ ጀምሮ፦ Forex ምንድነው፣ ጥንዶች፣ Pip፣ Lot፣ Leverage፣ ትዕዛዞች፣ ሰዓቶች፣ MT5/TradingView እና የመጀመሪያው Demo ትሬድ።", [
+  ["1. Forex ምንድነው? ገበያው እንዴት ይሰራል", "4wNdSktylaA", `Forex (Foreign Exchange) የዓለም ትልቁ የገንዘብ ልውውጥ ገበያ ነው — በቀን ከ7 ትሪሊዮን ዶላር በላይ ይንቀሳቀሳል። ማዕከላዊ ህንጻ የለውም፤ ባንኮች፣ ተቋማት፣ ኩባንያዎችና እኛ የመሰልን ትሬደሮች በኢንተርኔት ይገበያያሉ።
+
+ገንዘብ ሁልጊዜ በጥንድ ይነገዳል። EUR/USD = 1.1000 ማለት 1 ዩሮ 1.10 ዶላር ነው። የመጀመሪያው Base፣ ሁለተኛው Quote ይባላል።
+
+• Buy (Long)፦ Base ገንዘቡ ይጠነክራል ብለህ ታምናለህ — ዋጋው ሲወጣ ታተርፋለህ።
+• Sell (Short)፦ Base ገንዘቡ ይዳከማል ብለህ ታምናለህ — ዋጋው ሲወርድ ታተርፋለህ።
+
+ገበያው ከሰኞ እስከ ዓርብ 24 ሰዓት ይሰራል። ቅዳሜና እሁድ ዝግ ነው።
+
+📌 ቁልፍ ትምህርት፦ Forex ፈጣን ሀብት ማግኛ አይደለም። ዕውቀት፣ ዲሲፕሊን እና የስጋት አስተዳደር የሚጠይቅ ሙያ ነው።`],
+  ["2. የገንዘብ ጥንዶች፣ Bid/Ask እና Spread", "IaVJKPgHlrc", `ጥንዶች በሶስት ይከፈላሉ፦
+• Majors፦ USD ያላቸው ዋና ጥንዶች — EUR/USD፣ GBP/USD፣ USD/JPY፣ USD/CHF፣ AUD/USD፣ USD/CAD፣ NZD/USD። Spreadቸው ትንሽ ነው፤ ለጀማሪ ምርጥ ናቸው።
+• Crosses (Minors)፦ USD የሌለባቸው — EUR/GBP፣ GBP/JPY፣ EUR/JPY።
+• Exotics፦ ከታዳጊ ሀገራት ገንዘብ ጋር — USD/ZAR፣ USD/TRY። Spreadቸው ትልቅ ነው።
+
+ሁለት ዋጋዎች አሉ፦
+• Bid = የምትሸጥበት ዋጋ
+• Ask = የምትገዛበት ዋጋ
+• Spread = Ask − Bid። ይህ ለብሮከሩ የምትከፍለው ዋጋ ነው።
+
+ምሳሌ፦ EUR/USD Bid 1.10000 / Ask 1.10012 → Spread 1.2 pips።
+
+📌 በዜና ሰዓትና ገበያው ሲከፈት Spread ይሰፋል — ያኔ መግባት ውድ ነው። XAU/USD (ወርቅ) ደግሞ በጣም ተለዋዋጭ ስለሆነ ጀማሪ በትንሽ ሎት ይጀምር።`],
+  ["3. Pip፣ Lot እና የትርፍ/ኪሳራ ሂሳብ", "8afjiXWgjEw", `Pip የዋጋ እንቅስቃሴ መለኪያ ነው።
+• በአብዛኞቹ ጥንዶች 1 pip = 0.0001 (አራተኛው ዲጂት)
+• በJPY ጥንዶች 1 pip = 0.01
+
+Lot የትሬድህ መጠን ነው፦
+• Standard = 100,000 units → በEUR/USD 1 pip ≈ $10
+• Mini = 10,000 → 1 pip ≈ $1
+• Micro = 1,000 (0.01 lot) → 1 pip ≈ $0.10
+
+የሂሳብ ቀመር፦ ትርፍ/ኪሳራ = pips × የ1 pip ዋጋ
+ምሳሌ 1፦ 0.05 lot፣ 40 pips ትርፍ → 40 × $0.50 = $20
+ምሳሌ 2፦ 0.20 lot፣ 15 pips ኪሳራ → 15 × $2 = −$30
+
+📌 Lot ትልቅ ሲሆን ትርፍም ኪሳራም በዛው ልክ ያድጋል። ጀማሪ ሁሌ በ0.01 ይጀምር።`],
+  ["4. Leverage፣ Margin እና Margin Call", "", `Leverage በትንሽ ገንዘብ ትልቅ ቦታ ለመክፈት ያስችላል። 1:100 ማለት በ$100 እስከ $10,000 የሚያህል ቦታ መክፈት ትችላለህ።
+
+Margin = ትሬዱን ክፍት ለማድረግ የሚያዝ ገንዘብ = የቦታው ዋጋ ÷ Leverage
+ምሳሌ፦ 0.10 lot EUR/USD በ1.10 = $11,000 → በ1:100 Margin = $110
+
+• Equity = Balance + ክፍት ትሬዶች ትርፍ/ኪሳራ
+• Free Margin = Equity − Used Margin
+• Margin Call፦ Equity በጣም ሲወርድ የሚመጣ ማስጠንቀቂያ
+• Stop Out፦ ብሮከሩ ትሬዶችህን በራሱ የሚዘጋበት ደረጃ
+
+📌 ትልቁ ስህተት፦ "Leverage ከፍ ስላለ ትልቅ ሎት እከፍታለሁ"። ስጋትህን የሚወስነው Leverage ሳይሆን የሎትህ መጠንና Stop Lossህ ነው።`],
+  ["5. የትዕዛዝ አይነቶች፦ Market፣ Limit፣ Stop፣ SL እና TP", "", `• Market Order፦ አሁን ባለው ዋጋ ወዲያው ይከፈታል።
+• Buy Limit፦ ከአሁኑ ዋጋ በታች — ዋጋው ወርዶ ሲደርስ ይገዛል (ከSupport ለመግዛት)።
+• Sell Limit፦ ከአሁኑ ዋጋ በላይ — ወጥቶ ሲደርስ ይሸጣል (ከResistance ለመሸጥ)።
+• Buy Stop፦ ከአሁኑ ዋጋ በላይ — Breakout ሲሆን ይገዛል።
+• Sell Stop፦ ከአሁኑ ዋጋ በታች — ወደታች Breakout ሲሆን ይሸጣል።
+
+• Stop Loss (SL)፦ ሀሳብህ ስህተት ከሆነ ኪሳራን የሚገድብ መውጫ። ያለ SL ትሬድ በፍጹም አትክፈት።
+• Take Profit (TP)፦ ትርፍ ላይ በራሱ የሚዘጋ።
+• Trailing Stop፦ ዋጋው በጥቅምህ ሲሄድ SLን አብሮ የሚያንቀሳቅስ።
+• Break-even፦ SLን ወደ መግቢያ ዋጋ ማንቀሳቀስ።
+
+📌 SL የምታስቀምጠው "ሀሳቤ የሚፈርስበት" ቦታ ላይ ነው — በዘፈቀደ ቁጥር አይደለም።`],
+  ["6. የገበያ ሰዓቶች (በኢትዮጵያ ሰዓት)", "", `ገበያው 24 ሰዓት ቢሰራም እንቅስቃሴው እኩል አይደለም። (ሰዓቶቹ ግምታዊ ናቸው፤ በበጋ/ክረምት ሰዓት ለውጥ 1 ሰዓት ሊቀየሩ ይችላሉ።)
+
+• ሲድኒ፦ ከሌሊቱ ~1:00 — ሳምንቱ የሚከፈተው እዚህ ነው።
+• ቶኪዮ (እስያ)፦ ~3:00–12:00 EAT — ብዙ ጊዜ ቀስ ያለ፣ በRange።
+• ለንደን፦ ~10:00/11:00–19:00 EAT — ትልቅ እንቅስቃሴ ይጀምራል።
+• ኒውዮርክ፦ ~15:00/16:00–24:00 EAT — የአሜሪካ ዜናዎች ይወጣሉ።
+• የለንደን + ኒውዮርክ መደራረብ (~15:00–19:00 EAT)፦ የቀኑ ከፍተኛ እንቅስቃሴ።
+
+📌 ለጀማሪ ምርጡ ሰዓት የለንደንና የኒውዮርክ ሰዓት ነው። በእስያ ሰዓት ሰፊ Spread እና ቀስ ያለ ገበያ ይኖራል። የኛ ሳይት "የዜና ካላንደር" መሳሪያ ሰዓቱን በኢትዮጵያ ሰዓት ያሳይሃል።`],
+  ["7. MT5 እና TradingView አጠቃቀም", "rJj4ZbnzEGs", `MT5 (MetaTrader 5) ትሬድ የምትከፍትበት ፕላትፎርም ነው፤ TradingView ደግሞ ለቻርት ትንተና ምርጥ ነው።
+
+MT5 ላይ ትሬድ መክፈት፦
+1) ከብሮከርህ Demo አካውንት ክፈትና ግባ።
+2) Market Watch ላይ ጥንዱን ምረጥ።
+3) New Order → Volume (Lot) → Stop Loss → Take Profit አስገባ።
+4) Buy ወይም Sell ተጫን።
+
+TradingView ላይ፦
+• ታይምፍሬም ቀይር (M15፣ H1፣ H4፣ D1)።
+• Horizontal line እና Rectangle ተጠቅመህ ቀጠናዎችን ሳል።
+• "Long/Short Position" መሳሪያ R:R ያሳይሃል።
+
+📌 ብሮከር ስትመርጥ ፈቃድ (Regulation)፣ ዝና እና ገንዘብ ማውጣት ቀላል መሆኑን አረጋግጥ — ትልቅ "ቦነስ" ብቻ አይደለም።`],
+  ["8. የመጀመሪያው Demo ትሬድህ — ደረጃ በደረጃ", "w8rfTNCer2A", `አሁን ሁሉንም አገናኝተን አንድ ሙሉ ትሬድ እናድርግ (በDemo)፦
+
+1) አቅጣጫ፦ D1 ቻርት ላይ Trendን እይ (ከፍታዎቹ እየወጡ ነው ወይስ እየወረዱ?)
+2) ቦታ፦ H1 ላይ ግልጽ Support ወይም Resistance ፈልግ።
+3) ምልክት፦ በዚያ ቦታ የሚመልስ ካንድል (Pin bar ወይም Engulfing) ጠብቅ።
+4) SL፦ ከቀጠናው ትንሽ ወዲያ።
+5) TP፦ ቢያንስ የSLህን እጥፍ (R:R 1:2)።
+6) Lot፦ ከአካውንቱ 1% ብቻ እንዲያስጋ አስላ (የኛን "Lot ካልኩሌተር" ተጠቀም)።
+7) ከገባህ በኋላ አትንካ — SLና TP ይስሩ።
+8) በTrade Journal ውስጥ መዝግብ።
+
+📌 ቢያንስ 1–3 ወር በDemo ተለማመድ። በDemo ትርፋማ ካልሆንክ በReal ገንዘብ አትጀምር። ማጣት የምትችለውን ገንዘብ ብቻ አስገባ።`]]],
+ ["pt27int", "intermediate", "ደረጃ 2 — Price Action እና የገበያ መዋቅር (መካከለኛ)", "ካንድል ስቲክ፣ Support/Resistance ቀጠናዎች፣ Trend እና መዋቅር፣ ቻርት ፓተርኖች፣ Fibonacci፣ Indicators፣ Multi-timeframe እና የተሟላ ስትራቴጂ።", [
+  ["1. ካንድል ስቲክን በጥልቀት ማንበብ", "_I1omSmy44Q", `እያንዳንዱ ካንድል የገዢና የሻጭ ጦርነት ታሪክ ነው፦ Open፣ High፣ Low፣ Close።
+• ትልቅ Body = ጠንካራ ቁጥጥር
+• ረጅም የታች Wick = ዝቅተኛ ዋጋ ውድቅ ተደረገ (ገዢዎች መለሱ)
+• ረጅም የላይ Wick = ከፍተኛ ዋጋ ውድቅ ተደረገ (ሻጮች መለሱ)
+
+ቁልፍ ፓተርኖች፦
+• Pin Bar / Hammer፦ ረጅም Wick፣ ትንሽ Body — የመመለስ ምልክት
+• Shooting Star፦ ከላይ ረጅም Wick — ወደታች የመመለስ ዕድል
+• Bullish/Bearish Engulfing፦ አንዱ ካንድል የቀደመውን ሙሉ በሙሉ ይውጣል
+• Doji፦ ውሳኔ ማጣት
+• Inside Bar፦ በቀደመው ካንድል ውስጥ — መጠናከር፣ ከዚያ Breakout
+• Morning/Evening Star፦ 3 ካንድል የመመለስ ፓተርን
+
+📌 ወርቃማው ህግ፦ ካንድል ፓተርን ብቻውን ዋጋ የለውም። ትርጉም የሚኖረው በትክክለኛ ቦታ (Support/Resistance፣ Supply/Demand) ላይ ሲፈጠር ብቻ ነው።`],
+  ["2. Support እና Resistance ቀጠናዎች", "nuVv0ZWUfs4", `Support = ዋጋ ሲወርድ የሚቆምበት ወለል። Resistance = ዋጋ ሲወጣ የሚቆምበት ጣሪያ።
+
+እንዴት እንሳላለን?
+• በቀጭን መስመር ሳይሆን በቀጠና (Zone) — የካንድሎቹን Body እና Wick ያካትት።
+• ከትልቁ ታይምፍሬም (D1፣ H4) ጀምር — እነዚያ ጠንካራ ናቸው።
+• ዋጋው ብዙ ጊዜ የተመለሰበት እና በጠንካራ ሁኔታ የሄደበት ቦታ የተሻለ ነው።
+
+Role Reversal፦ Support ሲሰበር ብዙ ጊዜ Resistance ይሆናል፤ Resistance ሲሰበር Support ይሆናል። ይህ "Break and Retest" ስትራቴጂ መሰረት ነው።
+
+📌 ቻርትህን አታጨናንቅ — 3 እስከ 5 ዋና ቀጠናዎች ይበቃሉ። "ምንም መስመር የለም = ምንም ትሬድ የለም"።`],
+  ["3. Trend እና የገበያ መዋቅር (HH, HL, BOS, CHoCH)", "U5DTamH28N0", `ገበያው በሶስት ሁኔታ ይሄዳል፦ Uptrend፣ Downtrend፣ Range።
+• Uptrend = Higher Highs (HH) + Higher Lows (HL)
+• Downtrend = Lower Highs (LH) + Lower Lows (LL)
+• Range = በሁለት ደረጃዎች መካከል መመላለስ
+
+BOS (Break of Structure)፦ በUptrend የመጨረሻው HH በካንድል Body ሲሰበር — Trendው ቀጠለ።
+CHoCH (Change of Character)፦ በUptrend የመጨረሻው HL ሲሰበር — Trend ሊቀየር እንደሚችል የመጀመሪያ ምልክት።
+
+እንዴት እንጠቀማለን?
+• በUptrend ከHL አካባቢ (Pullback) ግዛ፤ ከፍ ብሎ ሲሮጥ አትግዛ።
+• CHoCH ከታየ በኋላ በአዲሱ አቅጣጫ የመጀመሪያውን Pullback ጠብቅ።
+
+📌 "The trend is your friend" — ከዋናው Trend ጋር መሄድ የማሸነፍ ዕድልህን ያሳድጋል።`],
+  ["4. ቻርት ፓተርኖች", "sWTnFS10tdQ", `የመመለስ (Reversal) ፓተርኖች፦
+• Head & Shoulders፦ ሶስት ከፍታዎች፣ መሃለኛው ከፍ ያለ። Neckline ሲሰበር ወደታች። ተቃራኒው Inverse H&S ወደላይ።
+• Double Top (M)፦ ሁለት እኩል ከፍታዎች — ወደታች።
+• Double Bottom (W)፦ ሁለት እኩል ዝቅታዎች — ወደላይ።
+
+የመቀጠል (Continuation) ፓተርኖች፦
+• Bull/Bear Flag፦ ከጠንካራ እንቅስቃሴ በኋላ ትንሽ እረፍት፣ ከዚያ መቀጠል።
+• Ascending Triangle፦ ብዙ ጊዜ ወደላይ ይሰበራል።
+• Descending Triangle፦ ብዙ ጊዜ ወደታች ይሰበራል።
+
+የTarget ስሌት፦ የፓተርኑን ቁመት ከBreakout ነጥብ ላይ ለካ።
+
+📌 Fakeoutን ለማስቀረት የካንድል መዝጊያን (Close) ከNeckline/ደረጃው ውጪ ጠብቅ፣ ወይም Retest ጠብቅ።`],
+  ["5. Fibonacci Retracement", "uC_Iimhvwiw", `ዋጋ በTrend ውስጥ ሲሄድ በቀጥታ አይሄድም — ይመለሳል (Pullback)። Fibonacci ያ መመለስ የት ሊቆም እንደሚችል ይገምታል።
+
+ዋና ደረጃዎች፦ 38.2%፣ 50%፣ 61.8% (እና 78.6%)
+
+አሳሳል፦
+• በUptrend፦ ከSwing Low ወደ Swing High ሳብ።
+• በDowntrend፦ ከSwing High ወደ Swing Low ሳብ።
+
+ምርጥ አጠቃቀም፦ Fib ደረጃው ከSupport/Resistance ቀጠና ወይም Trendline ጋር ሲገጣጠም (Confluence)። ከዚያ በዚያ ቦታ የመመለሻ ካንድል ጠብቅ።
+
+Extension (127%፣ 161.8%) ለTake Profit ይጠቅማሉ።
+
+📌 Fib አስማት አይደለም — የቀጠና ማረጋገጫ መሳሪያ ብቻ ነው።`],
+  ["6. Indicators፦ Moving Average፣ RSI እና ATR", "FrHktaMQZ5c", `Indicators ዋጋን ይከተላሉ — አይቀድሙም። እንደ ረዳት ብቻ ተጠቀምባቸው።
+
+• Moving Average (EMA 50 / EMA 200)፦ ዋጋው ከEMA 200 በላይ = በአጠቃላይ ወደላይ አድሏዊ። EMA ለቅርብ ዋጋ የበለጠ ክብደት ይሰጣል።
+• RSI (14)፦ ከ70 በላይ Overbought፣ ከ30 በታች Oversold። በጠንካራ Trend ውስጥ RSI ለረጅም ጊዜ እዚያ ሊቆይ ይችላል — ብቻውን የመግቢያ ምክንያት አይደለም።
+• Divergence፦ ዋጋ አዲስ ከፍታ ሲሰራ RSI ግን ዝቅ ያለ ከፍታ ሲሰራ — ጉልበቱ እየደከመ ነው።
+• ATR፦ ተለዋዋጭነትን ይለካል — SL ለማስቀመጥ ይጠቅማል (ለምሳሌ 1.5 × ATR)።
+
+📌 ቻርትህን በ10 Indicator አትሙላ። 1–2 ብቻ፣ ከPrice Action ጋር።`],
+  ["7. Multi-Timeframe ትንተና", "", `አንድ ታይምፍሬም ብቻ ማየት ሙሉውን ምስል አያሳይም። የ"ከላይ ወደታች" ዘዴ፦
+
+1) D1/H4 — አቅጣጫ (Bias)፦ Trend ወዴት ነው? ዋና ቀጠናዎች የት ናቸው?
+2) H1 — ቦታ (Area)፦ ዋጋው ወደ ቁልፍ ቀጠና እየደረሰ ነው?
+3) M15/M5 — መግቢያ (Entry)፦ በቀጠናው ውስጥ የማረጋገጫ ምልክት (CHoCH፣ Engulfing) ጠብቅ።
+
+ጥቅሞቹ፦
+• ከትልቁ Trend ጋር ትሄዳለህ
+• ትንሽ SL፣ ትልቅ R:R ታገኛለህ
+
+📌 ትልቁ ታይምፍሬም ሁልጊዜ ያሸንፋል። H4 ወደታች እያለ በM5 ግዢ መፈለግ የተለመደ የጀማሪ ስህተት ነው።`],
+  ["8. የተሟላ ስትራቴጂ፦ Trend + ቀጠና + ማረጋገጫ", "", `ያለፉትን ሁሉ በአንድ ስትራቴጂ እናገናኝ፦
+
+የመግቢያ ቼክሊስት (ሁሉም ✓ ካልሆኑ አትግባ)፦
+☐ D1/H4 Trend ግልጽ ነው
+☐ ዋጋው ወደ ጠንካራ ቀጠና (S/R ወይም Fib 50–61.8%) ደርሷል
+☐ በቀጠናው ላይ የመመለሻ ካንድል ወይም M15 CHoCH አለ
+☐ በቅርብ ትልቅ ዜና የለም
+☐ R:R ቢያንስ 1:2 ነው
+☐ ስጋት ≤ 1%
+
+መውጫ፦ TP በቀጣዩ ተቃራኒ ቀጠና። 1R ሲደርስ SLን ወደ Break-even ማንቀሳቀስ ይቻላል።
+
+📌 ይህን ስትራቴጂ ቢያንስ 50 ጊዜ Backtest አድርግ፣ ከዚያ በDemo ሞክር። ስትራቴጂህ "የሚሰራ" መሆኑን የሚነግርህ ዳታ ነው — ስሜት አይደለም።`]]],
+ ["pt27adv", "advanced", "ደረጃ 3 — SMC/ICT፣ Risk Management እና ስነ-ልቦና (ከፍተኛ)", "Liquidity፣ Order Block፣ FVG፣ Premium/Discount፣ Kill Zones፣ ሙያዊ የስጋት አስተዳደር፣ ዜና፣ ስነ-ልቦና፣ Journal/Backtest እና Prop firm።", [
+  ["1. Smart Money Concepts — የተቋማት አስተሳሰብ", "3T0IUQRdNdo", `SMC ገበያውን ትላልቅ ተቋማት (ባንኮች) እንዴት እንደሚያንቀሳቅሱት ለመረዳት የሚሞክር ዘዴ ነው። ትላልቅ ትዕዛዞች ለመሙላት ብዙ ተቃራኒ ትዕዛዝ (Liquidity) ያስፈልጋቸዋል።
+
+ዋና ሀሳቦች፦
+• Market Structure (BOS/CHoCH) — ከደረጃ 2 ታውቃለህ
+• Liquidity — SLዎች የተከማቹበት ቦታ
+• Order Block — ተቋማት የገቡበት ቦታ
+• Fair Value Gap — ያልተመጣጠነ ፈጣን እንቅስቃሴ
+• Premium/Discount — ውድ እና ርካሽ ቦታዎች
+
+📌 SMC "ሚስጥራዊ" ዘዴ አይደለም — የPrice Action የተሻሻለ ቋንቋ ነው። መሰረቱን (ደረጃ 1 እና 2) ሳታውቅ ወደዚህ አትዝለል።`],
+  ["2. Liquidity እና Liquidity Sweep", "XH4TAoLCFBk", `Liquidity የት ነው?
+• ከግልጽ Swing Highs በላይ (Buy-side liquidity) — የሻጮች SL
+• ከግልጽ Swing Lows በታች (Sell-side liquidity) — የገዢዎች SL
+• Equal Highs/Equal Lows — በጣም ማራኪ የLiquidity ቦታዎች
+• የቀደመው ቀን/ሳምንት High እና Low
+
+Liquidity Sweep፦ ዋጋው ከከፍታው/ዝቅታው በWick አልፎ SLዎችን ይወስድና ወዲያው ይመለሳል። ይህ BOS አይደለም — ካንድሉ ከደረጃው ውጪ አልዘጋም።
+
+የትሬድ ሞዴል፦
+1) Sweep ጠብቅ
+2) በትንሽ ታይምፍሬም CHoCH ጠብቅ
+3) በተፈጠረው FVG ወይም Order Block ላይ ግባ
+4) SL ከSweep Wick ወዲያ
+
+📌 "ግልጽ" የሚመስል Support ብዙ ጊዜ የLiquidity ወጥመድ ነው።`],
+  ["3. Order Block እና Breaker Block", "GIKOHqb_p2w", `Order Block (OB) = ጠንካራ እንቅስቃሴ (Displacement) ከመጀመሩ በፊት ያለው የመጨረሻው ተቃራኒ ካንድል።
+• Bullish OB፦ ጠንካራ ወደላይ ከመሄዱ በፊት ያለው የመጨረሻ ቀይ ካንድል
+• Bearish OB፦ ጠንካራ ወደታች ከመሄዱ በፊት ያለው የመጨረሻ አረንጓዴ ካንድል
+
+ጠንካራ OB ምልክቶች፦
+✓ ከOB በኋላ BOS ተፈጥሯል
+✓ እንቅስቃሴው FVG ትቶ ሄዷል
+✓ Liquidity ወስዶ ነው የተነሳው
+✓ ገና አልተነካም (Unmitigated)
+
+Breaker Block፦ ዋጋው የሰበረው OB፤ በRetest ላይ ተቃራኒ ሚና ይጫወታል።
+
+📌 ሁሉም ተቃራኒ ካንድል OB አይደለም። ሶስቱን ምልክቶች (BOS፣ FVG፣ Liquidity) ፈልግ።`],
+  ["4. Fair Value Gap፣ Premium/Discount እና OTE", "yJDaddL6SB4", `FVG፦ በሶስት ካንድል እንቅስቃሴ ውስጥ የ1ኛው ካንድል Wick እና የ3ኛው ካንድል Wick ያልተገናኙበት ክፍተት። ዋጋው ብዙ ጊዜ ይህን ክፍተት ለመሙላት ይመለሳል።
+
+Premium እና Discount፦ የአንድን Swing (Low→High) 50% ሳል።
+• ከ50% በላይ = Premium (ውድ) — ለመሸጥ
+• ከ50% በታች = Discount (ርካሽ) — ለመግዛት
+
+OTE (Optimal Trade Entry)፦ የFib 62%–79% ቀጠና። በDiscount ውስጥ ያለ Bullish OB ወይም FVG + OTE = ጠንካራ Confluence።
+
+📌 በUptrend ውስጥ በPremium ቦታ አትግዛ፤ በDiscount ቦታ ጠብቅ።`],
+  ["5. ICT Kill Zones እና Silver Bullet", "G7BlXx1R1Jk", `ICT ጊዜን እንደ ቁልፍ መሳሪያ ይጠቀማል። Kill Zones = ከፍተኛ እንቅስቃሴ የሚጠበቅባቸው የሰዓት ክልሎች (ግምታዊ፣ EAT)፦
+• London Kill Zone፦ ~10:00–13:00
+• New York Kill Zone፦ ~15:00–18:00
+• London Close፦ ~18:00–20:00
+
+Silver Bullet (ቀላል ሞዴል)፦ በተወሰነ 1 ሰዓት መስኮት ውስጥ፦
+1) Liquidity Sweep
+2) Market Structure Shift (CHoCH) ከDisplacement ጋር
+3) በተፈጠረው FVG ላይ መግባት
+4) TP በተቃራኒው Liquidity
+
+Daily Bias፦ ቀኑን ከመጀመርህ በፊት H4/D1 ላይ "ዛሬ ዋጋው የትኛውን Liquidity ሊወስድ ይችላል?" ብለህ ጠይቅ።
+
+📌 ከKill Zone ውጪ ብዙ የውሸት እንቅስቃሴ አለ። ትዕግስት ዋናው መሳሪያህ ነው።`],
+  ["6. ሙያዊ Risk Management", "q5UiDAk1740", `ስትራቴጂ ገንዘብ ያስገኛል፤ Risk Management ግን አካውንትህን ያድናል።
+
+የLot ቀመር፦ Lot = (Balance × Risk%) ÷ (SL pips × የ1 pip ዋጋ በ1 lot)
+ምሳሌ፦ $1,000 × 1% = $10፤ SL 25 pips → 10 ÷ (25 × 10) = 0.04 lot
+
+የኪሳራ ሂሳብ፦ 10% ስታጣ ለመመለስ 11% ያስፈልጋል፤ 50% ስታጣ 100% ያስፈልጋል!
+
+R:R እና Win rate፦ በ1:2 R:R 34% ብቻ ማሸነፍ እንኳ ከኪሳራ ያድናል። Expectancy = (Win% × አማካይ ትርፍ) − (Loss% × አማካይ ኪሳራ) — አወንታዊ መሆን አለበት።
+
+ህጎች፦
+• በአንድ ትሬድ ≤ 1% (ጀማሪ 0.5%)
+• Daily Loss Limit፦ በቀን −3% ከደረሰ ቁም
+• Correlation፦ EUR/USD እና GBP/USD ሁለቱን በአንድ አቅጣጫ መክፈት = እጥፍ ስጋት
+
+📌 ማጣት የምትችለውን ገንዘብ ብቻ ነግድ። የተበደረ ወይም የቤት ኪራይ ገንዘብ በፍጹም አይሆንም።`],
+  ["7. ዜና እና Fundamental Analysis", "HmFJ8O8YPWk", `ዋና ዜናዎች፦
+• NFP (የአሜሪካ የስራ ሪፖርት) — የወሩ የመጀመሪያ ዓርብ
+• CPI (የዋጋ ግሽበት)
+• የወለድ ውሳኔ — FOMC (አሜሪካ)፣ ECB (ዩሮ)፣ BoE (እንግሊዝ)
+
+አጠቃላይ ህግ፦ ማዕከላዊ ባንክ ወለድ ሲጨምር ገንዘቡ ብዙ ጊዜ ይጠነክራል። ዋጋው ግን ለ"ከተጠበቀው" ልዩነት ነው ምላሽ የሚሰጠው።
+
+በዜና ሰዓት፦
+• Spread ይሰፋል፣ Slippage ይከሰታል
+• ዋጋ በሁለቱም አቅጣጫ በፍጥነት ይዘላል
+
+📌 ለአብዛኞቹ ትሬደሮች ምርጡ ውሳኔ፦ ከHigh-impact ዜና 30 ደቂቃ በፊትና በኋላ አዲስ ትሬድ አለመክፈት። የኛን የዜና ካላንደር በየቀኑ እይ።`],
+  ["8. ስነ-ልቦና፣ Journal፣ Backtest እና Prop Firm", "F_WxllDE2TA", `ስነ-ልቦና፦ አብዛኞቹ ትሬደሮች የሚከስሩት በስትራቴጂ ሳይሆን በስሜት ነው።
+• FOMO — ዕድል ያመልጠኛል ብሎ መሮጥ
+• Revenge trading — ኪሳራ ለመመለስ በንዴት መግባት
+• Overtrading — ብዙ ትሬድ፣ ትንሽ እቅድ
+መፍትሄ፦ የተጻፈ Trading Plan፣ ቼክሊስት እና ከ2 ተከታታይ ኪሳራ በኋላ እረፍት።
+
+Journal፦ እያንዳንዱን ትሬድ መዝግብ — ጥንድ፣ ምክንያት፣ R ውጤት፣ ስሜትህ፣ ስክሪንሾት። በየሳምንቱ ገምግም።
+
+Backtest፦ ስትራቴጂህን በ100+ ያለፉ ትሬዶች ፈትሽ። ከ100 ትሬድ በታች ያለ ውጤት አሳሳች ነው።
+
+Prop Firm፦ ፈተና ካለፍክ በገንዘባቸው ትነግዳለህ። ዋናው ህግ፦ Daily እና Max Drawdown አለማለፍ። በ0.5% ስጋት፣ በትዕግስት።
+
+📌 ትርፋማ ትሬደር = ጥሩ ስትራቴጂ + ጥብቅ ስጋት + ጠንካራ ዲሲፕሊን። ሶስቱም ያስፈልጋሉ። መልካም ዕድል — የሰርተፍኬት ፈተናውን አሁን መውሰድ ትችላለህ! 🏅`]]]
+];
+
 async function courses() {
   const [cs, ls] = await Promise.all([S.list("courses"), S.list("lessons")]);
-  view.innerHTML = `<section class="blk"><div class="row" style="margin-bottom:14px"><h2 class="t" style="margin:0">ኮርሶችና ትምህርቶች</h2><button class="btn gold" id="addC" style="flex:none">+ አዲስ ኮርስ</button></div>
+  view.innerHTML = `<section class="blk"><div class="row" style="margin-bottom:14px"><h2 class="t" style="margin:0">ኮርሶችና ትምህርቶች</h2><button class="btn line" id="seed27" style="flex:none">📚 3ቱን ጠንካራ ኮርሶች ጫን</button><button class="btn line" id="free27" style="flex:none">🔓 ሁሉንም ትምህርቶች ነጻ አድርግ</button><button class="btn gold" id="addC" style="flex:none">+ አዲስ ኮርስ</button></div>
   ${byOrder(cs).map(c => `<div class="card" style="margin-bottom:14px"><div class="row"><div><span class="tag lv">${LEVELS[c.level] || c.level}</span> <b style="font-size:17px">${esc(c.title)}</b><p class="mut small" style="margin:4px 0 0">${esc(c.desc || "")}</p></div><div style="flex:none" class="row"><button class="btn sm line" data-ec="${c.id}">አስተካክል</button><button class="btn sm gold" data-al="${c.id}">+ ትምህርት</button><button class="btn sm red" data-dc="${c.id}">ሰርዝ</button></div></div>
   <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${byOrder(ls.filter(l => l.course === c.id)).map(l => `<div class="lesson"><span class="n">${l.order || ""}</span><span style="flex:1">${esc(l.title)}</span>${l.free ? '<span class="tag free">ነጻ</span>' : l.vip ? '<span class="tag lock">👑 VIP</span>' : '<span class="tag lock">አባላት</span>'}${l.video ? '<span class="tag">▶ ቪዲዮ</span>' : ""}<button class="btn sm line" data-el="${l.id}">አስተካክል</button><button class="btn sm red" data-dl="${l.id}">ሰርዝ</button></div>`).join("") || '<span class="mut small">ትምህርት የለም</span>'}</div></div>`).join("") || '<div class="empty">ኮርስ የለም — "+ አዲስ ኮርስ" ይጫኑ</div>'}</section>`;
   const cForm = c => { c = c || {}; modal(`<h3>${c.id ? "ኮርስ አስተካክል" : "አዲስ ኮርስ"}</h3><div style="display:flex;flex-direction:column;gap:10px"><label class="f">ርዕስ<input class="i" id="cT" value="${esc(c.title || "")}"></label><label class="f">ደረጃ<select class="i" id="cL">${Object.entries(LEVELS).map(([k, n]) => `<option value="${k}" ${c.level === k ? "selected" : ""}>${n}</option>`).join("")}</select></label><label class="f">አጭር መግለጫ<textarea class="i" id="cD" rows="3">${esc(c.desc || "")}</textarea></label><label class="f">ቅደም ተከተል<input class="i" id="cO" type="number" value="${c.order || cs.length + 1}"></label><div class="row"><button class="btn line" data-close>ተው</button><button class="btn gold" id="cS">አስቀምጥ</button></div></div>`);
@@ -580,6 +878,22 @@ async function courses() {
     $("#lS").onclick = async () => { const vid = v("lV").trim(), pdf = v("lP").trim(); const d = { course: l.course, title: v("lT").trim(), order: +v("lO") || 1, free: v("lF") === "1", vip: v("lF") === "vip", hasVideo: !!vid, video: "", pdf: "" }; if (!d.title) return toast("ርዕስ ያስገቡ", 1);
       try { const id = l.id || await S.push("lessons", d); if (l.id) await S.set("lessons/" + id, d); await S.set("content/" + id, { body: v("lB"), video: vid, pdf }); closeModal(); toast("ተቀምጧል"); courses(); } catch (e) { toast(errMsg(e), 1); } }; };
   $("#addC").onclick = () => cForm();
+  $("#seed27").onclick = async () => {
+    if (!confirm("3ቱን ኮርሶች (ጀማሪ፣ መካከለኛ፣ ከፍተኛ — 24 ትምህርቶች፣ ሁሉም ነጻ) ልጫን? ተመሳሳይ ስም ያላቸው ካሉ ይተካሉ።")) return;
+    const b = $("#seed27"); b.disabled = true; b.textContent = "⏳ እየተጫነ…";
+    try { const now = Date.now();
+      for (let ci = 0; ci < C27.length; ci++) { const [id, level, title, desc, L] = C27[ci];
+        await S.set("courses/" + id, { title, level, desc, order: ci + 1, createdAt: now - (3 - ci) * 1000 });
+        for (let li = 0; li < L.length; li++) { const [t, yt, body] = L[li], lid = id + "l" + (li + 1);
+          await S.set("lessons/" + lid, { course: id, title: t, free: true, vip: false, order: li + 1 });
+          await S.set("content/" + lid, { body, video: yt ? "https://youtu.be/" + yt : "", pdf: "" }); } }
+      toast("3ቱ ኮርሶች ተጭነዋል ✅"); courses();
+    } catch (e) { toast(errMsg(e), 1); b.disabled = false; b.textContent = "📚 3ቱን ጠንካራ ኮርሶች ጫን"; }
+  };
+  $("#free27").onclick = async () => {
+    if (!confirm("ሁሉም ትምህርቶች ለሁሉም ነጻ ይሁኑ?")) return;
+    try { for (const l of ls) if (!l.free || l.vip) await S.update("lessons/" + l.id, { free: true, vip: false }); toast("ሁሉም ትምህርቶች ነጻ ሆነዋል 🔓"); courses(); } catch (e) { toast(errMsg(e), 1); }
+  };
   $$("[data-ec]").forEach(b => b.onclick = () => cForm(cs.find(c => c.id === b.dataset.ec)));
   $$("[data-al]").forEach(b => b.onclick = () => lForm(null, b.dataset.al));
   $$("[data-el]").forEach(b => b.onclick = () => lForm(ls.find(l => l.id === b.dataset.el)));
@@ -666,8 +980,10 @@ async function settings() {
   <div class="card" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><h3>የክፍያ አካውንቶች</h3>${pay.map((p, i) => `<div class="row"><input class="i" id="pn${i}" placeholder="ስም (Telebirr…)" value="${esc(p.name || "")}"><input class="i" id="pu${i}" placeholder="ቁጥር" value="${esc(p.number || "")}"><input class="i" id="po${i}" placeholder="የባለቤቱ ስም" value="${esc(p.owner || "")}"></div>`).join("")}</div>
   <div class="card" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><h3>Live</h3><p class="mut small" style="margin:0">የYouTube Live ሊንክ ካስገባህ ቪዲዮው ድረ-ገጹ ላይ በቀጥታ ይጫወታል። TikTok Live በሌላ ድረ-ገጽ ውስጥ እንዲታይ ስለማይፈቅድ፣ ትልቅ "ተቀላቀል" ካርድ ይወጣና ተማሪው ሲነካው በTikTok ይከፈታል።</p><label class="f" style="flex-direction:row;align-items:center"><input type="checkbox" id="lOn" ${L.on ? "checked" : ""} style="width:22px;height:22px"> አሁን Live አለ</label><label class="f">የLive ርዕስ<input class="i" id="lTi" value="${esc(L.title || "")}"></label><label class="f">የLive አይነት<select class="i" id="lMd"><option value="link" ${L.mode !== "own" ? "selected" : ""}>ሊንክ — YouTube / TikTok / Telegram</option><option value="own" ${L.mode === "own" ? "selected" : ""}>የራሴ Live — በድረ-ገጹ ውስጥ (ካሜራዬ)</option></select></label>
   <div id="lLinkBox" style="display:${L.mode === "own" ? "none" : "block"}"><label class="f">ሊንክ (YouTube / TikTok / Telegram)<input class="i" id="lU" value="${esc(L.url || "")}"></label></div>
-  <div id="lOwnBox" style="display:${L.mode === "own" ? "flex" : "none"};flex-direction:column;gap:8px"><p class="mut small" style="margin:0">«የራሴ Live» ሲመርጥ ተማሪዎች Liveን በድረ-ገጹ ውስጥ ያያሉ (አካውንት ያላቸው ብቻ)። 1) «አሁን Live አለ» ምልክት አድርግ እና አስቀምጥ 2) «Live ጀምር» ተጫን — ካሜራና ማይክ ፍቀድ። ገጹን እስክትዘጋ Live ይቀጥላል። ብዙ ተመልካች (ከ30 በላይ) ሲኖር YouTube Live ይሻላል።</p><label class="f">የክፍሉ ኮድ (ሚስጥር)<input class="i" id="lRm" value="${esc(L.room || "")}" placeholder="ባዶ ከተውከው በራሱ ይፈጠራል"></label><button class="btn gold" type="button" id="lGo">🔴 Live ጀምር (ካሜራ)</button><p class="mut small" style="margin:0">«Live ጀምር» ሲጫን በራሱ ይቀመጣል እና ካሜራው በአዲስ ገጽ ይከፈታል። Live ስትጨርስ «አሁን Live አለ» የሚለውን አንስተህ «አስቀምጥ» በል።</p></div></div>
+  <div id="lOwnBox" style="display:${L.mode === "own" ? "flex" : "none"};flex-direction:column;gap:8px"><p class="mut small" style="margin:0">«የራሴ Live» ሲመርጥ ተማሪዎች Liveን በድረ-ገጹ ውስጥ ያያሉ (አካውንት ያላቸው ብቻ)። 1) «አሁን Live አለ» ምልክት አድርግ እና አስቀምጥ 2) «Live ጀምር» ተጫን — ካሜራና ማይክ ፍቀድ። ገጹን እስክትዘጋ Live ይቀጥላል። ብዙ ተመልካች (ከ30 በላይ) ሲኖር YouTube Live ይሻላል።</p><label class="f">የክፍሉ ኮድ (ሚስጥር)<input class="i" id="lRm" value="${esc(L.room || "")}" placeholder="ባዶ ከተውከው በራሱ ይፈጠራል"></label><label class="f">ምን ይተላለፍ?<select class="i" id="lSrc"><option value="cam" ${L.src === "cam" ? "selected" : ""}>📷 ካሜራ ብቻ</option><option value="screen" ${L.src === "screen" ? "selected" : ""}>🖥️ ስክሪን ብቻ (ቻርት)</option><option value="both" ${!L.src || L.src === "both" ? "selected" : ""}>🖥️+📷 ስክሪን እና ካሜራ (ካሜራው ጥግ ላይ ትንሽ)</option></select></label>
+  <button class="btn gold" type="button" id="lGo">🔴 Live ጀምር</button><button class="btn line" type="button" id="lCam2" style="display:${!L.src || L.src === "both" ? "block" : "none"}">📷 ካሜራውንም ጨምር (ሁለተኛ ደረጃ)</button><div class="row" style="gap:8px;align-items:end"><label class="f" style="max-width:130px">የGuest ብዛት<input class="i" id="lGn" type="number" min="1" max="10" value="${Math.min(10, Math.max(1, +L.guest || 3))}"></label><button class="btn line" type="button" id="lGuest" style="flex:1">👥 Guest ጋብዝ (እንደ TikTok)</button></div><div id="lGuestBox" style="display:none;flex-direction:column;gap:8px"></div><button class="btn line" type="button" id="lEnd" style="border-color:#e5484d;color:#e5484d">⏹ Live ጨርስ</button><p class="mut small" style="margin:0" id="lHint">«Live ጀምር» ሲጫን በራሱ ይቀመጣል እና በአዲስ ገጽ ይከፈታል። ስክሪን ስታጋራ ቻርቱ ያለበትን መስኮት (ወይም Entire screen) ምረጥ። «ስክሪን እና ካሜራ» ከመረጥክ፣ ስክሪኑ ከጀመረ በኋላ ወደዚህ ገጽ ተመልሰህ «ካሜራውንም ጨምር» ተጫን። ስትጨርስ «Live ጨርስ» ተጫን።</p></div></div>
   <div class="card" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><h3>✨ 2027 — ሜንተርሺፕ፣ ሪፈራል፣ ውድድር</h3>
+  <div class="row"><label class="f">የሰርተፍኬት ፈተና — የጥያቄ ብዛት<input class="i" id="cQn" type="number" min="10" max="150" value="${esc(s.certQ || 130)}"></label><label class="f">ለማለፍ የሚያስፈልገው %<input class="i" id="cPs" type="number" min="50" max="100" value="${esc(s.certPass || 75)}"></label></div>
   <div class="row"><label class="f">የ1-ለ-1 ሜንተርሺፕ ዋጋ (ብር)<input class="i" id="mPr" type="number" value="${esc(s.mentorPrice || 1000)}"></label></div>
   <label class="f">የሜንተርሺፕ መግለጫ (አማራጭ)<textarea class="i" id="mTx" rows="2">${esc(s.mentorText || "")}</textarea></label>
   <label class="f">የሪፈራል ሽልማት መግለጫ <span class="mut small">(ለምሳሌ፦ 3 ጓደኛ Pro ሲገዙ 1 ወር Pro በነጻ)</span><textarea class="i" id="rRw" rows="2">${esc(s.refReward || "")}</textarea></label>
@@ -679,22 +995,54 @@ async function settings() {
   $("#lgF").onchange = async e => { const f = e.target.files[0]; if (!f) return; logo = await compress(f, 320, .9, "image/webp"); $("#lgPv").src = logo; };
   $("#lgR").onclick = () => { logo = ""; $("#lgPv").src = LOGO; };
   $("#lMd").onchange = () => { const own = v("lMd") === "own"; $("#lLinkBox").style.display = own ? "none" : "block"; $("#lOwnBox").style.display = own ? "flex" : "none"; };
+  const lSrcSet = () => { const b = v("lSrc") === "both"; $("#lCam2").style.display = b ? "block" : "none"; };
+  $("#lSrc").onchange = lSrcSet;
+  const lWins = [];
+  const lPush = (id, src) => "https://vdo.ninja/?push=" + encodeURIComponent(id) + "&label=" + encodeURIComponent("Mani Pop") + (src === "screen" ? "&screenshare&quality=0" : (src === "small" ? "&webcam&quality=2" : "&webcam&quality=1")) + "&autostart";
   $("#lGo").onclick = async () => {
     if (v("lMd") !== "own") { $("#lMd").value = "own"; $("#lMd").onchange(); }
     let room = (v("lRm") || "").trim() || ((SET.live || {}).room || "");
     if (!room) room = "pt" + Math.random().toString(36).slice(2, 12);
     $("#lRm").value = room; $("#lOn").checked = true;
+    const src = v("lSrc") || "both";
     const w = window.open("about:blank", "_blank");
-    const live = { ...(SET.live || {}), on: true, title: v("lTi").trim() || (SET.live || {}).title || "Live ትምህርት", url: v("lU").trim(), mode: "own", room };
+    const live = { ...(SET.live || {}), on: true, title: v("lTi").trim() || (SET.live || {}).title || "Live ትምህርት", url: v("lU").trim(), mode: "own", room, src };
     try { await S.update("settings", { live }); SET.live = live; toast("Live በርቷል — ተማሪዎች አሁን ያዩታል 🔴"); }
     catch (e) { toast(errMsg(e), 1); if (w) w.close(); return; }
-    const url = "https://vdo.ninja/?push=" + encodeURIComponent(room) + "&label=" + encodeURIComponent("Mani Pop") + "&quality=1&webcam&autostart";
-    if (w) w.location.href = url; else location.href = url;
+    const url = lPush(room, src === "cam" ? "cam" : "screen");
+    if (w) { w.location.href = url; lWins.push(w); } else location.href = url;
+    if (src === "both") toast("ስክሪኑ ከጀመረ በኋላ «ካሜራውንም ጨምር» ተጫን 📷");
+  };
+  $("#lCam2").onclick = () => {
+    const room = (v("lRm") || "").trim() || ((SET.live || {}).room || "");
+    if (!room || !(SET.live || {}).on) { toast("መጀመሪያ «Live ጀምር» ተጫን", 1); return; }
+    const w = window.open(lPush(room + "c", "small"), "_blank"); if (w) lWins.push(w);
+  };
+  const gIds = (room, n) => Array.from({ length: n }, (_, k) => room + "g" + (k + 1));
+  const gBox = n => { const box = $("#lGuestBox"), room = ((SET.live || {}).room || v("lRm") || "").trim(); if (!n || !room) { box.style.display = "none"; $("#lGuest").textContent = "👥 Guest ጋብዝ (እንደ TikTok)"; return; }
+    const ids = gIds(room, n); box.style.display = "flex"; $("#lGuest").textContent = "✖ ሁሉንም Guest አስወጣ";
+    const push = (id, k, voice) => "https://vdo.ninja/?push=" + encodeURIComponent(id) + "&label=" + encodeURIComponent("Guest " + k) + (voice ? "&videodevice=0&autostart" : "&webcam&quality=2");
+    box.innerHTML = `<p class="small" style="margin:0">ለእያንዳንዱ Guest የራሱን ሊንክ በTelegram ላክለት። ሲከፍተው ከጎንህ ይገባል — በካሜራ ወይም በድምጽ ብቻ። ተማሪዎች ሁላችሁንም ያያሉ/ይሰማሉ። (ብዙ Guest ሲኖር የሁሉም ኢንተርኔት ጠንካራ መሆን አለበት።)</p>
+    ${ids.map((id, i) => `<div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><b class="small" style="min-width:64px">Guest ${i + 1}</b><button class="btn sm gold" type="button" data-cp="${push(id, i + 1)}">📷 ካሜራ ሊንክ ቅዳ</button><button class="btn sm line" type="button" data-cp="${push(id, i + 1, 1)}">🎙️ ድምጽ ብቻ ሊንክ ቅዳ</button></div>`).join("")}
+    <a class="btn sm line" href="https://vdo.ninja/?view=${encodeURIComponent(ids.join(","))}" target="_blank" rel="noopener">🎧 Guestዎቹን እይ/ስማ</a>`;
+    box.querySelectorAll("[data-cp]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.cp); toast("ሊንኩ ተቀድቷል ✅ — ለGuest ላክለት"); } catch (e) { prompt("ይህን ሊንክ ቅዳ፦", b.dataset.cp); } }); };
+  gBox((SET.live || {}).on ? +(SET.live || {}).guest || 0 : 0);
+  $("#lGuest").onclick = async () => {
+    const L0 = SET.live || {}; if (!L0.on || L0.mode !== "own" || !L0.room) { toast("መጀመሪያ «Live ጀምር» ተጫን", 1); return; }
+    const n = +L0.guest ? 0 : Math.min(10, Math.max(1, +v("lGn") || 3)), live = { ...L0, guest: n };
+    try { await S.update("settings", { live }); SET.live = live; gBox(n); toast(n ? n + " የGuest ቦታዎች ተከፍተዋል 👥" : "Guestዎቹ ወጥተዋል"); } catch (e) { toast(errMsg(e), 1); }
+  };
+  $("#lEnd").onclick = async () => {
+    const live = { ...(SET.live || {}), on: false, guest: 0 };
+    try { await S.update("settings", { live }); SET.live = live; $("#lOn").checked = false; gBox(false); }
+    catch (e) { toast(errMsg(e), 1); return; }
+    lWins.splice(0).forEach(w => { try { w.close(); } catch (_) {} });
+    toast("Live ተዘግቷል ⏹ — የካሜራ/ስክሪን ገጹ ካልተዘጋ እራስህ ዝጋው");
   };
   $("#sSave").onclick = async () => {
     const n = { ...SET, logo, debo: { on: $("#dOn").checked, title: v("dT").trim(), url: v("dU").trim(), text: v("dX").trim() }, siteName: v("sN").trim(), pillText: v("sPl").trim(), heroTitle: v("sH").trim(), heroTag: v("sTg").trim(), heroSub: v("sU").trim(), badges: v("sBg"), prices: { pro: +v("sP") || 0, vip: +v("sV") || 0 }, proDays: +v("sD") || 30,
       pay: [0, 1, 2, 3].map(i => ({ name: v("pn" + i).trim(), number: v("pu" + i).trim(), owner: v("po" + i).trim() })).filter(p => p.name),
-      live: { on: $("#lOn").checked, title: v("lTi").trim(), url: v("lU").trim(), mode: v("lMd"), room: (v("lRm") || "").trim() || (v("lMd") === "own" ? "pt" + Math.random().toString(36).slice(2, 12) : "") }, mentorPrice: +v("mPr") || 0, mentorText: v("mTx").trim(), refReward: v("rRw").trim(), contestPrize: v("cPz").trim(), telegram: v("sT").trim().replace("@", ""), tiktok: v("sK").trim().replace("@", ""), youtube: v("sY").trim(), bookstoreUrl: v("sB").trim() };
+      live: { on: $("#lOn").checked, title: v("lTi").trim(), url: v("lU").trim(), mode: v("lMd"), room: (v("lRm") || "").trim() || (v("lMd") === "own" ? "pt" + Math.random().toString(36).slice(2, 12) : ""), src: v("lSrc") || "both", guest: +(SET.live || {}).guest || 0 }, certQ: Math.min(150, Math.max(10, +v("cQn") || 130)), certPass: Math.min(100, Math.max(50, +v("cPs") || 75)), mentorPrice: +v("mPr") || 0, mentorText: v("mTx").trim(), refReward: v("rRw").trim(), contestPrize: v("cPz").trim(), telegram: v("sT").trim().replace("@", ""), tiktok: v("sK").trim().replace("@", ""), youtube: v("sY").trim(), bookstoreUrl: v("sB").trim() };
     try { await S.set("settings", n); SET = n; applyLogo(SET); toast("ተቀምጧል"); } catch (e) { toast(errMsg(e), 1); } };
 }
 
