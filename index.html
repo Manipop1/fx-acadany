@@ -345,6 +345,20 @@ html,body{overflow-x:hidden;max-width:100%}
 .x27-chart.max{position:fixed;inset:0;z-index:9999;height:100%;width:100%;margin:0;border-radius:0;border:0}
 .x27-chart.max .x27-close{display:block}
 
+.x27-chart.x27-tw{height:min(var(--twh,620px),78vh)}
+@media (max-width:700px){.x27-chart.x27-tw{height:calc(100vh - 210px);min-height:480px}}
+.x27-chart.x27-tw .tradingview-widget-container{position:absolute;inset:0}
+.x27-chart.x27-tw.max{height:100%}
+.x27-steps{display:flex;flex-direction:column;gap:10px}.x27-step{display:flex;gap:14px;align-items:flex-start;padding:16px}
+.x27-ck{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--gold);font-weight:900;font-size:15px;cursor:pointer}
+.x27-step.done{opacity:.75}.x27-step.done .x27-ck{background:var(--gold);color:#1a1200}
+.x27-sim{position:relative;width:100%;height:min(460px,60vh);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.x27-sim canvas{width:100%;height:100%;display:block}
+.x27-simtag{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;background:#000a;color:#fff}
+.x27-simbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.x27-simbar>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.x27-simbar small{display:block;color:var(--mut);font-size:11px}.x27-simbar b{font-size:14px}
+.x27-simbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.x27-simbtns .btn{justify-content:center;min-height:48px;font-weight:800}
+@media (min-width:700px){.x27-simbtns{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:700px){.x27-sim{height:52vh;min-height:320px}.x27-simbar{grid-template-columns:repeat(2,1fr)}}
 /* ===== LIGHT THEME ===== */
 html[data-theme=light]{--bg:#f4f7fc;--bg2:#eaf0f9;--card:#ffffff;--card2:#f2f6fc;--line:#dbe4f0;--line2:#c8d5e6;--gold:#b7860b;--gold2:#a87a06;--gold3:#7a5a00;--txt:#0d1b2e;--mut:#5b6b82;--grn:#059669;--red:#dc2626;--sh:0 18px 40px -24px rgba(15,35,70,.28)}
 html[data-theme=light] body::before{background:radial-gradient(900px 600px at 85% -10%,#ffe9a8 0%,transparent 55%),radial-gradient(700px 500px at -10% 30%,#dbe8ff 0%,transparent 60%),var(--bg)}
@@ -872,9 +886,9 @@ function books() {
 /* ---------------- TOOLS ---------------- */
 function tools(tab) {
   tab = tab || "lot";
-  const T = [["lot", "የሎት ካልኩሌተር"], ["pip", XL("የPip ዋጋ", "Pip value")], ["cal", XL("📅 የዜና ካላንደር", "📅 News calendar")], ["heat", XL("የገንዘብ ጥንካሬ", "Currency strength")], ["sess", "የክፍለ-ጊዜ ሰዓት"], ["rr", "R:R እና Expectancy"], ["comp", XL("የትርፍ እድገት", "Compounding")], ["check", XL("✅ ቼክሊስት", "✅ Checklist")], ["chart", "ቻርት"], ["alerts", XL("🔔 የዋጋ ማንቂያ", "🔔 Price alerts")]];
+  const T = [["lot", "የሎት ካልኩሌተር"], ["pip", XL("የPip ዋጋ", "Pip value")], ["cal", XL("📅 የዜና ካላንደር", "📅 News calendar")], ["heat", XL("የገንዘብ ጥንካሬ", "Currency strength")], ["sess", "የክፍለ-ጊዜ ሰዓት"], ["rr", "R:R እና Expectancy"], ["comp", XL("የትርፍ እድገት", "Compounding")], ["check", XL("✅ ቼክሊስት", "✅ Checklist")], ["chart", "ቻርት"], ["sim", XL("🎮 ሲሙሌተር", "🎮 Simulator")], ["alerts", XL("🔔 የዋጋ ማንቂያ", "🔔 Price alerts")]];
   view.innerHTML = `<section class="blk wrap"><h2 class="t">የትሬዲንግ መሳሪያዎች</h2><p>ለሁሉም ነጻ።</p><div class="tabs">${T.map(([k, n]) => `<button class="${k === tab ? "on" : ""}" data-t="${k}">${n}</button>`).join("")}</div><div id="tool"></div></section>`;
-  $$(".tabs button").forEach(b => b.onclick = () => { location.hash = b.dataset.t === "alerts" ? "#/alerts" : "#/tools/" + b.dataset.t; });
+  $$(".tabs button").forEach(b => b.onclick = () => { location.hash = b.dataset.t === "alerts" ? "#/alerts" : b.dataset.t === "sim" ? "#/sim" : "#/tools/" + b.dataset.t; });
   ({ lot: lotTool, sess: sessTool, rr: rrTool, chart: chartTool, pip: pipTool, cal: calTool, heat: heatTool, comp: compTool, check: checkTool }[tab] || lotTool)();
 }
 function lotTool() {
@@ -1031,6 +1045,8 @@ function hub27(posts) {
   const F = [["#/quiz", "🧠", XL("የForex ፈተና", "Forex quiz"), XL("እውቀትህን ፈትን፣ ውጤትህን እይ", "Test your knowledge")],
     ["#/contest", "🏆", XL("የወሩ ውድድር", "Monthly contest"), XL("በJournal ውጤትህ ተወዳደር", "Compete with your journal")],
     ["#/coach", "🤖", XL("AI ኮች", "AI coach"), XL("ጥያቄህን በአማርኛ ጠይቅ", "Ask in Amharic or English")],
+    ["#/start", "🚀", XL("ከዜሮ ጀምር", "Start from zero"), XL("ደረጃ በደረጃ መመሪያ ለጀማሪ", "Step-by-step beginner path")],
+    ["#/sim", "🎮", XL("የቻርት ሲሙሌተር", "Chart simulator"), XL("በድሮ ቻርት ያለ ስጋት ተለማመድ", "Practise risk-free on past charts")],
     ["#/alerts", "🔔", XL("የዋጋ ማንቂያ", "Price alerts"), XL("ዋጋ ሲደርስ በTelegram/ስልክ", "Telegram & phone alerts")],
     ["#/tools/cal", "📅", XL("የዜና ካላንደር", "News calendar"), XL("NFP፣ CPI… በኢትዮጵያ ሰዓት", "NFP, CPI… in your time")],
     ["#/mentor", "🎯", XL("1-ለ-1 ሜንተርሺፕ", "1-on-1 mentorship"), XL("ከMani Pop ጋር ቀጠሮ ያዝ", "Book a session with Mani Pop")],
@@ -1254,6 +1270,116 @@ const CX = [
 ];
 
 
+
+/* ---- ከዜሮ ጀምር (Start from zero) ---- */
+const ST_KEY = "pt_start";
+const stDone = () => { try { return JSON.parse(localStorage.getItem(ST_KEY) || "{}"); } catch (e) { return {}; } };
+function startPage() {
+  const D = stDone(), tg = SET.telegram ? "https://t.me/" + SET.telegram : "#/community";
+  const S2 = [
+    ["learn", "📘", XL("Forex ምንድነው? — መሰረቱን ተረዳ", "What is Forex? — understand the basics"), XL("ገበያው እንዴት እንደሚሰራ፣ ጥንዶች፣ Buy/Sell። 10 ደቂቃ ብቻ።", "How the market works, pairs, buy/sell. Just 10 minutes."), "#/courses", XL("ደረጃ 1 ኮርስ ክፈት", "Open Level 1 course")],
+    ["acct", "👤", XL("አካውንት ክፈትና ኢሜልህን አረጋግጥ", "Create an account and verify your email"), XL("ሂደትህ፣ ሰርተፍኬትህና ማንቂያዎችህ እንዲቀመጡ።", "So your progress, certificate and alerts are saved."), ME ? "#/me" : "#/login/up", ME ? XL("መገለጫዬ", "My profile") : XL("አካውንት ክፈት", "Sign up")],
+    ["terms", "📖", XL("ዋና ቃላትን እወቅ — Pip፣ Lot፣ Spread፣ Leverage", "Learn key terms — pip, lot, spread, leverage"), XL("መዝገበ-ቃላቱ በቀላል አማርኛ ያስረዳል።", "The glossary explains them simply."), "#/glossary", XL("መዝገበ-ቃላት", "Glossary")],
+    ["apps", "📲", XL("TradingView እና MT5 ጫን", "Install TradingView and MT5"), XL("ሁለቱም ነጻ ናቸው። TradingView ለቻርት፣ MT5 ትሬድ ለመክፈት።", "Both are free. TradingView for charts, MT5 to place trades."), "https://play.google.com/store/search?q=tradingview&c=apps", XL("TradingView (Play Store)", "TradingView (Play Store)"), "https://play.google.com/store/search?q=metatrader%205&c=apps", "MT5 (Play Store)"],
+    ["demo", "🧪", XL("Demo አካውንት ክፈት — በነጻ ገንዘብ ተለማመድ", "Open a demo account — practise with free money"), XL("ፈቃድ ያለው ብሮከር ምረጥ፣ በMT5 ውስጥ Demo ክፈት። እውነተኛ ገንዘብ ገና አታስገባ።", "Pick a regulated broker and open a demo in MT5. Don't deposit real money yet."), "#/courses", XL("የደረጃ 1 ትምህርት 7 እና 8", "Level 1 lessons 7 & 8")],
+    ["sim", "🎮", XL("በሲሙሌተሩ 20 ትሬዶች ተለማመድ", "Practise 20 trades in the simulator"), XL("በእውነተኛ የድሮ ቻርት ላይ፣ አንድም ብር ሳታጣ።", "On real past charts, without losing a cent."), "#/sim", XL("ሲሙሌተር ክፈት", "Open simulator")],
+    ["risk", "🛡️", XL("የስጋት ህግህን አዘጋጅ — በአንድ ትሬድ 1%", "Set your risk rule — 1% per trade"), XL("የሎት ካልኩሌተሩ ትክክለኛውን Lot ይነግርሃል።", "The lot calculator gives you the right lot size."), "#/tools/lot", XL("የሎት ካልኩሌተር", "Lot calculator")],
+    ["journal", "📓", XL("የመጀመሪያ 10 ትሬዶችህን በJournal መዝግብ", "Log your first 10 trades in the journal"), XL("ምክንያቱን፣ ውጤቱንና ስሜትህን። ከስህተት የምትማረው እዚህ ነው።", "Reason, result and feelings. This is where you learn."), "#/journal", XL("Journal ክፈት", "Open journal")],
+    ["alerts", "🔔", XL("የዋጋ ማንቂያ አዘጋጅ", "Set up price alerts"), XL("ቀኑን ሙሉ ቻርት ላይ መቀመጥ አያስፈልግህም።", "No need to stare at charts all day."), "#/alerts", XL("ማንቂያ", "Alerts")],
+    ["cert", "🏅", XL("3ቱን ኮርሶች ጨርስና ሰርተፍኬትህን ውሰድ", "Finish the 3 courses and earn your certificate"), XL("የመጨረሻውን ፈተና በ75% እለፍ።", "Pass the final exam with 75%."), "#/cert", XL("ሰርተፍኬት", "Certificate")],
+    ["community", "💬", XL("ማህበረሰቡን ተቀላቀል — Live እና Telegram", "Join the community — Live and Telegram"), XL("ጥያቄህን ጠይቅ፣ ከሌሎች ተማር።", "Ask questions, learn from others."), tg, "Telegram"]
+  ];
+  const n = S2.filter(x => D[x[0]]).length, pc = Math.round(n / S2.length * 100);
+  view.innerHTML = `<section class="blk wrap" style="max-width:820px"><span class="eyebrow">🚀 ${XL("ከዜሮ ጀምር", "Start from zero")}</span><h2 class="t">${XL("ከመጀመሪያው ቀን እስከ መጀመሪያው ትሬድ — ደረጃ በደረጃ", "From day one to your first trade — step by step")}</h2>
+  <p class="mut">${XL("ምንም ሳታውቅ ብትጀምርም ችግር የለም። እያንዳንዱን ደረጃ ስትጨርስ ✓ አድርግ።", "Even if you know nothing, that's fine. Tick each step as you finish it.")}</p>
+  <div class="card" style="margin:14px 0"><div class="row" style="justify-content:space-between;align-items:center"><b>${n}/${S2.length} ${XL("ደረጃዎች ተጠናቀዋል", "steps done")}</b><b style="color:var(--gold)">${pc}%</b></div><div class="prog" style="margin-top:10px"><i style="width:${pc}%"></i></div>${n === S2.length ? `<p style="margin:12px 0 0">🎉 ${XL("እንኳን ደስ አለህ! መሰረቱን ጨርሰሃል። አሁን በዲሲፕሊን ቀጥል።", "Congratulations! You've finished the foundation. Keep going with discipline.")}</p>` : ""}</div>
+  <div class="x27-steps">${S2.map((x, i) => `<div class="card x27-step${D[x[0]] ? " done" : ""}"><button class="x27-ck" data-k="${x[0]}" aria-label="done">${D[x[0]] ? "✓" : i + 1}</button><div style="flex:1;min-width:0"><b>${x[1]} ${x[2]}</b><p class="mut small" style="margin:4px 0 10px">${x[3]}</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm ${D[x[0]] ? "line" : "gold"}" href="${x[4]}"${x[4].startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${x[5]} →</a>${x[6] ? `<a class="btn sm line" href="${x[6]}" target="_blank" rel="noopener">${x[7]} →</a>` : ""}</div></div></div>`).join("")}</div>
+  <p class="disc">${XL("Forex ስጋት አለው። ማጣት የምትችለውን ገንዘብ ብቻ ተጠቀም። ይህ ትምህርት ነው እንጂ የገንዘብ ምክር አይደለም።", "Forex involves risk. Only use money you can afford to lose. This is education, not financial advice.")}</p></section>`;
+  $$(".x27-ck").forEach(b => b.onclick = () => { const d = stDone(); d[b.dataset.k] = !d[b.dataset.k]; try { localStorage.setItem(ST_KEY, JSON.stringify(d)); } catch (e) {} startPage(); });
+}
+
+/* ---- የቻርት ልምምድ ሲሙሌተር ---- */
+const SIMK = "pt_sim";
+const SIMM = [["XAU/USD", "XAU/USD", 2], ["EUR/USD", "EUR/USD", 5], ["GBP/USD", "GBP/USD", 5], ["USD/JPY", "USD/JPY", 3], ["BTC/USD", "BTC/USD", 1]];
+const SIMBN = { "XAU/USD": "PAXGUSDT", "EUR/USD": "EURUSDT", "BTC/USD": "BTCUSDT" };
+const SIMHC = {};
+function simSave(st) { try { localStorage.setItem(SIMK, JSON.stringify(st)); } catch (e) {} }
+function simLoad() { try { return JSON.parse(localStorage.getItem(SIMK) || "null") || { bal: 10000, hist: [] }; } catch (e) { return { bal: 10000, hist: [] }; } }
+function simFake(n, start) { const o = []; let p = start, v = start * 0.004, tr = 0; for (let i = 0; i < n; i++) { if (i % 40 === 0) tr = (Math.random() - .5) * v * .35; const op = p, ch = tr + (Math.random() - .5) * v, cl = Math.max(op + ch, start * .2), hi = Math.max(op, cl) + Math.random() * v * .6, lo = Math.min(op, cl) - Math.random() * v * .6; o.push({ o: op, h: hi, l: lo, c: cl }); p = cl; } return o; }
+async function simData(sym, tf) {
+  // 1) እውነተኛ የForex ዳታ (Twelve Data በሰርቨሩ በኩል፤ ለ12 ሰዓት ተቀምጦ ይቆያል)
+  try {
+    const key = sym + tf; let all = SIMHC[key];
+    if (!all) { const j = await fetch(`/api/alerts?hist=${encodeURIComponent(sym)}&tf=${tf}`).then(r => r.json()); if (j.ok && j.c && j.c.length >= 400) all = SIMHC[key] = j.c; }
+    if (all) { const n = Math.min(600, all.length), a = Math.floor(Math.random() * (all.length - n + 1)); return { real: true, src: "fx", c: all.slice(a, a + n).map(k => ({ o: k[0], h: k[1], l: k[2], c: k[3] })) }; }
+  } catch (e) {}
+  // 2) ተቀራራቢ ዳታ ከBinance
+  try {
+    const bs = SIMBN[sym]; if (!bs) throw 0;
+    const end = Date.now() - Math.floor(30 + Math.random() * 600) * ({ "15m": 9e5, "1h": 36e5, "4h": 144e5 }[tf] || 36e5) * 2;
+    const j = await fetch(`https://api.binance.com/api/v3/klines?symbol=${bs}&interval=${tf}&limit=600&endTime=${end}`).then(r => r.json());
+    if (!Array.isArray(j) || j.length < 200) throw 0;
+    return { real: true, src: "bn", c: j.map(k => ({ o: +k[1], h: +k[2], l: +k[3], c: +k[4] })) };
+  } catch (e) {}
+  // 3) ምናባዊ ዳታ
+  return { real: false, c: simFake(600, { "XAU/USD": 2400, "EUR/USD": 1.08, "GBP/USD": 1.27, "USD/JPY": 150, "BTC/USD": 60000 }[sym] || 1) };
+}
+async function simPage() {
+  const st = simLoad();
+  let mk = SIMM[0], tf = "1h", D = null, idx = 0, pos = null, auto = null, rr = 2, risk = 1;
+  const dp = () => mk[2], f = p => (+p).toFixed(dp());
+  view.innerHTML = `<section class="blk wrap" style="max-width:980px"><span class="eyebrow">🎮 ${XL("የቻርት ልምምድ ሲሙሌተር", "Chart practice simulator")}</span><h2 class="t">${XL("በእውነተኛ የድሮ ቻርት ተለማመድ — አንድም ብር ሳታጣ", "Practise on real past charts — risk-free")}</h2>
+  <p class="mut">${XL("ቻርቱ ካለፈው ጊዜ በዘፈቀደ ቦታ ይጀምራል፤ ወደፊት ያለው ተደብቋል። ትንተና አድርግ፣ Buy ወይም Sell ግባ፣ ከዚያ «▶ ቀጣይ ካንድል» እያልክ ውጤቱን እይ።", "The chart starts at a random point in the past with the future hidden. Analyse, Buy or Sell, then press «▶ Next candle» to see what happens.")}</p>
+  <div class="x27-chs" id="smM">${SIMM.map((m, i) => `<button class="${i ? "" : "on"}" data-i="${i}">${m[1]}</button>`).join("")}</div>
+  <div class="x27-tfs" id="smT">${["15m", "1h", "4h"].map(x => `<button class="${x === tf ? "on" : ""}" data-tf="${x}">${x.toUpperCase()}</button>`).join("")}<button class="x27-full" id="smNew">🔄 ${XL("አዲስ ቻርት", "New chart")}</button></div>
+  <div class="x27-sim"><canvas id="smC"></canvas><div class="x27-simtag" id="smTag"></div></div>
+  <div class="x27-simbar"><div><small>${XL("ሂሳብ", "Balance")}</small><b id="smBal"></b></div><div><small>${XL("ዋጋ", "Price")}</small><b id="smPx"></b></div><div><small>${XL("ክፍት ትሬድ", "Open trade")}</small><b id="smPos">—</b></div><div><small>${XL("ድል %", "Win %")}</small><b id="smWr"></b></div></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0"><label class="f" style="max-width:120px;margin:0">${XL("ስጋት %", "Risk %")}<select class="i" id="smRisk"><option>0.5</option><option selected>1</option><option>2</option></select></label><label class="f" style="max-width:120px;margin:0">R:R<select class="i" id="smRR"><option value="1">1:1</option><option value="2" selected>1:2</option><option value="3">1:3</option></select></label></div>
+  <div class="x27-simbtns"><button class="btn" id="smBuy" style="background:#16a34a;color:#fff">▲ Buy</button><button class="btn" id="smSell" style="background:#dc2626;color:#fff">▼ Sell</button><button class="btn line" id="smNext">▶ ${XL("ቀጣይ ካንድል", "Next candle")}</button><button class="btn line" id="smAuto">⏩ ${XL("በራሱ", "Auto")}</button><button class="btn line" id="smClose">✖ ${XL("ትሬዱን ዝጋ", "Close trade")}</button></div>
+  <p class="mut small">${XL("SL በራሱ ከቅርብ 10 ካንድሎች ዝቅታ/ከፍታ ወዲያ ይቀመጣል፤ TP በመረጥከው R:R። Lot በራሱ ይሰላል።", "SL is placed beyond the last 10 candles' low/high; TP uses your chosen R:R. Lot size is calculated for you.")}</p>
+  <h3 style="margin-top:18px">${XL("የትሬድ ታሪክ", "Trade history")}</h3><div id="smHist"></div>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="btn line sm" id="smReset">${XL("ሂሳቡን ወደ $10,000 መልስ", "Reset balance to $10,000")}</button></div>
+  <p class="disc">${XL("ልምምድ ብቻ ነው — ምናባዊ ገንዘብ። ያለፈው የገበያ እንቅስቃሴ የወደፊቱን አያረጋግጥም።", "Practice only — virtual money. Past market movement doesn't guarantee the future.")}</p></section>`;
+  const cv = $("#smC"), ctx = cv.getContext("2d");
+  const stats = () => { const h = st.hist, w = h.filter(x => x.pnl > 0).length; $("#smBal").textContent = "$" + st.bal.toFixed(2); $("#smWr").textContent = h.length ? Math.round(w / h.length * 100) + "% (" + h.length + ")" : "—";
+    $("#smHist").innerHTML = h.length ? h.slice(-12).reverse().map(x => `<div class="card" style="margin-bottom:6px;padding:10px 14px;display:flex;align-items:center;gap:10px"><b style="flex:1;min-width:0">${x.side === "buy" ? "▲" : "▼"} ${esc(x.m)} · ${x.r}</b><b style="color:${x.pnl >= 0 ? "var(--grn)" : "var(--red)"}">${x.pnl >= 0 ? "+" : ""}$${x.pnl.toFixed(2)}</b></div>`).join("") : `<p class="mut">${XL("ገና ትሬድ የለም።", "No trades yet.")}</p>`; };
+  const draw = () => {
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const light = isLight(), bg = light ? "#ffffff" : "#071224", gr = light ? "#e7edf6" : "#12233d", tx = light ? "#5b6b82" : "#7f93ad";
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const N = Math.max(30, Math.floor(W / 9)), a = Math.max(0, idx - N + 1), V = D.c.slice(a, idx + 1), RP = 62;
+    let hi = Math.max(...V.map(k => k.h)), lo = Math.min(...V.map(k => k.l)); if (pos) { hi = Math.max(hi, pos.tp, pos.sl); lo = Math.min(lo, pos.tp, pos.sl); }
+    const pad = (hi - lo) * .08 || 1; hi += pad; lo -= pad;
+    const y = p => 10 + (hi - p) / (hi - lo) * (H - 30), cw = (W - RP) / N, bw = Math.max(2, cw * .62);
+    ctx.strokeStyle = gr; ctx.lineWidth = 1; ctx.fillStyle = tx; ctx.font = "11px Inter,sans-serif";
+    for (let i = 0; i <= 5; i++) { const p = lo + (hi - lo) * i / 5, yy = y(p); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W - RP, yy); ctx.stroke(); ctx.fillText(f(p), W - RP + 4, yy + 4); }
+    V.forEach((k, i) => { const x = i * cw + cw / 2, up = k.c >= k.o, col = up ? "#22c55e" : "#ef4444"; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y(k.h)); ctx.lineTo(x, y(k.l)); ctx.stroke(); const t = y(Math.max(k.o, k.c)), b = y(Math.min(k.o, k.c)); ctx.fillRect(x - bw / 2, t, bw, Math.max(1, b - t)); });
+    const line = (p, col, lab) => { const yy = y(p); ctx.strokeStyle = col; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W - RP, yy); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; ctx.fillRect(W - RP, yy - 9, RP, 18); ctx.fillStyle = "#fff"; ctx.font = "bold 10px Inter,sans-serif"; ctx.fillText(lab, W - RP + 3, yy + 4); };
+    if (pos) { line(pos.tp, "#16a34a", "TP"); line(pos.sl, "#dc2626", "SL"); line(pos.e, "#3b82f6", "IN"); }
+    const last = D.c[idx]; line(last.c, light ? "#b7860b" : "#d4a017", f(last.c));
+    $("#smPx").textContent = f(last.c);
+    if (pos) { const pnl = (pos.side === "buy" ? last.c - pos.e : pos.e - last.c) * pos.u; $("#smPos").innerHTML = `${pos.side === "buy" ? "▲" : "▼"} <span style="color:${pnl >= 0 ? "var(--grn)" : "var(--red)"}">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}</span>`; } else $("#smPos").textContent = "—";
+  };
+  const closePos = (px, why) => { const pnl = (pos.side === "buy" ? px - pos.e : pos.e - px) * pos.u; st.bal += pnl; st.hist.push({ side: pos.side, m: mk[1], pnl, r: why, ts: Date.now() }); if (st.hist.length > 200) st.hist = st.hist.slice(-200); simSave(st); toast((pnl >= 0 ? "✅ " : "❌ ") + why + " " + (pnl >= 0 ? "+" : "") + "$" + pnl.toFixed(2), pnl < 0); pos = null; stats(); };
+  const step = () => { if (!D) return; if (idx >= D.c.length - 1) { stopAuto(); toast(XL("ቻርቱ አልቋል — «አዲስ ቻርት» ተጫን", "End of chart — press «New chart»")); return; } idx++; const k = D.c[idx];
+    if (pos) { const hitSL = pos.side === "buy" ? k.l <= pos.sl : k.h >= pos.sl, hitTP = pos.side === "buy" ? k.h >= pos.tp : k.l <= pos.tp; if (hitSL) closePos(pos.sl, "SL"); else if (hitTP) closePos(pos.tp, "TP 🎯"); } draw(); };
+  const stopAuto = () => { if (auto) { clearInterval(auto); auto = null; $("#smAuto").textContent = "⏩ " + XL("በራሱ", "Auto"); } };
+  const open = side => { if (pos) return toast(XL("ቀድሞ ክፍት ትሬድ አለ", "You already have an open trade"), 1); const k = D.c[idx], W10 = D.c.slice(Math.max(0, idx - 9), idx + 1), e = k.c;
+    let sl = side === "buy" ? Math.min(...W10.map(x => x.l)) : Math.max(...W10.map(x => x.h)); const buf = Math.abs(e - sl) * .1 || e * .001; sl = side === "buy" ? sl - buf : sl + buf;
+    const d = Math.abs(e - sl); if (!(d > 0)) return; const tp = side === "buy" ? e + d * rr : e - d * rr, u = (st.bal * risk / 100) / d;
+    pos = { side, e, sl, tp, u }; draw(); toast(side === "buy" ? XL("▲ Buy ገብተሃል", "▲ Bought") : XL("▼ Sell ገብተሃል", "▼ Sold")); };
+  const load = async () => { stopAuto(); pos = null; $("#smTag").textContent = XL("እየተጫነ…", "Loading…"); D = await simData(mk[0], tf); idx = 150 + Math.floor(Math.random() * 100); $("#smTag").textContent = D.real ? (D.src === "fx" ? XL("እውነተኛ የForex ዳታ · ቀኑ ተደብቋል", "Real forex data · date hidden") : XL("ተቀራራቢ እውነተኛ ዳታ · ቀኑ ተደብቋል", "Close real-market data · date hidden")) : XL("ምናባዊ ዳታ (ዳታ አልተገኘም)", "Simulated data (no data available)"); draw(); };
+  $$("#smM button").forEach(b => b.onclick = () => { $$("#smM button").forEach(x => x.classList.remove("on")); b.classList.add("on"); mk = SIMM[+b.dataset.i]; load(); });
+  $$("#smT [data-tf]").forEach(b => b.onclick = () => { $$("#smT [data-tf]").forEach(x => x.classList.remove("on")); b.classList.add("on"); tf = b.dataset.tf; load(); });
+  $("#smNew").onclick = load; $("#smNext").onclick = step; $("#smBuy").onclick = () => open("buy"); $("#smSell").onclick = () => open("sell");
+  $("#smClose").onclick = () => { if (pos) closePos(D.c[idx].c, XL("በእጅ", "Manual")); };
+  $("#smAuto").onclick = () => { if (auto) return stopAuto(); auto = setInterval(() => { if (!location.hash.startsWith("#/sim")) return stopAuto(); step(); }, 450); $("#smAuto").textContent = "⏸ " + XL("አቁም", "Pause"); };
+  $("#smRR").onchange = e => rr = +e.target.value; $("#smRisk").onchange = e => risk = +e.target.value;
+  $("#smReset").onclick = () => { if (!confirm(XL("ሂሳቡና ታሪኩ ይጠፋሉ። እርግጠኛ ነህ?", "Balance and history will be cleared. Sure?"))) return; st.bal = 10000; st.hist = []; simSave(st); stats(); };
+  addEventListener("resize", () => { if (D && location.hash.startsWith("#/sim")) draw(); });
+  stats(); await load();
+}
+
 /* ---- የዋጋ ማንቂያ (Telegram + የስልክ ኖቲፊኬሽን) ---- */
 const ASYMS = ["EUR/USD", "GBP/USD", "USD/JPY", "XAU/USD", "AUD/USD", "USD/CAD", "USD/CHF", "NZD/USD", "GBP/JPY", "EUR/JPY", "BTC/USD"];
 const apiJ = (u, o) => fetch(u, o).then(r => r.json()).catch(() => ({}));
@@ -1469,12 +1595,21 @@ function glossaryPage() {
 }
 
 /* ---- ተጨማሪ መሳሪያዎች ---- */
-function tvWidget(src, cfg, h) {
-  $("#tool").innerHTML = `<div class="card" style="padding:8px"><div class="tradingview-widget-container" style="height:${h}px"><div class="tradingview-widget-container__widget" style="height:100%"></div></div></div><p class="disc">${XL("ዳታው ከTradingView ነው። ሰዓቱ በኢትዮጵያ ሰዓት (EAT) ይታያል።", "Data from TradingView, shown in Ethiopian time (EAT).")}</p>`;
-  const s = document.createElement("script"); s.src = "https://s3.tradingview.com/external-embedding/" + src; s.async = true; s.innerHTML = JSON.stringify(cfg); $("#tool .tradingview-widget-container").appendChild(s);
+function fsWire(box, btn, cls) {
+  const close = () => { box.classList.remove("max"); document.body.style.overflow = ""; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+  btn.onclick = async () => { box.classList.add("max"); document.body.style.overflow = "hidden"; try { if (box.requestFullscreen) await box.requestFullscreen(); } catch (e) {} };
+  cls.onclick = close;
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && box.classList.contains("max")) { box.classList.remove("max"); document.body.style.overflow = ""; } });
 }
-function calTool() { tvWidget("embed-widget-events.js", { colorTheme: isLight() ? "light" : "dark", isTransparent: true, width: "100%", height: "100%", locale: XL("en", "en"), importanceFilter: "0,1", countryFilter: "us,eu,gb,jp,ch,au,ca,cn" }, 620); }
-function heatTool() { tvWidget("embed-widget-forex-heat-map.js", { width: "100%", height: "100%", currencies: ["EUR", "USD", "JPY", "GBP", "CHF", "AUD", "CAD", "NZD"], isTransparent: true, colorTheme: isLight() ? "light" : "dark", locale: "en" }, 520); }
+function tvWidget(src, cfg, h) {
+  $("#tool").innerHTML = `<div class="x27-tfs"><button id="twFull" class="x27-full">⛶ ${XL("ሙሉ ስክሪን", "Full screen")}</button></div>
+  <div class="x27-chart x27-tw" id="twBox" style="--twh:${h}px"><button class="x27-close" id="twClose" aria-label="close">✕</button><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div></div></div>
+  <p class="disc">${XL("ዳታው ከTradingView ነው። ሰዓቱ በስልክህ ሰዓት (በኢትዮጵያ EAT) ይታያል። ለማስፋት «⛶ ሙሉ ስክሪን» ተጫን።", "Data from TradingView, shown in your device time (EAT in Ethiopia). Tap «⛶ Full screen» to enlarge.")}</p>`;
+  const s = document.createElement("script"); s.src = "https://s3.tradingview.com/external-embedding/" + src; s.async = true; s.innerHTML = JSON.stringify(cfg); $("#tool .tradingview-widget-container").appendChild(s);
+  fsWire($("#twBox"), $("#twFull"), $("#twClose"));
+}
+function calTool() { tvWidget("embed-widget-events.js", { colorTheme: isLight() ? "light" : "dark", isTransparent: true, width: "100%", height: "100%", locale: XL("en", "en"), importanceFilter: "0,1", countryFilter: "us,eu,gb,jp,ch,au,ca,cn" }, 720); }
+function heatTool() { tvWidget("embed-widget-forex-heat-map.js", { width: "100%", height: "100%", currencies: ["EUR", "USD", "JPY", "GBP", "CHF", "AUD", "CAD", "NZD"], isTransparent: true, colorTheme: isLight() ? "light" : "dark", locale: "en" }, 620); }
 function pipTool() {
   $("#tool").innerHTML = `<div class="card" style="max-width:640px"><div class="grid g2">
   <label class="f">${XL("ገበያ", "Market")}<select class="i" id="pM"><option value="usd">XXX/USD</option><option value="jpy">XXX/JPY</option><option value="gold">${XL("ወርቅ", "Gold")} XAU/USD</option></select></label>
@@ -1768,7 +1903,7 @@ async function route() {
   try {
     if (!r) await home(); else if (r === "courses") await courses(); else if (r === "course") await course(a); else if (r === "lesson") await lesson(a);
     else if (r === "posts") await postsPage(a); else if (r === "videos") library(); else if (r === "books") books(); else if (r === "tools") tools(a); else if (r === "community") await community(); else if (r === "me") await me();
-    else if (r === "pay") await pay(a); else if (r === "cert") await certPage(a); else if (r === "exam") examPage(); else if (r === "alerts") await alertsPage(); else if (r === "quiz") quizPage(); else if (r === "contest") await contestPage(); else if (r === "refer") await referPage(); else if (r === "mentor") await mentorPage(); else if (r === "coach") await coachPage(); else if (r === "glossary") glossaryPage(); else if (r === "login") login(a); else await home();
+    else if (r === "pay") await pay(a); else if (r === "cert") await certPage(a); else if (r === "exam") examPage(); else if (r === "alerts") await alertsPage(); else if (r === "start") startPage(); else if (r === "sim") await simPage(); else if (r === "quiz") quizPage(); else if (r === "contest") await contestPage(); else if (r === "refer") await referPage(); else if (r === "mentor") await mentorPage(); else if (r === "coach") await coachPage(); else if (r === "glossary") glossaryPage(); else if (r === "login") login(a); else await home();
   } catch (e) { console.error(e); view.innerHTML = `<div class="empty">ስህተት ተፈጥሯል፦ ${esc(e.message || e)}</div>`; }
   window.scrollTo(0, 0);
 }
@@ -1781,7 +1916,7 @@ window.addEventListener("hashchange", route);
   BK = await loadBooks(S); applyLogo(SET);
   document.body.insertAdjacentHTML("beforeend", `<nav class="bnav">${[["", IC.home, "መነሻ"], ["courses", IC.cap, "ኮርሶች"], ["videos", IC.play, "ቪዲዮዎች"], ["tools", IC.chart, "መሳሪያዎች"], ["community", IC.users, "ማህበረሰብ"]].map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${i}<span>${t}</span></a>`).join("")}</nav>`);
   const tg = SET.telegram ? `<a href="https://t.me/${esc(SET.telegram)}" target="_blank" rel="noopener">Telegram</a>` : "", tk = SET.tiktok ? `<a href="https://www.tiktok.com/@${esc(SET.tiktok)}" target="_blank" rel="noopener">TikTok</a>` : "", yt = SET.youtube ? `<a href="${esc(SET.youtube)}" target="_blank" rel="noopener">YouTube</a>` : "";
-  $("#foot").innerHTML = `<div class="fgrid"><div><div class="logo" style="margin-bottom:12px"><span class="mk"><img class="lg" src="${logoSrc(SET)}" alt=""></span><span><b>POP TRADE</b><small>MANI POP · FOREX ACADEMY</small></span></div><p style="margin:0;max-width:360px">Forexን በአማርኛ — ኮርሶች፣ መጽሐፍት፣ መሳሪያዎችና ማህበረሰብ በአንድ ቦታ።</p></div><div><h4>ገጾች</h4><a href="#/quiz">${XL("የForex ፈተና", "Forex quiz")}</a><a href="#/contest">${XL("የወሩ ውድድር", "Monthly contest")}</a><a href="#/coach">AI ${XL("ኮች", "coach")}</a><a href="#/alerts">${XL("የዋጋ ማንቂያ", "Price alerts")}</a><a href="#/mentor">${XL("ሜንተርሺፕ", "Mentorship")}</a><a href="#/glossary">${XL("መዝገበ-ቃላት", "Glossary")}</a><a href="#/courses">ኮርሶች</a><a href="#/videos">የቪዲዮ ትምህርቶች</a><a href="#/posts">ፖስቶች</a><a href="#/books">መጽሐፍት</a><a href="#/tools">መሳሪያዎች</a><a href="#/community">Live እና ማህበረሰብ</a></div><div><h4>ይከተሉን</h4>${tg}${tk}${yt}<a href="${esc(SET.bookstoreUrl || "https://bookstore.media")}" target="_blank" rel="noopener">Book Store</a>${(SET.debo || DEFAULTS.debo).on !== false && (SET.debo || DEFAULTS.debo).url ? `<a href="${esc((SET.debo || DEFAULTS.debo).url)}" target="_blank" rel="noopener">${esc((SET.debo || DEFAULTS.debo).title || "Debo Exchange")}</a>` : ""}</div></div><p class="disc">© ${new Date().getFullYear()} ${esc(SET.siteName)} · Mani Pop። Forex ትሬዲንግ ከፍተኛ ስጋት አለው፤ ካፒታልህን ልታጣ ትችላለህ። ይዘቱ ትምህርታዊ ብቻ ነው፤ የገንዘብ ምክር አይደለም።</p>`;
+  $("#foot").innerHTML = `<div class="fgrid"><div><div class="logo" style="margin-bottom:12px"><span class="mk"><img class="lg" src="${logoSrc(SET)}" alt=""></span><span><b>POP TRADE</b><small>MANI POP · FOREX ACADEMY</small></span></div><p style="margin:0;max-width:360px">Forexን በአማርኛ — ኮርሶች፣ መጽሐፍት፣ መሳሪያዎችና ማህበረሰብ በአንድ ቦታ።</p></div><div><h4>ገጾች</h4><a href="#/quiz">${XL("የForex ፈተና", "Forex quiz")}</a><a href="#/contest">${XL("የወሩ ውድድር", "Monthly contest")}</a><a href="#/coach">AI ${XL("ኮች", "coach")}</a><a href="#/start">${XL("ከዜሮ ጀምር", "Start from zero")}</a><a href="#/sim">${XL("የቻርት ሲሙሌተር", "Chart simulator")}</a><a href="#/alerts">${XL("የዋጋ ማንቂያ", "Price alerts")}</a><a href="#/mentor">${XL("ሜንተርሺፕ", "Mentorship")}</a><a href="#/glossary">${XL("መዝገበ-ቃላት", "Glossary")}</a><a href="#/courses">ኮርሶች</a><a href="#/videos">የቪዲዮ ትምህርቶች</a><a href="#/posts">ፖስቶች</a><a href="#/books">መጽሐፍት</a><a href="#/tools">መሳሪያዎች</a><a href="#/community">Live እና ማህበረሰብ</a></div><div><h4>ይከተሉን</h4>${tg}${tk}${yt}<a href="${esc(SET.bookstoreUrl || "https://bookstore.media")}" target="_blank" rel="noopener">Book Store</a>${(SET.debo || DEFAULTS.debo).on !== false && (SET.debo || DEFAULTS.debo).url ? `<a href="${esc((SET.debo || DEFAULTS.debo).url)}" target="_blank" rel="noopener">${esc((SET.debo || DEFAULTS.debo).title || "Debo Exchange")}</a>` : ""}</div></div><p class="disc">© ${new Date().getFullYear()} ${esc(SET.siteName)} · Mani Pop። Forex ትሬዲንግ ከፍተኛ ስጋት አለው፤ ካፒታልህን ልታጣ ትችላለህ። ይዘቱ ትምህርታዊ ብቻ ነው፤ የገንዘብ ምክር አይደለም።</p>`;
   S.onAuth(loadMe);
 })();
 
