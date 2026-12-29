@@ -93,15 +93,19 @@ async function push(sub, msg) {
 
 /* ---------- ለአንድ ተማሪ መላክ ---------- */
 async function notifyUser(uid, title, body) {
-  let sent = 0;
-  const chat = await db("GET", "tgLink/" + uid).catch(() => null);
-  if (chat && process.env.TG_TOKEN) { const r = await tg("sendMessage", { chat_id: chat, text: title + "\n" + body }); if (r.ok) sent++; }
-  const subs = (await db("GET", "push/" + uid).catch(() => null)) || {};
+  let sent = 0; const info = [];
+  const chat = await db("GET", "tgLink/" + uid).catch(e => { info.push("tgLink read: " + e.message); return null; });
+  if (!chat) info.push("telegram: not linked");
+  else if (!process.env.TG_TOKEN) info.push("telegram: TG_TOKEN missing");
+  else { const r = await tg("sendMessage", { chat_id: chat, text: title + "\n" + body }); if (r.ok) { sent++; info.push("telegram: ok"); } else { info.push("telegram: " + (r.description || "error")); console.error("alerts: tg send", r.error_code, r.description); } }
+  const subs = (await db("GET", "push/" + uid).catch(e => { info.push("push read: " + e.message); return null; })) || {};
+  if (!Object.keys(subs).length) info.push("push: no device");
   for (const [k, s] of Object.entries(subs)) {
     const ok = await push(s, { title, body, url: SITE + "/#/alerts" });
-    if (ok === -1) await db("DELETE", `push/${uid}/${k}`).catch(() => {}); else sent += ok;
+    if (ok === -1) { info.push("push: expired"); await db("DELETE", `push/${uid}/${k}`).catch(() => {}); } else { sent += ok; info.push("push: " + (ok ? "ok" : "failed")); }
   }
-  return sent;
+  console.log("alerts: notify", uid.slice(0, 6), info.join(" | "));
+  return { sent, info };
 }
 
 /* ---------- ዋጋዎች ---------- */
@@ -149,12 +153,12 @@ module.exports = async (req, res) => {
     if (req.method === "POST") {
       let body = req.body; if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
       const { idToken, test } = body || {};
-      if (!idToken) return res.status(401).json({ ok: false });
+      if (!idToken) { console.error("alerts: test without login token"); return res.status(401).json({ ok: false, error: "login" }); }
       const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FB_API_KEY, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken }) });
       const user = ((await r.json()).users || [])[0];
-      if (!user) return res.status(401).json({ ok: false });
-      if (test) { await linkTelegram().catch(() => 0); const n = await notifyUser(user.localId, "🔔 የሙከራ ማንቂያ", "ማንቂያዎችህ በትክክል እየደረሱ ነው ✅ — POP TRADE Academy"); return res.status(200).json({ ok: true, sent: n }); }
+      if (!user) { console.error("alerts: test token rejected"); return res.status(401).json({ ok: false, error: "login" }); }
+      if (test) { await linkTelegram().catch(() => 0); const n = await notifyUser(user.localId, "🔔 የሙከራ ማንቂያ", "ማንቂያዎችህ በትክክል እየደረሱ ነው ✅ — POP TRADE Academy"); return res.status(200).json({ ok: true, sent: n.sent, info: n.info }); }
     }
-    return res.status(400).json({ ok: false });
+    console.error("alerts: bad request", req.method); return res.status(400).json({ ok: false, error: "bad request" });
   } catch (e) { console.error("alerts:", e.message); return res.status(500).json({ ok: false, error: String(e.message).slice(0, 120) }); }
 };
