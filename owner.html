@@ -440,6 +440,7 @@ function buildRules() {
     tgLink: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid && !newData.exists()" } },
     push: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } },
     sys: { prices: { ".read": true } },
+    totw: { $wk: { ".read": "auth != null", $uid: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('img').isString() && newData.child('img').val().length < 250000 && newData.child('note').isString() && newData.child('note').val().length <= 500 && !newData.child('votes').exists())`, votes: { $v: { ".write": "auth != null && auth.uid === $v && $v !== $uid", ".validate": "newData.val() === true" } } } } },
     bookings: { ".read": A, $uid: { ".read": `auth != null && (auth.uid === $uid || ${A})`, $id: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending')` } } },
     chat: { ".read": "auth != null", ".indexOn": ["createdAt"], $id: { ".write": `${A} || (auth != null && !data.exists() && newData.child('uid').val() === auth.uid && !newData.child('admin').exists() && newData.child('text').isString() && newData.child('text').val().length <= 500)` } }
   };

@@ -371,6 +371,14 @@ html,body{overflow-x:hidden;max-width:100%}
 .x27-mode button{border:0;background:transparent;color:inherit;font-weight:800;font-size:13px;padding:10px 6px;border-radius:10px;cursor:pointer}.x27-mode button.on{background:var(--gold);color:#1a1200}
 .x27-pnl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.x27-pnl>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.x27-pnl small{display:block;color:var(--mut);font-size:11px}.x27-pnl b{font-size:14px}
 @media (max-width:700px){.x27-pnl{grid-template-columns:repeat(2,1fr)}}
+.x27-draw{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}.x27-draw::-webkit-scrollbar{display:none}
+.x27-draw button{flex:none;padding:7px 11px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:inherit;font-weight:700;font-size:12.5px;cursor:pointer}
+.x27-draw button.on{background:#2563eb;color:#fff;border-color:transparent}
+.x27-prop{margin-bottom:10px;border:1px solid var(--gold)}.x27-prop.failed{border-color:var(--red)}
+.x27-pbs{display:grid;gap:8px;margin-top:10px}.x27-pb .prog{margin-top:4px}
+.x27-tw{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.x27-twc{padding:0;overflow:hidden;position:relative}.x27-twc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;cursor:zoom-in;background:#000}
+.x27-lead{position:absolute;top:10px;left:10px;z-index:2;background:var(--gold);color:#1a1200;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.x27-win{display:flex;gap:14px;align-items:center;border:1px solid var(--gold);margin:12px 0}
 /* ===== LIGHT THEME ===== */
 html[data-theme=light]{--bg:#f4f7fc;--bg2:#eaf0f9;--card:#ffffff;--card2:#f2f6fc;--line:#dbe4f0;--line2:#c8d5e6;--gold:#b7860b;--gold2:#a87a06;--gold3:#7a5a00;--txt:#0d1b2e;--mut:#5b6b82;--grn:#059669;--red:#dc2626;--sh:0 18px 40px -24px rgba(15,35,70,.28)}
 html[data-theme=light] body::before{background:radial-gradient(900px 600px at 85% -10%,#ffe9a8 0%,transparent 55%),radial-gradient(700px 500px at -10% 30%,#dbe8ff 0%,transparent 60%),var(--bg)}
@@ -639,6 +647,7 @@ function buildRules() {
     tgLink: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid && !newData.exists()" } },
     push: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } },
     sys: { prices: { ".read": true } },
+    totw: { $wk: { ".read": "auth != null", $uid: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('img').isString() && newData.child('img').val().length < 250000 && newData.child('note').isString() && newData.child('note').val().length <= 500 && !newData.child('votes').exists())`, votes: { $v: { ".write": "auth != null && auth.uid === $v && $v !== $uid", ".validate": "newData.val() === true" } } } } },
     bookings: { ".read": A, $uid: { ".read": `auth != null && (auth.uid === $uid || ${A})`, $id: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending')` } } },
     chat: { ".read": "auth != null", ".indexOn": ["createdAt"], $id: { ".write": `${A} || (auth != null && !data.exists() && newData.child('uid').val() === auth.uid && !newData.child('admin').exists() && newData.child('text').isString() && newData.child('text').val().length <= 500)` } }
   };
@@ -1059,6 +1068,7 @@ function hub27(posts) {
     ["#/coach", "🤖", XL("AI ኮች", "AI coach"), XL("ጥያቄህን በአማርኛ ጠይቅ", "Ask in Amharic or English")],
     ["#/start", "🚀", XL("ከዜሮ ጀምር", "Start from zero"), XL("ደረጃ በደረጃ መመሪያ ለጀማሪ", "Step-by-step beginner path")],
     ["#/sim", "🎮", XL("የቻርት ሲሙሌተር", "Chart simulator"), XL("በድሮ ቻርት ያለ ስጋት ተለማመድ", "Practise risk-free on past charts")],
+    ["#/totw", "🏆", XL("የሳምንቱ ምርጥ ትሬድ", "Trade of the Week"), XL("አጋራ፣ ምረጥ፣ ባጅ አሸንፍ", "Share, vote, win a badge")],
     ["#/alerts", "🔔", XL("የዋጋ ማንቂያ", "Price alerts"), XL("ዋጋ ሲደርስ በTelegram/ስልክ", "Telegram & phone alerts")],
     ["#/tools/cal", "📅", XL("የዜና ካላንደር", "News calendar"), XL("NFP፣ CPI… በኢትዮጵያ ሰዓት", "NFP, CPI… in your time")],
     ["#/mentor", "🎯", XL("1-ለ-1 ሜንተርሺፕ", "1-on-1 mentorship"), XL("ከMani Pop ጋር ቀጠሮ ያዝ", "Book a session with Mani Pop")],
@@ -1314,7 +1324,8 @@ const SIMK = "pt_sim";
 const SIMM = [["XAU/USD", "XAU/USD", 2], ["EUR/USD", "EUR/USD", 5], ["GBP/USD", "GBP/USD", 5], ["USD/JPY", "USD/JPY", 3], ["BTC/USD", "BTC/USD", 1]];
 const SIMBN = { "XAU/USD": "PAXGUSDT", "EUR/USD": "EURUSDT", "BTC/USD": "BTCUSDT" };
 const SIMHC = {};
-function simSave(st) { try { localStorage.setItem(SIMK, JSON.stringify(st)); } catch (e) {} }
+let simT = null;
+function simSave(st) { st.ts = Date.now(); try { localStorage.setItem(SIMK, JSON.stringify(st)); } catch (e) {} if (ME && S && !/[?&]demo/.test(location.search)) { clearTimeout(simT); simT = setTimeout(() => { S.update("users/" + ME.uid, { sim: { start: st.start, bal: +st.bal.toFixed(2), hist: st.hist.slice(-100), ts: Date.now(), prop: st.prop || null, acct: st.acct || "practice" } }).catch(() => {}); }, 800); } }
 function simLoad() { try { return JSON.parse(localStorage.getItem(SIMK) || "null") || { bal: 10000, hist: [] }; } catch (e) { return { bal: 10000, hist: [] }; } }
 function simFake(n, start) { const o = []; let p = start, v = start * 0.004, tr = 0; for (let i = 0; i < n; i++) { if (i % 40 === 0) tr = (Math.random() - .5) * v * .35; const op = p, ch = tr + (Math.random() - .5) * v, cl = Math.max(op + ch, start * .2), hi = Math.max(op, cl) + Math.random() * v * .6, lo = Math.min(op, cl) - Math.random() * v * .6; o.push({ o: op, h: hi, l: lo, c: cl }); p = cl; } return o; }
 async function simData(sym, tf) {
@@ -1337,30 +1348,64 @@ async function simData(sym, tf) {
 }
 async function simPage() {
   const st = simLoad(); if (!st.start) st.start = 10000;
-  let mk = SIMM[0], tf = "1h", D = null, idx = 0, pos = null, auto = null, rr = 2, risk = 1, part = null, sub = 0, spd = 2, playing = true, mode = "practice", poll = null, ws = null; const TICKS = 8;
+  if (ME && !/[?&]demo/.test(location.search)) { try { const sv = await S.get("users/" + ME.uid + "/sim"); if (sv && sv.start && (!st.ts || (sv.ts || 0) >= (st.ts || 0))) { st.start = +sv.start; st.bal = +sv.bal; st.hist = Array.isArray(sv.hist) ? sv.hist : Object.values(sv.hist || {}); st.ts = sv.ts; if (sv.prop) { st.prop = sv.prop; st.prop.hist = Array.isArray(sv.prop.hist) ? sv.prop.hist : Object.values(sv.prop.hist || {}); } st.acct = sv.acct || "practice"; } } catch (e) {} }
+  let mk = SIMM[0], tf = "1h", D = null, idx = 0, pos = null, auto = null, rr = 2, risk = 1, part = null, sub = 0, spd = 2, playing = true, mode = "practice", poll = null, ws = null, tool = "", drw = [], tmp = null, TX = null; const TICKS = 8;
   const dp = () => mk[2], f = p => (+p).toFixed(dp());
   view.innerHTML = `<section class="blk wrap" style="max-width:980px"><span class="eyebrow">🎮 ${XL("የቻርት ልምምድ ሲሙሌተር", "Chart practice simulator")}</span><h2 class="t">${XL("በእውነተኛ የድሮ ቻርት ተለማመድ — አንድም ብር ሳታጣ", "Practise on real past charts — risk-free")}</h2>
-  <p class="mut">${XL("ቻርቱ ካለፈው ጊዜ በዘፈቀደ ቦታ ይጀምራል፤ ወደፊት ያለው ተደብቋል። ቻርቱ እንደ እውነተኛ ገበያ በራሱ ይንቀሳቀሳል — ፍጥነቱን መቀየር፣ «⏸ አቁም» ብለህ ማሰብ፣ ወይም «▶ ቀጣይ ካንድል» እያልክ አንድ በአንድ መሄድ ትችላለህ።", "The chart starts at a random point in the past with the future hidden. It moves by itself like a live market — change the speed, press «⏸ Pause» to think, or step one candle at a time with «▶ Next candle».")}</p>
+  <p class="mut">${XL("ቻርቱ ካለፈው ጊዜ በዘፈቀደ ቦታ ይጀምራል፤ ወደፊት ያለው ተደብቋል። ቻርቱ እንደ እውነተኛ ገበያ በራሱ ይንቀሳቀሳል — ፍጥነቱን መቀየር፣ «⏸ አቁም» ብለህ ማሰብ፣ ወይም «▶ ቀጣይ ካንድል» እያልክ አንድ በአንድ መሄድ ትችላለህ። ቻርቱ ላይ Support/Resistance መስመር፣ Trendline እና ዞን መሳል ትችላለህ።", "The chart starts at a random point in the past with the future hidden. It moves by itself like a live market — change the speed, press «⏸ Pause» to think, or step one candle at a time with «▶ Next candle».")}</p>
   <div class="x27-mode"><button class="on" data-md="practice">🎮 ${XL("ልምምድ (ያለፈ ቻርት)", "Practice (past chart)")}</button><button data-md="live">📈 ${XL("ገበያው አሁን (Live)", "Market now (Live)")}</button></div>
+  <div class="x27-mode x27-acct"><button data-ac="practice">💵 ${XL("የልምምድ አካውንት", "Practice account")}</button><button data-ac="prop">🏆 ${XL("Prop Firm ቻሌንጅ", "Prop firm challenge")}</button></div>
+  <div id="smProp"></div>
   <div class="x27-chs" id="smM">${SIMM.map((m, i) => `<button class="${i ? "" : "on"}" data-i="${i}">${m[1]}</button>`).join("")}</div>
   <div class="x27-tfs" id="smT">${["15m", "1h", "4h"].map(x => `<button class="${x === tf ? "on" : ""}" data-tf="${x}">${x.toUpperCase()}</button>`).join("")}<button class="x27-full" id="smNew">🔄 ${XL("አዲስ ቻርት", "New chart")}</button></div>
+  <div class="x27-draw" id="smDraw"><button class="on" data-tl="">✋ ${XL("አንቀሳቅስ", "Move")}</button><button data-tl="h">➖ ${XL("አግድም መስመር", "Horizontal")}</button><button data-tl="t">╱ Trendline</button><button data-tl="r">▭ ${XL("ዞን", "Zone")}</button><button data-tl="undo">↩️</button><button data-tl="clr">🗑</button></div>
   <div class="x27-sim"><canvas id="smC"></canvas><div class="x27-simtag" id="smTag"></div></div>
   <div class="x27-simbar"><div><small>${XL("ሂሳብ", "Balance")}</small><b id="smBal"></b></div><div><small>${XL("ዋጋ", "Price")}</small><b id="smPx"></b></div><div><small>${XL("ክፍት ትሬድ", "Open trade")}</small><b id="smPos">—</b></div><div><small>${XL("ድል %", "Win %")}</small><b id="smWr"></b></div></div>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0"><label class="f" style="max-width:120px;margin:0">${XL("ስጋት %", "Risk %")}<select class="i" id="smRisk"><option>0.5</option><option selected>1</option><option>2</option></select></label><label class="f" style="max-width:120px;margin:0">R:R<select class="i" id="smRR"><option value="1">1:1</option><option value="2" selected>1:2</option><option value="3">1:3</option></select></label><label class="f" style="max-width:150px;margin:0">${XL("ፍጥነት", "Speed")}<select class="i" id="smSpd"><option value="1">🐢 ${XL("ቀስ", "Slow")}</option><option value="2" selected>${XL("መደበኛ", "Normal")}</option><option value="4">${XL("ፈጣን", "Fast")}</option><option value="8">⚡ ${XL("በጣም ፈጣን", "Very fast")}</option></select></label></div>
   <div class="x27-simbtns"><button class="btn" id="smBuy" style="background:#16a34a;color:#fff">▲ Buy</button><button class="btn" id="smSell" style="background:#dc2626;color:#fff">▼ Sell</button><button class="btn line" id="smNext">▶ ${XL("ቀጣይ ካንድል", "Next candle")}</button><button class="btn line" id="smAuto">⏸ ${XL("አቁም", "Pause")}</button><button class="btn line" id="smClose">✖ ${XL("ትሬዱን ዝጋ", "Close trade")}</button></div>
-  <p class="mut small">${XL("SL በራሱ ከቅርብ 10 ካንድሎች ዝቅታ/ከፍታ ወዲያ ይቀመጣል፤ TP በመረጥከው R:R። Lot በራሱ ይሰላል።", "SL is placed beyond the last 10 candles' low/high; TP uses your chosen R:R. Lot size is calculated for you.")}</p>
+  <p class="mut small">${XL("SL በራሱ ከቅርብ 10 ካንድሎች ዝቅታ/ከፍታ ወዲያ ይቀመጣል፤ TP በመረጥከው R:R። Lot በራሱ ይሰላል። ክፍት ትሬድ እያለ ገጹን ብትለቅ ወይም ቻርቱን ብትቀይር ትሬዱ ባለበት ዋጋ በራሱ ይዘጋል — ኪሳራን ማምለጥ አይቻልም።", "SL is placed beyond the last 10 candles' low/high; TP uses your chosen R:R. Lot size is calculated for you. If you leave the page or change the chart with an open trade, it closes at the current price — losses can't be dodged.")}</p>
   <div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">💰 ${XL("የአካውንት ሂሳብ", "Account summary")}</h3><div class="x27-pnl" id="smPnl"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:12px"><label class="f" style="max-width:170px;margin:0">${XL("መነሻ ካፒታል ($)", "Starting capital ($)")}<input class="i" id="smCap" type="number" min="10" step="10" inputmode="decimal"></label><div style="display:flex;gap:6px;flex-wrap:wrap">${[100, 500, 1000, 5000, 10000].map(v => `<button class="btn line sm" data-cap="${v}" style="width:auto;flex:none">$${v.toLocaleString()}</button>`).join("")}</div><button class="btn gold sm" id="smCapSet" style="width:auto">${XL("ካፒታሉን አዘጋጅ", "Set capital")}</button></div>
-  <p class="mut small" style="margin:8px 0 0">${XL("ካፒታሉን ስትቀይር (ስትጨምር ወይም ስትቀንስ) ሂሳቡና ታሪኩ ከአዲስ ይጀምራሉ። በእውነት ልትጀምርበት ባሰብከው መጠን ተለማመድ።", "Changing capital (up or down) restarts the balance and history. Practise with the amount you actually plan to start with.")}</p></div>
-  <h3 style="margin-top:18px">${XL("የትሬድ ታሪክ", "Trade history")}</h3><div id="smHist"></div>
+  <p class="mut small" style="margin:8px 0 0">${XL("ሂሳብህ ይቀመጣል — ስትወጣና ስትገባ፣ በሌላ ስልክም ብትገባ ያው ይቀጥላል (አካውንት ካለህ)። ትርፍ ኪሳራህ እውነተኛ ችሎታህን እንዲያሳይ ካፒታሉን አትቀያይር፤ ብትቀይረው ሂሳቡና ታሪኩ ከአዲስ ይጀምራሉ።", "Your account is saved — it continues when you leave and come back, even on another phone (when signed in). Don't keep changing capital so your P/L shows your real skill; changing it restarts balance and history.")}</p></div>
+  <div class="row" style="justify-content:space-between;align-items:center;margin-top:18px"><h3 style="margin:0">${XL("የትሬድ ታሪክ", "Trade history")}</h3><button class="btn gold sm" id="smShare" style="width:auto">🏆 ${XL("ለሳምንቱ ውድድር አጋራ", "Share for Trade of the Week")}</button></div><div id="smHist"></div>
   <div class="row" style="gap:8px;margin-top:10px"><button class="btn line sm" id="smReset" style="width:auto">${XL("ሂሳቡን ከአዲስ ጀምር", "Restart account")}</button></div>
   <p class="disc">${XL("ልምምድ ብቻ ነው — ምናባዊ ገንዘብ። ያለፈው የገበያ እንቅስቃሴ የወደፊቱን አያረጋግጥም።", "Practice only — virtual money. Past market movement doesn't guarantee the future.")}</p></section>`;
   const cv = $("#smC"), ctx = cv.getContext("2d");
-  const stats = () => { const h = st.hist, w = h.filter(x => x.pnl > 0).length, l = h.length - w, tot = st.bal - st.start, pc = tot / st.start * 100, best = h.length ? Math.max(...h.map(x => x.pnl)) : 0, worst = h.length ? Math.min(...h.map(x => x.pnl)) : 0, won = h.filter(x => x.pnl > 0).reduce((a, x) => a + x.pnl, 0), lost = h.filter(x => x.pnl < 0).reduce((a, x) => a + x.pnl, 0), col = v => `color:${v >= 0 ? "var(--grn)" : "var(--red)"}`, m = v => (v >= 0 ? "+" : "−") + "$" + Math.abs(v).toFixed(2);
+  const stats = () => { if (!$("#smPnl")) return; const h = st.hist, w = h.filter(x => x.pnl > 0).length, l = h.length - w, tot = st.bal - st.start, pc = tot / st.start * 100, best = h.length ? Math.max(...h.map(x => x.pnl)) : 0, worst = h.length ? Math.min(...h.map(x => x.pnl)) : 0, won = h.filter(x => x.pnl > 0).reduce((a, x) => a + x.pnl, 0), lost = h.filter(x => x.pnl < 0).reduce((a, x) => a + x.pnl, 0), col = v => `color:${v >= 0 ? "var(--grn)" : "var(--red)"}`, m = v => (v >= 0 ? "+" : "−") + "$" + Math.abs(v).toFixed(2);
     $("#smCap").value = st.start;
-    $("#smPnl").innerHTML = `<div><small>${XL("መነሻ ካፒታል", "Starting capital")}</small><b>$${st.start.toFixed(2)}</b></div><div><small>${XL("አሁን ያለው", "Current balance")}</small><b>$${st.bal.toFixed(2)}</b></div><div><small>${XL("ጠቅላላ ትርፍ/ኪሳራ", "Total P/L")}</small><b style="${col(tot)}">${m(tot)} (${pc >= 0 ? "+" : ""}${pc.toFixed(1)}%)</b></div><div><small>${XL("ያተረፍከው", "Total won")}</small><b style="color:var(--grn)">+$${won.toFixed(2)}</b></div><div><small>${XL("ያጣኸው", "Total lost")}</small><b style="color:var(--red)">−$${Math.abs(lost).toFixed(2)}</b></div><div><small>${XL("ድል / ሽንፈት", "Wins / losses")}</small><b>${w} / ${l}</b></div><div><small>${XL("ትልቁ ትርፍ", "Best trade")}</small><b style="color:var(--grn)">${h.length ? m(best) : "—"}</b></div><div><small>${XL("ትልቁ ኪሳራ", "Worst trade")}</small><b style="color:var(--red)">${h.length ? m(worst) : "—"}</b></div>`; $("#smBal").textContent = "$" + st.bal.toFixed(2); $("#smWr").textContent = h.length ? Math.round(w / h.length * 100) + "% (" + h.length + ")" : "—";
+    $("#smPnl").innerHTML = `<div><small>${XL("መነሻ ካፒታል", "Starting capital")}</small><b>$${st.start.toFixed(2)}</b></div><div><small>${XL("አሁን ያለው", "Current balance")}</small><b>$${st.bal.toFixed(2)}</b></div><div><small>${XL("ጠቅላላ ትርፍ/ኪሳራ", "Total P/L")}</small><b style="${col(tot)}">${m(tot)} (${pc >= 0 ? "+" : ""}${pc.toFixed(1)}%)</b></div><div><small>${XL("ያተረፍከው", "Total won")}</small><b style="color:var(--grn)">+$${won.toFixed(2)}</b></div><div><small>${XL("ያጣኸው", "Total lost")}</small><b style="color:var(--red)">−$${Math.abs(lost).toFixed(2)}</b></div><div><small>${XL("ድል / ሽንፈት", "Wins / losses")}</small><b>${w} / ${l}</b></div><div><small>${XL("ትልቁ ትርፍ", "Best trade")}</small><b style="color:var(--grn)">${h.length ? m(best) : "—"}</b></div><div><small>${XL("ትልቁ ኪሳራ", "Worst trade")}</small><b style="color:var(--red)">${h.length ? m(worst) : "—"}</b></div>`; $("#smBal").textContent = "$" + acct().bal.toFixed(2); $("#smWr").textContent = h.length ? Math.round(w / h.length * 100) + "% (" + h.length + ")" : "—";
     $("#smHist").innerHTML = h.length ? h.slice(-12).reverse().map(x => `<div class="card" style="margin-bottom:6px;padding:10px 14px;display:flex;align-items:center;gap:10px"><b style="flex:1;min-width:0">${x.side === "buy" ? "▲" : "▼"} ${esc(x.m)} · ${x.r}</b><b style="color:${x.pnl >= 0 ? "var(--grn)" : "var(--red)"}">${x.pnl >= 0 ? "+" : ""}$${x.pnl.toFixed(2)}</b></div>`).join("") : `<p class="mut">${XL("ገና ትሬድ የለም።", "No trades yet.")}</p>`; };
+  const PR = { t1: 8, t2: 5, dl: 5, ml: 10, mt: 5 };
+  const dayKey = () => new Date().toISOString().slice(0, 10);
+  const isProp = () => st.acct === "prop" && st.prop;
+  const acct = () => isProp() ? st.prop : st;
+  const propNew = size => { st.prop = { size, phase: 1, status: "active", bal: size, hist: [], trades: 0, dayKey: dayKey(), dayStart: size, reason: "" }; };
+  const propDay = () => { const p = st.prop; if (p && p.dayKey !== dayKey()) { p.dayKey = dayKey(); p.dayStart = p.bal; } };
+  const propCheck = (eq) => { const p = st.prop; if (!p || p.status !== "active") return false; propDay();
+    const dLim = p.dayStart - p.size * PR.dl / 100, mLim = p.size * (1 - PR.ml / 100);
+    if (eq <= dLim) { p.status = "failed"; p.reason = XL(`የዕለት ኪሳራ ገደብ (${PR.dl}%) ተጥሷል`, `Daily loss limit (${PR.dl}%) breached`); return true; }
+    if (eq <= mLim) { p.status = "failed"; p.reason = XL(`ከፍተኛው ኪሳራ ገደብ (${PR.ml}%) ተጥሷል`, `Max loss limit (${PR.ml}%) breached`); return true; }
+    return false; };
+  const propAfterClose = () => { const p = st.prop; if (!p || p.status !== "active") return; p.trades++; if (propCheck(p.bal)) { toast("❌ " + p.reason, 1); return; }
+    const tgt = p.phase === 1 ? PR.t1 : p.phase === 2 ? PR.t2 : 0;
+    if (tgt && p.bal >= p.size * (1 + tgt / 100) && p.trades >= PR.mt) { if (p.phase === 1) { p.phase = 2; toast(XL("🎉 ደረጃ 1 አልፈሃል! ወደ ደረጃ 2", "🎉 Phase 1 passed! On to Phase 2")); } else { p.phase = 3; toast(XL("🏆 እንኳን ደስ አለህ! Funded ሆነሃል", "🏆 Congratulations! You're funded")); } p.bal = p.size; p.trades = 0; p.dayKey = dayKey(); p.dayStart = p.size; } };
+  const propUI = () => { const box = $("#smProp"); if (!box) return; $$(".x27-acct button").forEach(x => x.classList.toggle("on", x.dataset.ac === (st.acct || "practice")));
+    if (st.acct !== "prop") { box.innerHTML = ""; return; }
+    const p = st.prop;
+    if (!p) { box.innerHTML = `<div class="card x27-prop"><h3 style="margin:0 0 6px">🏆 ${XL("Prop Firm ቻሌንጅ ልምምድ", "Prop firm challenge practice")}</h3><p class="mut small" style="margin:0 0 10px">${XL(`እንደ እውነተኛ Prop firm ፈተና፦ ደረጃ 1 — ${PR.t1}% ትርፍ፣ ደረጃ 2 — ${PR.t2}% ትርፍ። የዕለት ኪሳራ ከ${PR.dl}% ፣ ጠቅላላ ኪሳራ ከ${PR.ml}% መብለጥ የለበትም። በእያንዳንዱ ደረጃ ቢያንስ ${PR.mt} ትሬዶች።`, `Like a real prop firm evaluation: Phase 1 — ${PR.t1}% profit, Phase 2 — ${PR.t2}% profit. Daily loss must stay under ${PR.dl}% and total loss under ${PR.ml}%. At least ${PR.mt} trades per phase.`)}</p><div style="display:flex;gap:6px;flex-wrap:wrap">${[5000, 10000, 25000, 50000, 100000].map(v => `<button class="btn gold sm" data-ps="${v}" style="width:auto;flex:none">$${v.toLocaleString()}</button>`).join("")}</div></div>`;
+      $$("[data-ps]").forEach(b => b.onclick = () => { propNew(+b.dataset.ps); simSave(st); propUI(); stats(); draw(); toast(XL("ቻሌንጁ ተጀምሯል — መልካም ዕድል!", "Challenge started — good luck!")); }); return; }
+    propDay();
+    const tgt = p.phase === 1 ? PR.t1 : p.phase === 2 ? PR.t2 : 0, prof = (p.bal - p.size) / p.size * 100, dUsed = Math.max(0, (p.dayStart - p.bal) / p.size * 100), mUsed = Math.max(0, (p.size - p.bal) / p.size * 100);
+    const bar = (lab, v, max, good) => `<div class="x27-pb"><div class="row" style="justify-content:space-between"><small>${lab}</small><small><b>${v.toFixed(2)}%</b> / ${max}%</small></div><div class="prog"><i style="width:${Math.max(0, Math.min(100, v / max * 100))}%;${good ? "" : "background:var(--red)"}"></i></div></div>`;
+    const ph = p.status === "failed" ? `❌ ${XL("ወድቀሃል", "Failed")}` : p.phase === 3 ? `🏆 FUNDED` : `${XL("ደረጃ", "Phase")} ${p.phase}/2`;
+    box.innerHTML = `<div class="card x27-prop ${p.status}"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">🏆 $${p.size.toLocaleString()} · ${ph}</h3><b>$${p.bal.toFixed(2)}</b></div>
+    ${p.status === "failed" ? `<p style="margin:8px 0;color:var(--red)">${esc(p.reason)}</p><p class="mut small" style="margin:0 0 8px">${XL("አትጨነቅ — በእውነተኛ ገንዘብ ከመሞከርህ በፊት እዚህ መውደቅ ይሻላል። ምን እንደተሳሳትክ ገምግመህ እንደገና ሞክር።", "Don't worry — better to fail here than with real money. Review what went wrong and try again.")}</p>` : p.phase === 3 ? `<p style="margin:8px 0;color:var(--grn)">${XL("እንኳን ደስ አለህ! ሁለቱንም ደረጃዎች አልፈሃል። አሁን ደንቦቹን ሳትጥስ ወጥ በሆነ መልኩ መነገድ ተለማመድ።", "Congratulations! You passed both phases. Now practise trading consistently without breaking the rules.")}</p>` : ""}
+    <div class="x27-pbs">${tgt ? bar(XL("የትርፍ ኢላማ", "Profit target"), Math.max(0, prof), tgt, true) : ""}${bar(XL("የዕለት ኪሳራ", "Daily loss"), dUsed, PR.dl, false)}${bar(XL("ጠቅላላ ኪሳራ", "Max loss"), mUsed, PR.ml, false)}</div>
+    <p class="mut small" style="margin:6px 0 10px">${XL("ትሬዶች በዚህ ደረጃ", "Trades this phase")}: ${p.trades}/${PR.mt}+</p>
+    <button class="btn line sm" id="smPropRe" style="width:auto">🔄 ${XL("ቻሌንጁን ከአዲስ ጀምር", "Restart challenge")}</button></div>`;
+    $("#smPropRe").onclick = () => { if (!confirm(XL("ቻሌንጁ ከአዲስ ይጀምራል። እሺ?", "Restart the challenge?"))) return; autoClose(); st.prop = null; simSave(st); propUI(); stats(); draw(); }; };
   const draw = () => {
+    if (!cv.isConnected) return;
     const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const light = isLight(), bg = light ? "#ffffff" : "#071224", gr = light ? "#e7edf6" : "#12233d", tx = light ? "#5b6b82" : "#7f93ad";
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -1371,13 +1416,22 @@ async function simPage() {
     ctx.strokeStyle = gr; ctx.lineWidth = 1; ctx.fillStyle = tx; ctx.font = "11px Inter,sans-serif";
     for (let i = 0; i <= 5; i++) { const p = lo + (hi - lo) * i / 5, yy = y(p); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W - RP, yy); ctx.stroke(); ctx.fillText(f(p), W - RP + 4, yy + 4); }
     V.forEach((k, i) => { const x = i * cw + cw / 2, up = k.c >= k.o, col = up ? "#22c55e" : "#ef4444"; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y(k.h)); ctx.lineTo(x, y(k.l)); ctx.stroke(); const t = y(Math.max(k.o, k.c)), b = y(Math.min(k.o, k.c)); ctx.fillRect(x - bw / 2, t, bw, Math.max(1, b - t)); });
+    TX = { a, cw, H, W, RP, hi, lo };
+    const xi = i => (i - a) * cw + cw / 2, dcol = light ? "#2563eb" : "#60a5fa";
+    const shp = (d, prev) => { ctx.save(); ctx.strokeStyle = dcol; ctx.fillStyle = dcol; ctx.lineWidth = 1.6; if (prev) ctx.globalAlpha = .7;
+      if (d.k === "h") { const yy = y(d.p1.p); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W - RP, yy); ctx.stroke(); ctx.fillRect(W - RP, yy - 8, RP, 16); ctx.fillStyle = "#fff"; ctx.font = "bold 10px Inter,sans-serif"; ctx.fillText(f(d.p1.p), W - RP + 3, yy + 4); }
+      else if (d.k === "t" && d.p2) { ctx.beginPath(); ctx.moveTo(xi(d.p1.i), y(d.p1.p)); ctx.lineTo(xi(d.p2.i), y(d.p2.p)); ctx.stroke(); [d.p1, d.p2].forEach(q => { ctx.beginPath(); ctx.arc(xi(q.i), y(q.p), 3, 0, 7); ctx.fill(); }); }
+      else if (d.k === "r" && d.p2) { const x1 = xi(d.p1.i), x2 = xi(d.p2.i), y1 = y(d.p1.p), y2 = y(d.p2.p); ctx.globalAlpha = prev ? .15 : .18; ctx.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); ctx.globalAlpha = 1; ctx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); }
+      ctx.restore(); };
+    drw.forEach(d => shp(d)); if (tmp) shp(tmp, 1);
     const line = (p, col, lab) => { const yy = y(p); ctx.strokeStyle = col; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W - RP, yy); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; ctx.fillRect(W - RP, yy - 9, RP, 18); ctx.fillStyle = "#fff"; ctx.font = "bold 10px Inter,sans-serif"; ctx.fillText(lab, W - RP + 3, yy + 4); };
     if (pos) { line(pos.tp, "#16a34a", "TP"); line(pos.sl, "#dc2626", "SL"); line(pos.e, "#3b82f6", "IN"); }
     const last = part || D.c[idx]; line(last.c, light ? "#b7860b" : "#d4a017", f(last.c));
     $("#smPx").textContent = f(last.c);
+    if (pos && pos.prop && st.prop && st.prop.status === "active") { const eq = st.prop.bal + (pos.side === "buy" ? last.c - pos.e : pos.e - last.c) * pos.u; const dLim = (st.prop.dayKey === dayKey() ? st.prop.dayStart : st.prop.bal) - st.prop.size * PR.dl / 100, mLim = st.prop.size * (1 - PR.ml / 100); if (eq <= dLim || eq <= mLim) { setTimeout(() => { if (pos) { closePos(last.c, XL("የቻሌንጅ ደንብ ተጥሷል", "Rule breached")); draw(); } }, 0); } }
     if (pos) { const pnl = (pos.side === "buy" ? last.c - pos.e : pos.e - last.c) * pos.u; $("#smPos").innerHTML = `${pos.side === "buy" ? "▲" : "▼"} <span style="color:${pnl >= 0 ? "var(--grn)" : "var(--red)"}">${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}</span>`; } else $("#smPos").textContent = "—";
   };
-  const closePos = (px, why) => { const pnl = (pos.side === "buy" ? px - pos.e : pos.e - px) * pos.u; st.bal += pnl; st.hist.push({ side: pos.side, m: mk[1], pnl, r: why, ts: Date.now() }); if (st.hist.length > 200) st.hist = st.hist.slice(-200); simSave(st); toast((pnl >= 0 ? "✅ " : "❌ ") + why + " " + (pnl >= 0 ? "+" : "") + "$" + pnl.toFixed(2), pnl < 0); pos = null; stats(); };
+  const closePos = (px, why) => { const pnl = (pos.side === "buy" ? px - pos.e : pos.e - px) * pos.u, A = pos.prop && st.prop ? st.prop : st; A.bal += pnl; A.hist.push({ side: pos.side, m: mk[1], pnl, r: why, ts: Date.now() }); if (A.hist.length > 200) A.hist = A.hist.slice(-200); if (A === st.prop) propAfterClose(); simSave(st); toast((pnl >= 0 ? "✅ " : "❌ ") + why + " " + (pnl >= 0 ? "+" : "") + "$" + pnl.toFixed(2), pnl < 0); pos = null; stats(); propUI(); };
   const finish = () => { part = null; sub = 0; idx++; const k = D.c[idx];
     if (pos) { const hitSL = pos.side === "buy" ? k.l <= pos.sl : k.h >= pos.sl, hitTP = pos.side === "buy" ? k.h >= pos.tp : k.l <= pos.tp; if (hitSL) closePos(pos.sl, "SL"); else if (hitTP) closePos(pos.tp, "TP 🎯"); } };
   const atEnd = () => { if (D && idx >= D.c.length - 1) { stopAuto(); toast(XL("ቻርቱ አልቋል — «አዲስ ቻርት» ተጫን", "End of chart — press «New chart»")); return true; } return false; };
@@ -1389,11 +1443,11 @@ async function simPage() {
     if (sub >= TICKS) { part = null; sub = 0; idx++; } draw(); };
   const stopAuto = () => { if (auto) { clearInterval(auto); auto = null; } playing = false; $("#smAuto").textContent = "▶ " + XL("አጫውት", "Play"); };
   const startAuto = () => { if (auto) clearInterval(auto); playing = true; auto = setInterval(() => { if (!location.hash.startsWith("#/sim")) { clearInterval(auto); auto = null; return; } tick(); }, Math.round(900 / spd / TICKS * 4)); $("#smAuto").textContent = "⏸ " + XL("አቁም", "Pause"); };
-  const open = side => { if (pos) return toast(XL("ቀድሞ ክፍት ትሬድ አለ", "You already have an open trade"), 1); const k = part || D.c[idx], W10 = D.c.slice(Math.max(0, idx - 9), idx + 1).concat(part ? [part] : []), e = k.c;
+  const open = side => { if (pos) return toast(XL("ቀድሞ ክፍት ትሬድ አለ", "You already have an open trade"), 1); if (st.acct === "prop" && !st.prop) return toast(XL("መጀመሪያ የቻሌንጁን መጠን ምረጥ", "Choose a challenge size first"), 1); if (isProp() && st.prop.status === "failed") return toast(XL("ቻሌንጁ ወድቋል — ከአዲስ ጀምር", "Challenge failed — restart it"), 1); const k = part || D.c[idx], W10 = D.c.slice(Math.max(0, idx - 9), idx + 1).concat(part ? [part] : []), e = k.c;
     let sl = side === "buy" ? Math.min(...W10.map(x => x.l)) : Math.max(...W10.map(x => x.h)); const buf = Math.abs(e - sl) * .1 || e * .001; sl = side === "buy" ? sl - buf : sl + buf;
-    const d = Math.abs(e - sl); if (!(d > 0)) return; const tp = side === "buy" ? e + d * rr : e - d * rr, u = (st.bal * risk / 100) / d;
-    pos = { side, e, sl, tp, u }; draw(); toast(side === "buy" ? XL("▲ Buy ገብተሃል", "▲ Bought") : XL("▼ Sell ገብተሃል", "▼ Sold")); };
-  const load = async () => { const was = playing; if (auto) { clearInterval(auto); auto = null; } pos = null; part = null; sub = 0; $("#smTag").textContent = XL("እየተጫነ…", "Loading…"); D = await simData(mk[0], tf); idx = 150 + Math.floor(Math.random() * 100); $("#smTag").textContent = D.real ? (D.src === "fx" ? XL("እውነተኛ የForex ዳታ · ቀኑ ተደብቋል", "Real forex data · date hidden") : XL("ተቀራራቢ እውነተኛ ዳታ · ቀኑ ተደብቋል", "Close real-market data · date hidden")) : XL("ምናባዊ ዳታ (ዳታ አልተገኘም)", "Simulated data (no data available)"); draw(); if (was) startAuto(); else stopAuto(); };
+    const d = Math.abs(e - sl); if (!(d > 0)) return; const tp = side === "buy" ? e + d * rr : e - d * rr, u = (acct().bal * risk / 100) / d;
+    pos = { side, e, sl, tp, u, prop: isProp() }; draw(); toast(side === "buy" ? XL("▲ Buy ገብተሃል", "▲ Bought") : XL("▼ Sell ገብተሃል", "▼ Sold")); };
+  const load = async () => { autoClose(); drw = []; tmp = null; const was = playing; if (auto) { clearInterval(auto); auto = null; } pos = null; part = null; sub = 0; $("#smTag").textContent = XL("እየተጫነ…", "Loading…"); D = await simData(mk[0], tf); idx = 150 + Math.floor(Math.random() * 100); $("#smTag").textContent = D.real ? (D.src === "fx" ? XL("እውነተኛ የForex ዳታ · ቀኑ ተደብቋል", "Real forex data · date hidden") : XL("ተቀራራቢ እውነተኛ ዳታ · ቀኑ ተደብቋል", "Close real-market data · date hidden")) : XL("ምናባዊ ዳታ (ዳታ አልተገኘም)", "Simulated data (no data available)"); draw(); if (was) startAuto(); else stopAuto(); };
   $$("#smM button").forEach(b => b.onclick = () => { $$("#smM button").forEach(x => x.classList.remove("on")); b.classList.add("on"); mk = SIMM[+b.dataset.i]; mode === "live" ? liveLoad() : load(); });
   $$("#smT [data-tf]").forEach(b => b.onclick = () => { $$("#smT [data-tf]").forEach(x => x.classList.remove("on")); b.classList.add("on"); tf = b.dataset.tf; mode === "live" ? liveLoad() : load(); });
   $("#smNew").onclick = load; $("#smNext").onclick = () => { if (part) { const k = D.c[idx + 1]; part = null; sub = 0; idx++; if (pos) { const hitSL = pos.side === "buy" ? k.l <= pos.sl : k.h >= pos.sl, hitTP = pos.side === "buy" ? k.h >= pos.tp : k.l <= pos.tp; if (hitSL) closePos(pos.sl, "SL"); else if (hitTP) closePos(pos.tp, "TP 🎯"); } draw(); } else step(); }; $("#smBuy").onclick = () => open("buy"); $("#smSell").onclick = () => open("sell");
@@ -1403,6 +1457,9 @@ async function simPage() {
   $("#smRR").onchange = e => rr = +e.target.value; $("#smRisk").onchange = e => risk = +e.target.value;
   $("#smReset").onclick = () => { if (!confirm(XL("ሂሳቡ ወደ መነሻ ካፒታሉ ይመለሳል፣ ታሪኩም ይጠፋል። እርግጠኛ ነህ?", "Balance returns to your starting capital and history is cleared. Sure?"))) return; st.bal = st.start; st.hist = []; simSave(st); stats(); };
   addEventListener("resize", () => { if (D && location.hash.startsWith("#/sim")) draw(); });
+  function autoClose() { if (pos && D) closePos((part || D.c[idx]).c, XL("በራሱ ተዘግቷል", "Auto-closed")); }
+  const onLeave = () => { if (!location.hash.startsWith("#/sim")) { autoClose(); removeEventListener("hashchange", onLeave); } };
+  addEventListener("hashchange", onLeave); addEventListener("pagehide", () => autoClose());
   const capSet = v => { v = Math.round(+v * 100) / 100; if (!(v >= 10)) return toast(XL("ቢያንስ $10 አስገባ", "Enter at least $10"), 1); if (st.hist.length && !confirm(XL("ሂሳቡና ታሪኩ በአዲሱ ካፒታል ከአዲስ ይጀምራሉ። እሺ?", "Balance and history will restart with the new capital. OK?"))) return; st.start = v; st.bal = v; st.hist = []; pos = null; simSave(st); stats(); draw(); toast(XL("ካፒታሉ ተቀይሯል", "Capital set") + ": $" + v); };
   $$("[data-cap]").forEach(b => b.onclick = () => { $("#smCap").value = b.dataset.cap; capSet(b.dataset.cap); });
   $("#smCapSet").onclick = () => capSet($("#smCap").value);
@@ -1410,11 +1467,11 @@ async function simPage() {
   const TFMS = { "15m": 9e5, "1h": 36e5, "4h": 144e5 }, WSM = { "XAU/USD": "paxgusdt", "EUR/USD": "eurusdt", "BTC/USD": "btcusdt" };
   const wsClose = () => { if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; } };
   const liveTick = px => { if (!D || mode !== "live") return; const now = Date.now(), tfm = TFMS[tf] || 36e5; let last = D.c[idx];
-    if (now >= D.end) { D.end = Math.floor(now / tfm) * tfm + tfm; D.c.push({ o: last.c, h: px, l: px, c: px }); if (D.c.length > 400) D.c.shift(); idx = D.c.length - 1; last = D.c[idx]; }
+    if (now >= D.end) { D.end = Math.floor(now / tfm) * tfm + tfm; D.c.push({ o: last.c, h: px, l: px, c: px }); if (D.c.length > 400) { D.c.shift(); drw.forEach(d => { d.p1.i--; if (d.p2) d.p2.i--; }); } idx = D.c.length - 1; last = D.c[idx]; }
     last.c = px; last.h = Math.max(last.h, px); last.l = Math.min(last.l, px);
     if (pos) { const hitSL = pos.side === "buy" ? px <= pos.sl : px >= pos.sl, hitTP = pos.side === "buy" ? px >= pos.tp : px <= pos.tp; if (hitSL) closePos(pos.sl, "SL"); else if (hitTP) closePos(pos.tp, "TP 🎯"); }
     if (!D.dt || now - D.dt > 400) { D.dt = now; draw(); } };
-  const liveLoad = async () => { if (auto) { clearInterval(auto); auto = null; } if (poll) clearInterval(poll); poll = null; wsClose(); pos = null; part = null; sub = 0; $("#smTag").textContent = XL("እየተጫነ…", "Loading…");
+  const liveLoad = async () => { autoClose(); drw = []; tmp = null; if (auto) { clearInterval(auto); auto = null; } if (poll) clearInterval(poll); poll = null; wsClose(); pos = null; part = null; sub = 0; $("#smTag").textContent = XL("እየተጫነ…", "Loading…");
     const j = await liveFetch(); if (!j) { toast(XL("የLive ዳታ አልተገኘም — ወደ ልምምድ ተመልሷል", "Live data unavailable — switched to practice"), 1); setMode("practice"); return; }
     const tfm = TFMS[tf] || 36e5;
     D = { real: true, src: "fx", c: j.c.map(k => ({ o: k[0], h: k[1], l: k[2], c: k[3] })), end: Math.floor(Date.now() / tfm) * tfm + tfm }; idx = D.c.length - 1; draw();
@@ -1432,11 +1489,63 @@ async function simPage() {
     ws.onerror = () => { if (!got) { clearTimeout(to); wsClose(); slow(); } };
     ws.onclose = () => { ws = null; if (got && mode === "live" && location.hash.startsWith("#/sim")) setTimeout(() => { if (mode === "live" && !ws) liveLoad(); }, 3000); };
   };
-  const setMode = md => { mode = md; $$(".x27-mode button").forEach(x => x.classList.toggle("on", x.dataset.md === md)); const lv = md === "live";
+  const setMode = md => { mode = md; $$(".x27-mode:not(.x27-acct) button").forEach(x => x.classList.toggle("on", x.dataset.md === md)); const lv = md === "live";
     ["#smNext", "#smAuto", "#smSpd", "#smNew"].forEach(q => { const e = $(q); if (e) (q === "#smSpd" ? e.closest("label") : e).style.display = lv ? "none" : ""; });
     if (lv) liveLoad(); else { if (poll) { clearInterval(poll); poll = null; } wsClose(); playing = true; load(); } };
-  $$(".x27-mode button").forEach(b => b.onclick = () => { if (b.dataset.md !== mode) setMode(b.dataset.md); });
-  stats(); await load();
+  $$(".x27-mode:not(.x27-acct) button").forEach(b => b.onclick = () => { if (b.dataset.md !== mode) setMode(b.dataset.md); });
+  $$(".x27-acct button").forEach(b => b.onclick = () => { if ((st.acct || "practice") === b.dataset.ac) return; autoClose(); st.acct = b.dataset.ac; simSave(st); propUI(); stats(); draw(); });
+  const toPt = ev => { const r = cv.getBoundingClientRect(), x = ev.clientX - r.left, yy = ev.clientY - r.top; if (!TX) return null; return { i: TX.a + x / TX.cw - .5, p: TX.hi - (yy - 10) / (TX.H - 30) * (TX.hi - TX.lo) }; };
+  const setTool = t => { tool = t; $$("#smDraw [data-tl]").forEach(x => x.classList.toggle("on", x.dataset.tl === t && t !== "undo" && t !== "clr") ); if (!t) $$("#smDraw [data-tl]")[0].classList.add("on"); cv.style.touchAction = t ? "none" : "auto"; cv.style.cursor = t ? "crosshair" : "default"; };
+  $$("#smDraw [data-tl]").forEach(b => b.onclick = () => { const t = b.dataset.tl; if (t === "undo") { drw.pop(); draw(); return; } if (t === "clr") { drw = []; draw(); return; } setTool(t); });
+  cv.addEventListener("pointerdown", ev => { if (!tool || !D) return; ev.preventDefault(); const p = toPt(ev); if (!p) return; if (tool === "h") { drw.push({ k: "h", p1: p }); draw(); return; } tmp = { k: tool, p1: p, p2: p }; try { cv.setPointerCapture(ev.pointerId); } catch (e) {} draw(); });
+  cv.addEventListener("pointermove", ev => { if (!tmp) return; ev.preventDefault(); const p = toPt(ev); if (p) { tmp.p2 = p; draw(); } });
+  const up = ev => { if (!tmp) return; const p = toPt(ev); if (p) tmp.p2 = p; if (Math.abs(tmp.p2.i - tmp.p1.i) > .3 || Math.abs(tmp.p2.p - tmp.p1.p) > 0) drw.push(tmp); tmp = null; draw(); };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", () => { tmp = null; draw(); });
+  $("#smShare").onclick = () => { const A = acct(), h = A.hist, lt = h[h.length - 1]; let img = ""; try { const c2 = document.createElement("canvas"), k = Math.min(1, 720 / cv.width); c2.width = cv.width * k; c2.height = cv.height * k; c2.getContext("2d").drawImage(cv, 0, 0, c2.width, c2.height); img = c2.toDataURL("image/jpeg", .75); } catch (e) {} totwShare({ img, pair: mk[1], side: lt ? lt.side : "buy", res: lt ? (lt.pnl >= 0 ? "+" : "−") + "$" + Math.abs(lt.pnl).toFixed(2) + (isProp() ? " · Challenge" : "") : "" }); };
+  propUI(); stats(); await load();
+}
+
+
+/* ---- የሳምንቱ ምርጥ ትሬድ ውድድር ---- */
+const wkKey = (d = new Date()) => { const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = t.getUTCFullYear(), w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7); return y + "W" + String(w).padStart(2, "0"); };
+const imgShrink = (src, maxW = 720, q = .72) => new Promise((res, rej) => { const im = new Image(); im.onload = () => { const k = Math.min(1, maxW / im.width), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q)); }; im.onerror = rej; im.src = src; });
+function totwShare(pre) {
+  if (!ME) return needLogin();
+  modal(`<h3 style="margin:0 0 6px">🏆 ${XL("ለሳምንቱ ምርጥ ትሬድ ውድድር አጋራ", "Share for Trade of the Week")}</h3><p class="mut small" style="margin:0 0 10px">${XL("በሳምንት አንድ ትሬድ ብቻ። ሌሎች ተማሪዎች ይመርጣሉ።", "One trade per week. Other students vote.")}</p>
+  <div id="twImgP">${pre && pre.img ? `<img src="${pre.img}" style="width:100%;border-radius:10px">` : ""}</div>
+  <label class="f">${XL("የቻርት ስክሪንሾት", "Chart screenshot")}<input class="i" id="twImg" type="file" accept="image/*"></label>
+  <div class="grid g2"><label class="f">${XL("ጥንድ", "Pair")}<input class="i" id="twPair" maxlength="12" value="${esc((pre && pre.pair) || "XAU/USD")}"></label><label class="f">${XL("አቅጣጫ", "Direction")}<select class="i" id="twSide"><option value="buy"${pre && pre.side === "sell" ? "" : " selected"}>▲ Buy</option><option value="sell"${pre && pre.side === "sell" ? " selected" : ""}>▼ Sell</option></select></label></div>
+  <label class="f">${XL("ውጤት (ለምሳሌ +2R ወይም +$40)", "Result (e.g. +2R or +$40)")}<input class="i" id="twRes" maxlength="20" value="${esc((pre && pre.res) || "")}"></label>
+  <label class="f">${XL("ለምን ገባህ? ስትራቴጂህን አስረዳ", "Why did you enter? Explain your setup")}<textarea class="i" id="twNote" rows="4" maxlength="500" placeholder="${XL("ለምሳሌ፦ H4 Uptrend፣ በDemand ዞን ላይ Bullish Engulfing…", "e.g. H4 uptrend, bullish engulfing at demand zone…")}"></textarea></label>
+  <button class="btn gold" id="twGo" style="width:100%">${XL("አጋራ", "Share")}</button>`);
+  let img = (pre && pre.img) || "";
+  $("#twImg").onchange = async e => { const fl = e.target.files[0]; if (!fl) return; const r = new FileReader(); r.onload = async () => { try { img = await imgShrink(r.result); $("#twImgP").innerHTML = `<img src="${img}" style="width:100%;border-radius:10px">`; } catch (x) { toast(XL("ምስሉ አልተነበበም", "Couldn't read image"), 1); } }; r.readAsDataURL(fl); };
+  $("#twGo").onclick = async () => {
+    const note = $("#twNote").value.trim();
+    if (!img) return toast(XL("የቻርት ስክሪንሾት አስገባ", "Add a chart screenshot"), 1);
+    if (note.length < 20) return toast(XL("ምክንያቱን ቢያንስ በ20 ፊደል አስረዳ", "Explain your reason (20+ characters)"), 1);
+    const wk = wkKey(), ex = await S.get(`totw/${wk}/${ME.uid}`).catch(() => null);
+    if (ex) return toast(XL("በዚህ ሳምንት አስቀድመህ አጋርተሃል", "You already shared this week"), 1);
+    try { await S.set(`totw/${wk}/${ME.uid}`, { uid: ME.uid, name: (ME.name || "Student").slice(0, 40), img, pair: $("#twPair").value.trim().slice(0, 12), side: $("#twSide").value, res: $("#twRes").value.trim().slice(0, 20), note: note.slice(0, 500), ts: Date.now() }); closeModal(); toast(XL("ተጋርቷል 🏆", "Shared 🏆")); location.hash = "#/totw"; if (location.hash === "#/totw") totwPage(); }
+    catch (e) { toast(XL("አልተሳካም", "Failed"), 1); }
+  };
+}
+async function totwPage() {
+  const wk = wkKey(), last = wkKey(new Date(Date.now() - 7 * 864e5));
+  const [cur, prev] = await Promise.all([S.list("totw/" + wk).catch(() => []), S.list("totw/" + last).catch(() => [])]);
+  const vc = e => Object.keys(e.votes || {}).length, sorted = cur.sort((a, b) => vc(b) - vc(a) || a.ts - b.ts), win = prev.sort((a, b) => vc(b) - vc(a) || a.ts - b.ts)[0];
+  const left = (() => { const n = new Date(), d = (8 - (n.getUTCDay() || 7)) % 7 || 7; return d; })();
+  view.innerHTML = `<section class="blk wrap" style="max-width:860px"><span class="eyebrow">🏆 ${XL("የሳምንቱ ምርጥ ትሬድ", "Trade of the Week")}</span><h2 class="t">${XL("ምርጥ ትሬድህን አጋራ — ማህበረሰቡ ይመርጣል", "Share your best trade — the community votes")}</h2>
+  <p class="mut">${XL("በሳምንት አንድ ትሬድ ከቻርቱና ከምክንያቱ ጋር አጋራ (ከሲሙሌተሩ፣ ከChallenge ወይም ከDemo)። በሳምንቱ መጨረሻ ብዙ ድምጽ ያገኘው «የሳምንቱ ምርጥ ትሬደር» ባጅ ያገኛል።", "Share one trade a week with its chart and reasoning (from the simulator, a challenge or a demo). The most-voted trade wins the «Trader of the Week» badge.")}</p>
+  ${win && vc(win) ? `<div class="card x27-win"><div style="font-size:34px">👑</div><div><small class="mut">${XL("ያለፈው ሳምንት አሸናፊ", "Last week's winner")}</small><b style="display:block;font-size:18px">${esc(win.name)}</b><small>${esc(win.pair)} ${win.side === "sell" ? "▼" : "▲"} ${esc(win.res || "")} · ❤️ ${vc(win)}</small></div></div>` : ""}
+  <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0"><button class="btn gold" id="twNew" style="width:auto">➕ ${XL("ትሬዴን አጋራ", "Share my trade")}</button><span class="mut small">⏳ ${XL(`ውድድሩ በ${left} ቀን ውስጥ ይዘጋል`, `Closes in ${left} day(s)`)} · ${sorted.length} ${XL("ተሳታፊዎች", "entries")}</span></div>
+  <div class="x27-tw">${sorted.length ? sorted.map((e, i) => { const mine = ME && e.uid === ME.uid, voted = ME && e.votes && e.votes[ME.uid]; return `<div class="card x27-twc">${i === 0 && vc(e) ? `<span class="x27-lead">🥇 ${XL("እየመራ ነው", "Leading")}</span>` : ""}<img src="${e.img}" alt="chart" loading="lazy" data-zoom="${e.uid}"><div style="padding:12px 14px"><div class="row" style="justify-content:space-between;align-items:center"><b>${esc(e.name)}</b><span class="tag">${esc(e.pair)} ${e.side === "sell" ? "▼ Sell" : "▲ Buy"}</span></div>${e.res ? `<div style="color:var(--grn);font-weight:800;margin-top:4px">${esc(e.res)}</div>` : ""}<p class="small" style="margin:8px 0;white-space:pre-wrap">${esc(e.note)}</p>
+    <div class="row" style="gap:8px;align-items:center"><button class="btn sm ${voted ? "gold" : "line"}" data-vote="${e.uid}" style="width:auto"${mine ? " disabled" : ""}>❤️ ${vc(e)}</button>${mine ? `<span class="mut small">${XL("የአንተ ትሬድ", "Your trade")}</span>` : ""}${ADMIN ? `<button class="btn line sm" data-tdel="${e.uid}" style="width:auto">🗑</button>` : ""}</div></div></div>`; }).join("") : `<div class="card mut">${XL("በዚህ ሳምንት ገና ማንም አላጋራም — የመጀመሪያው ሁን!", "No entries yet this week — be the first!")}</div>`}</div>
+  <p class="disc">${XL("ትሬዶቹ ለትምህርት የተጋሩ ናቸው — የትሬድ ምክር አይደሉም። ስድብ ወይም ማስታወቂያ ያለው ይሰረዛል።", "Trades are shared for learning — not trading advice. Abusive or promotional posts are removed.")}</p></section>`;
+  $("#twNew").onclick = () => totwShare();
+  $$("[data-vote]").forEach(b => b.onclick = async () => { if (!ME) return needLogin(); const u = b.dataset.vote, path = `totw/${wk}/${u}/votes/${ME.uid}`; try { const v = await S.get(path).catch(() => null); if (v) await S.remove(path); else await S.set(path, true); totwPage(); } catch (e) { toast(XL("አልተሳካም", "Failed"), 1); } });
+  $$("[data-tdel]").forEach(b => b.onclick = async () => { if (!confirm("ይሰረዝ?")) return; await S.remove(`totw/${wk}/${b.dataset.tdel}`); totwPage(); });
+  $$("[data-zoom]").forEach(im => im.onclick = () => modal(`<img src="${im.src}" style="width:100%;border-radius:10px">`));
 }
 
 /* ---- የዋጋ ማንቂያ (Telegram + የስልክ ኖቲፊኬሽን) ---- */
@@ -1962,7 +2071,7 @@ async function route() {
   try {
     if (!r) await home(); else if (r === "courses") await courses(); else if (r === "course") await course(a); else if (r === "lesson") await lesson(a);
     else if (r === "posts") await postsPage(a); else if (r === "videos") library(); else if (r === "books") books(); else if (r === "tools") tools(a); else if (r === "community") await community(); else if (r === "me") await me();
-    else if (r === "pay") await pay(a); else if (r === "cert") await certPage(a); else if (r === "exam") examPage(); else if (r === "alerts") await alertsPage(); else if (r === "start") startPage(); else if (r === "sim") await simPage(); else if (r === "quiz") quizPage(); else if (r === "contest") await contestPage(); else if (r === "refer") await referPage(); else if (r === "mentor") await mentorPage(); else if (r === "coach") await coachPage(); else if (r === "glossary") glossaryPage(); else if (r === "login") login(a); else await home();
+    else if (r === "pay") await pay(a); else if (r === "cert") await certPage(a); else if (r === "exam") examPage(); else if (r === "alerts") await alertsPage(); else if (r === "start") startPage(); else if (r === "sim") await simPage(); else if (r === "totw") await totwPage(); else if (r === "quiz") quizPage(); else if (r === "contest") await contestPage(); else if (r === "refer") await referPage(); else if (r === "mentor") await mentorPage(); else if (r === "coach") await coachPage(); else if (r === "glossary") glossaryPage(); else if (r === "login") login(a); else await home();
   } catch (e) { console.error(e); view.innerHTML = `<div class="empty">ስህተት ተፈጥሯል፦ ${esc(e.message || e)}</div>`; }
   window.scrollTo(0, 0);
 }
@@ -1975,7 +2084,7 @@ window.addEventListener("hashchange", route);
   BK = await loadBooks(S); applyLogo(SET);
   document.body.insertAdjacentHTML("beforeend", `<nav class="bnav">${[["", IC.home, "መነሻ"], ["courses", IC.cap, "ኮርሶች"], ["videos", IC.play, "ቪዲዮዎች"], ["tools", IC.chart, "መሳሪያዎች"], ["community", IC.users, "ማህበረሰብ"]].map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${i}<span>${t}</span></a>`).join("")}</nav>`);
   const tg = SET.telegram ? `<a href="https://t.me/${esc(SET.telegram)}" target="_blank" rel="noopener">Telegram</a>` : "", tk = SET.tiktok ? `<a href="https://www.tiktok.com/@${esc(SET.tiktok)}" target="_blank" rel="noopener">TikTok</a>` : "", yt = SET.youtube ? `<a href="${esc(SET.youtube)}" target="_blank" rel="noopener">YouTube</a>` : "";
-  $("#foot").innerHTML = `<div class="fgrid"><div><div class="logo" style="margin-bottom:12px"><span class="mk"><img class="lg" src="${logoSrc(SET)}" alt=""></span><span><b>POP TRADE</b><small>MANI POP · FOREX ACADEMY</small></span></div><p style="margin:0;max-width:360px">Forexን በአማርኛ — ኮርሶች፣ መጽሐፍት፣ መሳሪያዎችና ማህበረሰብ በአንድ ቦታ።</p></div><div><h4>ገጾች</h4><a href="#/quiz">${XL("የForex ፈተና", "Forex quiz")}</a><a href="#/contest">${XL("የወሩ ውድድር", "Monthly contest")}</a><a href="#/coach">AI ${XL("ኮች", "coach")}</a><a href="#/start">${XL("ከዜሮ ጀምር", "Start from zero")}</a><a href="#/sim">${XL("የቻርት ሲሙሌተር", "Chart simulator")}</a><a href="#/alerts">${XL("የዋጋ ማንቂያ", "Price alerts")}</a><a href="#/mentor">${XL("ሜንተርሺፕ", "Mentorship")}</a><a href="#/glossary">${XL("መዝገበ-ቃላት", "Glossary")}</a><a href="#/courses">ኮርሶች</a><a href="#/videos">የቪዲዮ ትምህርቶች</a><a href="#/posts">ፖስቶች</a><a href="#/books">መጽሐፍት</a><a href="#/tools">መሳሪያዎች</a><a href="#/community">Live እና ማህበረሰብ</a></div><div><h4>ይከተሉን</h4>${tg}${tk}${yt}<a href="${esc(SET.bookstoreUrl || "https://bookstore.media")}" target="_blank" rel="noopener">Book Store</a>${(SET.debo || DEFAULTS.debo).on !== false && (SET.debo || DEFAULTS.debo).url ? `<a href="${esc((SET.debo || DEFAULTS.debo).url)}" target="_blank" rel="noopener">${esc((SET.debo || DEFAULTS.debo).title || "Debo Exchange")}</a>` : ""}</div></div><p class="disc">© ${new Date().getFullYear()} ${esc(SET.siteName)} · Mani Pop። Forex ትሬዲንግ ከፍተኛ ስጋት አለው፤ ካፒታልህን ልታጣ ትችላለህ። ይዘቱ ትምህርታዊ ብቻ ነው፤ የገንዘብ ምክር አይደለም።</p>`;
+  $("#foot").innerHTML = `<div class="fgrid"><div><div class="logo" style="margin-bottom:12px"><span class="mk"><img class="lg" src="${logoSrc(SET)}" alt=""></span><span><b>POP TRADE</b><small>MANI POP · FOREX ACADEMY</small></span></div><p style="margin:0;max-width:360px">Forexን በአማርኛ — ኮርሶች፣ መጽሐፍት፣ መሳሪያዎችና ማህበረሰብ በአንድ ቦታ።</p></div><div><h4>ገጾች</h4><a href="#/quiz">${XL("የForex ፈተና", "Forex quiz")}</a><a href="#/contest">${XL("የወሩ ውድድር", "Monthly contest")}</a><a href="#/coach">AI ${XL("ኮች", "coach")}</a><a href="#/start">${XL("ከዜሮ ጀምር", "Start from zero")}</a><a href="#/sim">${XL("የቻርት ሲሙሌተር", "Chart simulator")}</a><a href="#/totw">${XL("የሳምንቱ ምርጥ ትሬድ", "Trade of the Week")}</a><a href="#/alerts">${XL("የዋጋ ማንቂያ", "Price alerts")}</a><a href="#/mentor">${XL("ሜንተርሺፕ", "Mentorship")}</a><a href="#/glossary">${XL("መዝገበ-ቃላት", "Glossary")}</a><a href="#/courses">ኮርሶች</a><a href="#/videos">የቪዲዮ ትምህርቶች</a><a href="#/posts">ፖስቶች</a><a href="#/books">መጽሐፍት</a><a href="#/tools">መሳሪያዎች</a><a href="#/community">Live እና ማህበረሰብ</a></div><div><h4>ይከተሉን</h4>${tg}${tk}${yt}<a href="${esc(SET.bookstoreUrl || "https://bookstore.media")}" target="_blank" rel="noopener">Book Store</a>${(SET.debo || DEFAULTS.debo).on !== false && (SET.debo || DEFAULTS.debo).url ? `<a href="${esc((SET.debo || DEFAULTS.debo).url)}" target="_blank" rel="noopener">${esc((SET.debo || DEFAULTS.debo).title || "Debo Exchange")}</a>` : ""}</div></div><p class="disc">© ${new Date().getFullYear()} ${esc(SET.siteName)} · Mani Pop። Forex ትሬዲንግ ከፍተኛ ስጋት አለው፤ ካፒታልህን ልታጣ ትችላለህ። ይዘቱ ትምህርታዊ ብቻ ነው፤ የገንዘብ ምክር አይደለም።</p>`;
   S.onAuth(loadMe);
 })();
 
