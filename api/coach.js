@@ -1,6 +1,6 @@
 // POP TRADE Academy — AI ኮች (Gemini)። ቁልፉ በVercel Environment Variables ውስጥ ብቻ፦ GEMINI_KEY
 const FB_API_KEY = "AIzaSyBKi6xyx9TTCZxyK24mI7Ddj2xIE_bqArg"; // የFirebase ዌብ ቁልፍ (ይፋ ቢሆን ችግር የለውም)
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODELS = [process.env.GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"].filter(Boolean);
 const DAILY = +(process.env.COACH_DAILY || 20);
 const used = new Map();
 
@@ -27,12 +27,21 @@ module.exports = async (req, res) => {
   const contents = (Array.isArray(msgs) ? msgs : []).slice(-8).map(m => ({ role: m && m.r === "u" ? "user" : "model", parts: [{ text: String((m && m.t) || "").slice(0, 1500) }] })).filter(m => m.parts[0].text && m.parts[0].text !== "…");
   while (contents.length && contents[0].role !== "user") contents.shift();
   if (!contents.length) return res.status(400).json({ ok: false });
-  try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS[lang === "en" ? "en" : "am"] }] }, contents, generationConfig: { temperature: 0.5, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } } }) });
-    const d = await r.json().catch(() => ({}));
-    const text = (((d.candidates || [])[0] || {}).content || {}).parts ? d.candidates[0].content.parts.map(p => p.text || "").join("").trim() : "";
-    if (!text) { const msg = (d.error && d.error.message) || ("no text, finish=" + (((d.candidates || [])[0] || {}).finishReason || "?")); console.error("coach: gemini", r.status, msg); return res.status(502).json({ ok: false, error: msg.slice(0, 200) }); }
-    return res.status(200).json({ ok: true, text });
-  } catch (e) { console.error("coach: fetch failed", e && e.message); return res.status(502).json({ ok: false, error: "network" }); }
+  let lastErr = "no model";
+  for (const MODEL of MODELS) {
+    try {
+      const gen = { temperature: 0.5, maxOutputTokens: 2048 };
+      if (/2\.5/.test(MODEL)) gen.thinkingConfig = { thinkingBudget: 0 };
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS[lang === "en" ? "en" : "am"] }] }, contents, generationConfig: gen }) });
+      const d = await r.json().catch(() => ({}));
+      const parts = (((d.candidates || [])[0] || {}).content || {}).parts || [];
+      const text = parts.filter(p => !p.thought).map(p => p.text || "").join("").trim();
+      if (text) return res.status(200).json({ ok: true, text });
+      lastErr = (d.error && d.error.message) || ("no text, finish=" + (((d.candidates || [])[0] || {}).finishReason || "?"));
+      console.error("coach: gemini", MODEL, r.status, lastErr);
+      if (r.status !== 404 && r.status !== 400) break;
+    } catch (e) { lastErr = "network"; console.error("coach: fetch failed", MODEL, e && e.message); }
+  }
+  return res.status(502).json({ ok: false, error: String(lastErr).slice(0, 200) });
 };
