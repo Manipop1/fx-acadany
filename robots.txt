@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /owner
+Disallow: /owner.html
+Disallow: /api/
+
+Sitemap: https://fxacadamy.vercel.app/sitemap.xml
