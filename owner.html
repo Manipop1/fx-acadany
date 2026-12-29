@@ -435,6 +435,11 @@ function buildRules() {
     payments: { ".read": A, $uid: { ".read": `auth != null && (auth.uid === $uid || ${A})`, $id: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending')` } } },
     board: { ".read": true, $m: { $uid: { ".write": `(auth != null && auth.uid === $uid) || ${A}`, ".validate": "!newData.exists() || (newData.hasChildren(['name','r','n']) && newData.child('r').isNumber() && newData.child('n').isNumber() && newData.child('n').val() <= 1000 && newData.child('name').isString() && newData.child('name').val().length <= 40)" } } },
     refs: { ".read": A, $ref: { ".read": `auth != null && (auth.uid === $ref || ${A})`, $uid: { ".write": `${A} || (auth != null && auth.uid === $uid && $ref !== $uid && !data.exists())` } } },
+    alerts: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid", $id: { ".validate": "newData.child('sym').isString() && newData.child('price').isNumber() && (newData.child('dir').val() === 'up' || newData.child('dir').val() === 'down')" } } },
+    tgCode: { $code: { ".write": "auth != null && !data.exists() && newData.val() === auth.uid" } },
+    tgLink: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid && !newData.exists()" } },
+    push: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } },
+    sys: { prices: { ".read": true } },
     bookings: { ".read": A, $uid: { ".read": `auth != null && (auth.uid === $uid || ${A})`, $id: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending')` } } },
     chat: { ".read": "auth != null", ".indexOn": ["createdAt"], $id: { ".write": `${A} || (auth != null && !data.exists() && newData.child('uid').val() === auth.uid && !newData.child('admin').exists() && newData.child('text').isString() && newData.child('text').val().length <= 500)` } }
   };

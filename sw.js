@@ -1,5 +1,5 @@
-// POP TRADE Academy — service worker (app ሆኖ እንዲጫን እና ኢንተርኔት ሲቋረጥ የመጨረሻውን ገፅ እንዲያሳይ)
-const CACHE = "poptrade-v1";
+// POP TRADE Academy — service worker (app ሆኖ እንዲጫን፣ ኢንተርኔት ሲቋረጥ የመጨረሻውን ገፅ እንዲያሳይ፣ እና የዋጋ ማንቂያ ኖቲፊኬሽን)
+const CACHE = "poptrade-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -19,4 +19,21 @@ self.addEventListener("fetch", e => {
     return;
   }
   e.respondWith(caches.match(req).then(r => r || fetch(req)));
+});
+
+// የዋጋ ማንቂያ — ስልክ ላይ ኖቲፊኬሽን
+self.addEventListener("push", e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "POP TRADE Academy", {
+    body: d.body || "", icon: "/icon-192.png", badge: "/icon-192.png", vibrate: [200, 100, 200], tag: d.tag || "pt-alert-" + Date.now(), data: { url: d.url || "/#/alerts" }
+  }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "/";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(ws => {
+    for (const w of ws) if ("focus" in w) { w.navigate(url).catch(() => {}); return w.focus(); }
+    return self.clients.openWindow(url);
+  }));
 });

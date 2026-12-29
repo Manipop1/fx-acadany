@@ -547,6 +547,11 @@ function buildRules() {
     payments: { ".read": A, $uid: { ".read": `auth != null && (auth.uid === $uid || ${A})`, $id: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending')` } } },
     board: { ".read": true, $m: { $uid: { ".write": `(auth != null && auth.uid === $uid) || ${A}`, ".validate": "!newData.exists() || (newData.hasChildren(['name','r','n']) && newData.child('r').isNumber() && newData.child('n').isNumber() && newData.child('n').val() <= 1000 && newData.child('name').isString() && newData.child('name').val().length <= 40)" } } },
     refs: { ".read": A, $ref: { ".read": `auth != null && (auth.uid === $ref || ${A})`, $uid: { ".write": `${A} || (auth != null && auth.uid === $uid && $ref !== $uid && !data.exists())` } } },
+    alerts: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid", $id: { ".validate": "newData.child('sym').isString() && newData.child('price').isNumber() && (newData.child('dir').val() === 'up' || newData.child('dir').val() === 'down')" } } },
+    tgCode: { $code: { ".write": "auth != null && !data.exists() && newData.val() === auth.uid" } },
+    tgLink: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid && !newData.exists()" } },
+    push: { $uid: { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } },
+    sys: { prices: { ".read": true } },
     bookings: { ".read": A, $uid: { ".read": `auth != null && (auth.uid === $uid || ${A})`, $id: { ".write": `${A} || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending')` } } },
     chat: { ".read": "auth != null", ".indexOn": ["createdAt"], $id: { ".write": `${A} || (auth != null && !data.exists() && newData.child('uid').val() === auth.uid && !newData.child('admin').exists() && newData.child('text').isString() && newData.child('text').val().length <= 500)` } }
   };
@@ -610,7 +615,7 @@ $("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.ta
 $("#menuBtn").onclick = () => $("nav.main").classList.toggle("open");
 
 async function loadMe(u) {
-  ME = u; ADMIN = false; PLAN = null; PROG = {}; if (u) streakTouch();
+  ME = u; ADMIN = false; PLAN = null; PROG = {}; if (u) { streakTouch(); if (!/[?&]demo/.test(location.search)) setTimeout(() => fetch("/api/alerts?run=1").catch(() => {}), 4000); }
   if (u) { [ADMIN, PLAN, PROG] = await Promise.all([S.isAdmin(), S.get("plans/" + u.uid), S.get("progress/" + u.uid).then(x => x || {})]); }
   if (u && !memberActive(PLAN) && S.legacy && await S.legacy(u.uid)) PLAN = { plan: "vip", until: 4102444800000, legacy: true };
   const a = $("#acct");
@@ -802,9 +807,9 @@ function books() {
 /* ---------------- TOOLS ---------------- */
 function tools(tab) {
   tab = tab || "lot";
-  const T = [["lot", "የሎት ካልኩሌተር"], ["pip", XL("የPip ዋጋ", "Pip value")], ["cal", XL("📅 የዜና ካላንደር", "📅 News calendar")], ["heat", XL("የገንዘብ ጥንካሬ", "Currency strength")], ["sess", "የክፍለ-ጊዜ ሰዓት"], ["rr", "R:R እና Expectancy"], ["comp", XL("የትርፍ እድገት", "Compounding")], ["check", XL("✅ ቼክሊስት", "✅ Checklist")], ["chart", "ቻርት"]];
+  const T = [["lot", "የሎት ካልኩሌተር"], ["pip", XL("የPip ዋጋ", "Pip value")], ["cal", XL("📅 የዜና ካላንደር", "📅 News calendar")], ["heat", XL("የገንዘብ ጥንካሬ", "Currency strength")], ["sess", "የክፍለ-ጊዜ ሰዓት"], ["rr", "R:R እና Expectancy"], ["comp", XL("የትርፍ እድገት", "Compounding")], ["check", XL("✅ ቼክሊስት", "✅ Checklist")], ["chart", "ቻርት"], ["alerts", XL("🔔 የዋጋ ማንቂያ", "🔔 Price alerts")]];
   view.innerHTML = `<section class="blk wrap"><h2 class="t">የትሬዲንግ መሳሪያዎች</h2><p>ለሁሉም ነጻ።</p><div class="tabs">${T.map(([k, n]) => `<button class="${k === tab ? "on" : ""}" data-t="${k}">${n}</button>`).join("")}</div><div id="tool"></div></section>`;
-  $$(".tabs button").forEach(b => b.onclick = () => { location.hash = "#/tools/" + b.dataset.t; });
+  $$(".tabs button").forEach(b => b.onclick = () => { location.hash = b.dataset.t === "alerts" ? "#/alerts" : "#/tools/" + b.dataset.t; });
   ({ lot: lotTool, sess: sessTool, rr: rrTool, chart: chartTool, pip: pipTool, cal: calTool, heat: heatTool, comp: compTool, check: checkTool }[tab] || lotTool)();
 }
 function lotTool() {
@@ -949,6 +954,7 @@ function hub27(posts) {
   const F = [["#/quiz", "🧠", XL("የForex ፈተና", "Forex quiz"), XL("እውቀትህን ፈትን፣ ውጤትህን እይ", "Test your knowledge")],
     ["#/contest", "🏆", XL("የወሩ ውድድር", "Monthly contest"), XL("በJournal ውጤትህ ተወዳደር", "Compete with your journal")],
     ["#/coach", "🤖", XL("AI ኮች", "AI coach"), XL("ጥያቄህን በአማርኛ ጠይቅ", "Ask in Amharic or English")],
+    ["#/alerts", "🔔", XL("የዋጋ ማንቂያ", "Price alerts"), XL("ዋጋ ሲደርስ በTelegram/ስልክ", "Telegram & phone alerts")],
     ["#/tools/cal", "📅", XL("የዜና ካላንደር", "News calendar"), XL("NFP፣ CPI… በኢትዮጵያ ሰዓት", "NFP, CPI… in your time")],
     ["#/mentor", "🎯", XL("1-ለ-1 ሜንተርሺፕ", "1-on-1 mentorship"), XL("ከMani Pop ጋር ቀጠሮ ያዝ", "Book a session with Mani Pop")],
     ["#/refer", "🎁", XL("ጓደኛ ጋብዝ", "Invite friends"), XL("ጋብዝና ሽልማት አግኝ", "Invite and earn rewards")],
@@ -1169,6 +1175,72 @@ const CX = [
   ["Expectancy አወንታዊ ማለት?", "A positive expectancy means?", ["በረጅም ጊዜ ስትራቴጂው ትርፋማ ነው", "The strategy is profitable over time"], [["እያንዳንዱ ትሬድ ያሸንፋል", "Every trade wins"], ["ኪሳራ አይኖርም", "No losses ever"], ["አካውንቱ ይዘጋል", "The account closes"]]],
   ["ከ100 ትሬድ በኋላ ስትራቴጂን መገምገም ለምን ይሻላል?", "Why judge a strategy after ~100 trades?", ["ትንሽ ናሙና አሳሳች ስለሆነ", "Small samples are misleading"], [["ብሮከሩ ስለሚጠይቅ", "The broker requires it"], ["100 የዕድል ቁጥር ስለሆነ", "100 is lucky"], ["አያስፈልግም", "It isn't needed"]]]
 ];
+
+
+/* ---- የዋጋ ማንቂያ (Telegram + የስልክ ኖቲፊኬሽን) ---- */
+const ASYMS = ["EUR/USD", "GBP/USD", "USD/JPY", "XAU/USD", "AUD/USD", "USD/CAD", "USD/CHF", "NZD/USD", "GBP/JPY", "EUR/JPY", "BTC/USD"];
+const apiJ = (u, o) => fetch(u, o).then(r => r.json()).catch(() => ({}));
+const pingAlerts = () => { try { fetch("/api/alerts?run=1").catch(() => {}); } catch (e) {} };
+async function alertsPage() {
+  if (!ME) return needLogin();
+  const uid = ME.uid;
+  const [list, link, subs, PR] = await Promise.all([S.list("alerts/" + uid), S.get("tgLink/" + uid).catch(() => null), S.get("push/" + uid).catch(() => null), S.get("sys/prices").catch(() => null)]);
+  const P = PR || {}, act = list.filter(a => a.on).sort((a, b) => b.ts - a.ts), old = list.filter(a => !a.on).sort((a, b) => (b.firedAt || 0) - (a.firedAt || 0)).slice(0, 15);
+  const pOf = sym => (P[sym.replace("/", "")] || {}).p, fx = (sym, p) => p == null ? "—" : (+p).toFixed(sym.includes("JPY") ? 3 : sym === "XAU/USD" || sym === "BTC/USD" ? 2 : 5);
+  const pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window, hasPush = !!(subs && Object.keys(subs).length), perm = pushOk ? Notification.permission : "na";
+  view.innerHTML = `<section class="blk wrap" style="max-width:820px"><span class="eyebrow">🔔 ${XL("የዋጋ ማንቂያ", "Price alerts")}</span><h2 class="t">${XL("ዋጋ ሲደርስ ወዲያው ይነገርሃል", "Get notified the moment price hits your level")}</h2>
+  <p class="mut">${XL("ቻርት ላይ ቀኑን ሙሉ መቀመጥ አያስፈልግህም። ደረጃውን አስቀምጥ፤ ዋጋው ሲደርስ በTelegram እና በስልክህ ኖቲፊኬሽን ይደርስሃል።", "No need to stare at charts all day. Set your level — we'll message you on Telegram and as a phone notification.")}</p>
+  <div class="grid g2" style="margin:14px 0">
+   <div class="card"><h3 style="margin:0 0 6px">✈️ Telegram</h3>${link ? `<p style="margin:0 0 10px;color:var(--grn)">✅ ${XL("ተገናኝቷል", "Connected")}</p><button class="btn line sm" id="tgOff">${XL("አቋርጥ", "Disconnect")}</button>` : `<p class="mut small" style="margin:0 0 10px">${XL("አንድ ጊዜ አገናኝ — ቦቱ ላይ «Start» ብቻ ትጫናለህ።", "Connect once — just press «Start» in the bot.")}</p><button class="btn gold sm" id="tgOn">${XL("Telegram አገናኝ", "Connect Telegram")}</button><p class="mut small" id="tgWait" style="margin:8px 0 0"></p>`}</div>
+   <div class="card"><h3 style="margin:0 0 6px">📱 ${XL("የስልክ ኖቲፊኬሽን", "Phone notifications")}</h3>${!pushOk ? `<p class="mut small" style="margin:0">${XL("ይህ ብሮውዘር አይደግፍም። iPhone ላይ መጀመሪያ ሳይቱን «Add to Home Screen» አድርገህ ከዚያ ክፈት።", "This browser doesn't support it. On iPhone, first «Add to Home Screen», then open it from there.")}</p>` : hasPush && perm === "granted" ? `<p style="margin:0 0 10px;color:var(--grn)">✅ ${XL("በዚህ ስልክ በርቷል", "On for this device")}</p><button class="btn line sm" id="pushOn">${XL("እንደገና አብራ", "Re-enable")}</button>` : perm === "denied" ? `<p class="mut small" style="margin:0">${XL("ኖቲፊኬሽን ተከልክሏል። ከብሮውዘሩ Site settings → Notifications → Allow አድርግ።", "Notifications are blocked. Allow them in your browser's site settings.")}</p>` : `<p class="mut small" style="margin:0 0 10px">${XL("ሳይቱ ተዘግቶም ቢሆን ስልክህ ላይ ይደርሳል።", "Arrives even when the site is closed.")}</p><button class="btn gold sm" id="pushOn">${XL("ኖቲፊኬሽን አብራ", "Turn on notifications")}</button>`}</div>
+  </div>
+  <div class="card" style="margin-bottom:14px"><h3 style="margin:0 0 10px">➕ ${XL("አዲስ ማንቂያ", "New alert")}</h3><div class="grid g2">
+   <label class="f">${XL("ጥንድ", "Pair")}<select class="i" id="aSym">${ASYMS.map(x => `<option>${x}</option>`).join("")}</select></label>
+   <label class="f">${XL("መቼ ይንገረኝ?", "Notify me when")}<select class="i" id="aDir"><option value="up">${XL("ዋጋው ከዚህ በላይ ሲሆን ▲", "Price goes above ▲")}</option><option value="down">${XL("ዋጋው ከዚህ በታች ሲሆን ▼", "Price goes below ▼")}</option></select></label>
+   <label class="f">${XL("ዋጋ", "Price")}<input class="i" id="aPr" type="number" step="any" inputmode="decimal" placeholder="1.08500"></label>
+   <label class="f">${XL("ማስታወሻ (አማራጭ)", "Note (optional)")}<input class="i" id="aNt" maxlength="120" placeholder="${XL("ለምሳሌ፦ H4 Support — Buy ፈልግ", "e.g. H4 support — look for buys")}"></label></div>
+   <p class="mut small" id="aCur" style="margin:8px 0"></p>
+   <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn gold" id="aAdd">${XL("ማንቂያ አስቀምጥ", "Save alert")}</button><button class="btn line" id="aTest">📨 ${XL("የሙከራ መልዕክት ላክልኝ", "Send me a test")}</button></div>
+   <p class="mut small" style="margin:10px 0 0">${XL("ዋጋው በየጥቂት ደቂቃው ይፈተሻል (ቅዳሜና እሁድ ገበያው ዝግ ነው)። ቢበዛ 10 ንቁ ማንቂያዎች። ማንቂያ ብቻ ነው — የትሬድ ምክር አይደለም።", "Prices are checked every few minutes (markets close on weekends). Max 10 active alerts. Alerts only — not trading advice.")}</p></div>
+  <h3>${XL("ንቁ ማንቂያዎች", "Active alerts")} (${act.length})</h3>
+  ${act.length ? act.map(a => `<div class="card row" style="margin-bottom:8px;align-items:center"><div style="flex:1"><b>${esc(a.sym)} ${a.dir === "up" ? "▲" : "▼"} ${esc(fx(a.sym, a.price))}</b><div class="mut small">${XL("አሁን", "Now")}: ${fx(a.sym, pOf(a.sym))}${a.note ? " · 📝 " + esc(a.note) : ""}</div></div><button class="btn line sm" style="flex:none;width:auto" data-del="${a.id}">🗑</button></div>`).join("") : `<p class="mut">${XL("ገና ማንቂያ የለም።", "No alerts yet.")}</p>`}
+  ${old.length ? `<h3 style="margin-top:18px">${XL("የደረሱ ማንቂያዎች", "Triggered")}</h3>${old.map(a => `<div class="card row" style="margin-bottom:8px;align-items:center;opacity:.8"><div style="flex:1"><b>✅ ${esc(a.sym)} ${a.dir === "up" ? "▲" : "▼"} ${esc(fx(a.sym, a.price))}</b><div class="mut small">${a.firedAt ? new Date(a.firedAt).toLocaleString() + " · " + fx(a.sym, a.firedPrice) : ""}</div></div><button class="btn line sm" style="flex:none;width:auto" data-del="${a.id}">🗑</button></div>`).join("")}` : ""}
+  </section>`;
+  const cur = () => { const sy = $("#aSym").value, p = pOf(sy); $("#aCur").textContent = p == null ? "" : XL("የቅርብ ጊዜ ዋጋ", "Latest price") + ": " + fx(sy, p); };
+  $("#aSym").onchange = cur; cur();
+  $("#aAdd").onclick = async () => {
+    const sym = $("#aSym").value, dir = $("#aDir").value, price = +$("#aPr").value, note = $("#aNt").value.trim().slice(0, 120);
+    if (!(price > 0)) return toast(XL("ትክክለኛ ዋጋ አስገባ", "Enter a valid price"), 1);
+    if (act.length >= 10) return toast(XL("ቢበዛ 10 ንቁ ማንቂያዎች", "Max 10 active alerts"), 1);
+    const p = pOf(sym); if (p != null && ((dir === "up" && p >= price) || (dir === "down" && p <= price))) return toast(XL("ዋጋው አሁኑኑ እዚያ ደርሷል — አቅጣጫውን ፈትሽ", "Price is already there — check the direction"), 1);
+    try { await S.push("alerts/" + uid, { sym, dir, price, note, on: true, ts: Date.now() }); toast(XL("ማንቂያው ተቀምጧል 🔔", "Alert saved 🔔")); if (!link && !hasPush) toast(XL("Telegram ወይም ኖቲፊኬሽን አገናኝ፣ አለበለዚያ አይደርስህም", "Connect Telegram or notifications to receive it"), 1); pingAlerts(); alertsPage(); } catch (e) { toast(XL("አልተቀመጠም", "Not saved"), 1); }
+  };
+  $$("[data-del]").forEach(b => b.onclick = async () => { await S.remove("alerts/" + uid + "/" + b.dataset.del); alertsPage(); });
+  $("#aTest").onclick = async () => { const t = await S.idToken(); const r = await apiJ("/api/alerts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken: t, test: 1 }) }); toast(r.ok && r.sent ? XL(`ተልኳል ✅ (${r.sent})`, `Sent ✅ (${r.sent})`) : XL("አልደረሰም — መጀመሪያ Telegram ወይም ኖቲፊኬሽን አገናኝ", "Nothing sent — connect Telegram or notifications first"), !(r.ok && r.sent)); };
+  if ($("#tgOff")) $("#tgOff").onclick = async () => { await S.remove("tgLink/" + uid); alertsPage(); };
+  if ($("#tgOn")) $("#tgOn").onclick = async () => {
+    const w = window.open("about:blank", "_blank");
+    const bot = (await apiJ("/api/alerts?bot=1")).username;
+    if (!bot) { if (w) w.close(); return toast(XL("ቦቱ ገና አልተዘጋጀም", "Bot isn't set up yet"), 1); }
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(10)), x => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join("");
+    try { await S.set("tgCode/" + code, uid); } catch (e) { if (w) w.close(); return toast(XL("አልተሳካም", "Failed"), 1); }
+    const url = "https://t.me/" + bot + "?start=" + code; if (w) w.location.href = url; else location.href = url;
+    $("#tgWait").textContent = XL("ቦቱ ላይ «Start» ተጫን… እየጠበቅን ነው", "Press «Start» in the bot… waiting");
+    let n = 0; const iv = setInterval(async () => { n++; pingAlerts(); const l = await S.get("tgLink/" + uid).catch(() => null); if (l) { clearInterval(iv); toast(XL("Telegram ተገናኝቷል ✅", "Telegram connected ✅")); if (location.hash.startsWith("#/alerts")) alertsPage(); } else if (n > 40) clearInterval(iv); }, 15000);
+  };
+  if ($("#pushOn")) $("#pushOn").onclick = async () => {
+    try {
+      const perm = await Notification.requestPermission(); if (perm !== "granted") return toast(XL("ፍቃድ አልተሰጠም", "Permission not granted"), 1);
+      const key = (await apiJ("/api/alerts?vapid=1")).key; if (!key) return toast(XL("ገና አልተዘጋጀም", "Not set up yet"), 1);
+      const reg = await navigator.serviceWorker.register("/sw.js"); await navigator.serviceWorker.ready;
+      const raw = atob(key.replace(/-/g, "+").replace(/_/g, "/")), ak = Uint8Array.from(raw, c => c.charCodeAt(0));
+      let sub = await reg.pushManager.getSubscription(); if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: ak });
+      const j = sub.toJSON(), id = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(j.endpoint))).slice(0, 10), x => x.toString(16).padStart(2, "0")).join("");
+      await S.set("push/" + uid + "/" + id, { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, ts: Date.now() });
+      toast(XL("ኖቲፊኬሽን በርቷል ✅", "Notifications on ✅")); alertsPage();
+    } catch (e) { console.warn(e); toast(XL("አልተሳካም — ብሮውዘሩ ላይደግፍ ይችላል", "Failed — your browser may not support it"), 1); }
+  };
+}
 
 /* ---- የሰርተፍኬት የመጨረሻ ፈተና ---- */
 const EXB = () => [...QZ, ...CX];
@@ -1619,7 +1691,7 @@ async function route() {
   try {
     if (!r) await home(); else if (r === "courses") await courses(); else if (r === "course") await course(a); else if (r === "lesson") await lesson(a);
     else if (r === "posts") await postsPage(a); else if (r === "videos") library(); else if (r === "books") books(); else if (r === "tools") tools(a); else if (r === "community") await community(); else if (r === "me") await me();
-    else if (r === "pay") await pay(a); else if (r === "cert") await certPage(a); else if (r === "exam") examPage(); else if (r === "quiz") quizPage(); else if (r === "contest") await contestPage(); else if (r === "refer") await referPage(); else if (r === "mentor") await mentorPage(); else if (r === "coach") await coachPage(); else if (r === "glossary") glossaryPage(); else if (r === "login") login(a); else await home();
+    else if (r === "pay") await pay(a); else if (r === "cert") await certPage(a); else if (r === "exam") examPage(); else if (r === "alerts") await alertsPage(); else if (r === "quiz") quizPage(); else if (r === "contest") await contestPage(); else if (r === "refer") await referPage(); else if (r === "mentor") await mentorPage(); else if (r === "coach") await coachPage(); else if (r === "glossary") glossaryPage(); else if (r === "login") login(a); else await home();
   } catch (e) { console.error(e); view.innerHTML = `<div class="empty">ስህተት ተፈጥሯል፦ ${esc(e.message || e)}</div>`; }
   window.scrollTo(0, 0);
 }
@@ -1632,7 +1704,7 @@ window.addEventListener("hashchange", route);
   BK = await loadBooks(S); applyLogo(SET);
   document.body.insertAdjacentHTML("beforeend", `<nav class="bnav">${[["", IC.home, "መነሻ"], ["courses", IC.cap, "ኮርሶች"], ["videos", IC.play, "ቪዲዮዎች"], ["tools", IC.chart, "መሳሪያዎች"], ["community", IC.users, "ማህበረሰብ"]].map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${i}<span>${t}</span></a>`).join("")}</nav>`);
   const tg = SET.telegram ? `<a href="https://t.me/${esc(SET.telegram)}" target="_blank" rel="noopener">Telegram</a>` : "", tk = SET.tiktok ? `<a href="https://www.tiktok.com/@${esc(SET.tiktok)}" target="_blank" rel="noopener">TikTok</a>` : "", yt = SET.youtube ? `<a href="${esc(SET.youtube)}" target="_blank" rel="noopener">YouTube</a>` : "";
-  $("#foot").innerHTML = `<div class="fgrid"><div><div class="logo" style="margin-bottom:12px"><span class="mk"><img class="lg" src="${logoSrc(SET)}" alt=""></span><span><b>POP TRADE</b><small>MANI POP · FOREX ACADEMY</small></span></div><p style="margin:0;max-width:360px">Forexን በአማርኛ — ኮርሶች፣ መጽሐፍት፣ መሳሪያዎችና ማህበረሰብ በአንድ ቦታ።</p></div><div><h4>ገጾች</h4><a href="#/quiz">${XL("የForex ፈተና", "Forex quiz")}</a><a href="#/contest">${XL("የወሩ ውድድር", "Monthly contest")}</a><a href="#/coach">AI ${XL("ኮች", "coach")}</a><a href="#/mentor">${XL("ሜንተርሺፕ", "Mentorship")}</a><a href="#/glossary">${XL("መዝገበ-ቃላት", "Glossary")}</a><a href="#/courses">ኮርሶች</a><a href="#/videos">የቪዲዮ ትምህርቶች</a><a href="#/posts">ፖስቶች</a><a href="#/books">መጽሐፍት</a><a href="#/tools">መሳሪያዎች</a><a href="#/community">Live እና ማህበረሰብ</a></div><div><h4>ይከተሉን</h4>${tg}${tk}${yt}<a href="${esc(SET.bookstoreUrl || "https://bookstore.media")}" target="_blank" rel="noopener">Book Store</a>${(SET.debo || DEFAULTS.debo).on !== false && (SET.debo || DEFAULTS.debo).url ? `<a href="${esc((SET.debo || DEFAULTS.debo).url)}" target="_blank" rel="noopener">${esc((SET.debo || DEFAULTS.debo).title || "Debo Exchange")}</a>` : ""}</div></div><p class="disc">© ${new Date().getFullYear()} ${esc(SET.siteName)} · Mani Pop። Forex ትሬዲንግ ከፍተኛ ስጋት አለው፤ ካፒታልህን ልታጣ ትችላለህ። ይዘቱ ትምህርታዊ ብቻ ነው፤ የገንዘብ ምክር አይደለም።</p>`;
+  $("#foot").innerHTML = `<div class="fgrid"><div><div class="logo" style="margin-bottom:12px"><span class="mk"><img class="lg" src="${logoSrc(SET)}" alt=""></span><span><b>POP TRADE</b><small>MANI POP · FOREX ACADEMY</small></span></div><p style="margin:0;max-width:360px">Forexን በአማርኛ — ኮርሶች፣ መጽሐፍት፣ መሳሪያዎችና ማህበረሰብ በአንድ ቦታ።</p></div><div><h4>ገጾች</h4><a href="#/quiz">${XL("የForex ፈተና", "Forex quiz")}</a><a href="#/contest">${XL("የወሩ ውድድር", "Monthly contest")}</a><a href="#/coach">AI ${XL("ኮች", "coach")}</a><a href="#/alerts">${XL("የዋጋ ማንቂያ", "Price alerts")}</a><a href="#/mentor">${XL("ሜንተርሺፕ", "Mentorship")}</a><a href="#/glossary">${XL("መዝገበ-ቃላት", "Glossary")}</a><a href="#/courses">ኮርሶች</a><a href="#/videos">የቪዲዮ ትምህርቶች</a><a href="#/posts">ፖስቶች</a><a href="#/books">መጽሐፍት</a><a href="#/tools">መሳሪያዎች</a><a href="#/community">Live እና ማህበረሰብ</a></div><div><h4>ይከተሉን</h4>${tg}${tk}${yt}<a href="${esc(SET.bookstoreUrl || "https://bookstore.media")}" target="_blank" rel="noopener">Book Store</a>${(SET.debo || DEFAULTS.debo).on !== false && (SET.debo || DEFAULTS.debo).url ? `<a href="${esc((SET.debo || DEFAULTS.debo).url)}" target="_blank" rel="noopener">${esc((SET.debo || DEFAULTS.debo).title || "Debo Exchange")}</a>` : ""}</div></div><p class="disc">© ${new Date().getFullYear()} ${esc(SET.siteName)} · Mani Pop። Forex ትሬዲንግ ከፍተኛ ስጋት አለው፤ ካፒታልህን ልታጣ ትችላለህ። ይዘቱ ትምህርታዊ ብቻ ነው፤ የገንዘብ ምክር አይደለም።</p>`;
   S.onAuth(loadMe);
 })();
 
