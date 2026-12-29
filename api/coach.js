@@ -12,13 +12,13 @@ const SYS = {
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ ok: false });
   const key = process.env.GEMINI_KEY;
-  if (!key) return res.status(503).json({ ok: false, error: "not configured" });
+  if (!key) { console.error("coach: GEMINI_KEY missing"); return res.status(503).json({ ok: false, error: "GEMINI_KEY missing" }); }
   let body = req.body; if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   const { idToken, msgs = [], lang } = body || {};
   if (!idToken) return res.status(401).json({ ok: false });
   let user;
   try { const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FB_API_KEY, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken }) }); const j = await r.json(); user = j.users && j.users[0]; } catch (e) {}
-  if (!user) return res.status(401).json({ ok: false });
+  if (!user) { console.error("coach: login token rejected"); return res.status(401).json({ ok: false, error: "login" }); }
 
   const day = new Date().toISOString().slice(0, 10), k = user.localId + ":" + day, n = used.get(k) || 0;
   if (n >= DAILY) return res.status(429).json({ ok: false });
@@ -29,10 +29,10 @@ module.exports = async (req, res) => {
   if (!contents.length) return res.status(400).json({ ok: false });
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS[lang === "en" ? "en" : "am"] }] }, contents, generationConfig: { temperature: 0.5, maxOutputTokens: 700 } }) });
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS[lang === "en" ? "en" : "am"] }] }, contents, generationConfig: { temperature: 0.5, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } } }) });
     const d = await r.json().catch(() => ({}));
     const text = (((d.candidates || [])[0] || {}).content || {}).parts ? d.candidates[0].content.parts.map(p => p.text || "").join("").trim() : "";
-    if (!text) return res.status(502).json({ ok: false });
+    if (!text) { const msg = (d.error && d.error.message) || ("no text, finish=" + (((d.candidates || [])[0] || {}).finishReason || "?")); console.error("coach: gemini", r.status, msg); return res.status(502).json({ ok: false, error: msg.slice(0, 200) }); }
     return res.status(200).json({ ok: true, text });
-  } catch (e) { return res.status(502).json({ ok: false }); }
+  } catch (e) { console.error("coach: fetch failed", e && e.message); return res.status(502).json({ ok: false, error: "network" }); }
 };
